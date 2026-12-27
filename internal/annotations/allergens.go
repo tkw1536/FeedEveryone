@@ -6,6 +6,11 @@ import (
 	"github.com/tkw1536/faulunch/internal/fmap"
 )
 
+// Allergen represents a declarable food allergen using the short codes from
+// Studierendenwerk Erlangen-Nürnberg.
+//
+// The underlying list of mandatory allergens follows Annex II of Regulation (EU) No 1169/2011 (Food Information to Consumers):
+// https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169
 type Allergen string
 
 func (a Allergen) Cmp(other Allergen) int {
