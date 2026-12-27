@@ -1,11 +1,12 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words flag http regexp strings time github glebarez sqlite zerolog tdewolff minify html faulunch gorm
+//spellchecker:words flag http net regexp strings time github glebarez sqlite zerolog tdewolff minify html faulunch gorm
 import (
 	"context"
 	"errors"
 	"flag"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -45,6 +46,15 @@ func main() {
 	} else {
 		log = log.Level(zerolog.InfoLevel)
 	}
+
+	// bind the listener before opening the database
+	ln, err := net.Listen("tcp", flagAddr)
+	if err != nil {
+		log.Err(err).Str("addr", flagAddr).Msg("server failed to listen")
+		return
+	}
+	defer ln.Close()
+	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Msg("server listening")
 
 	// open the database
 	db, err := gorm.Open(sqlite.Open(args[0]), &gorm.Config{})
@@ -158,11 +168,10 @@ func main() {
 			}
 		}()
 
-		log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Msg("server listening")
-		err := server.ListenAndServe()
+		err := server.Serve(ln)
 
 		if !errors.Is(err, http.ErrServerClosed) {
-			log.Err(err).Str("addr", flagAddr).Msg("server failed to listen")
+			log.Err(err).Str("addr", flagAddr).Msg("server failed to serve")
 			return
 		}
 
