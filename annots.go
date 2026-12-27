@@ -1,11 +1,12 @@
 //spellchecker:words faulunch
 package faulunch
 
-//spellchecker:words html template regexp strings github zerolog faulunch internal fmap
+//spellchecker:words html template regexp strings unicode github zerolog faulunch internal fmap
 import (
 	"html/template"
 	"regexp"
 	"strings"
+	"unicode"
 
 	"github.com/rs/zerolog"
 	"github.com/tkw1536/faulunch/internal"
@@ -65,7 +66,7 @@ func (menu *MenuItem) renderAnnotations(logger *zerolog.Logger, text string, eng
 
 		// find all the individual annotations
 		// and check if there is at least one valid one
-		annots := strings.FieldsFunc(matches[i], func(r rune) bool { return r == ',' || r == '.' })
+		annots := strings.FieldsFunc(matches[i], func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) })
 		annots = fixAnnotTypos(annots)
 		if !anyValidAnnot(annots...) {
 			// no valid annotation => skip
@@ -96,7 +97,7 @@ func fixAnnotTypos(annots []string) []string {
 	fix := make([]string, 0, len(annots))
 	for _, a := range annots {
 		switch a {
-		case "Vegan":
+		case "Vegan", "vegan":
 			fix = append(fix, "veg")
 		case "EiEi", "Egg":
 			fix = append(fix, "Ei")
@@ -106,25 +107,49 @@ func fixAnnotTypos(annots []string) []string {
 			fix = append(fix, "Sel", "1")
 		case "RWz":
 			fix = append(fix, "R", "Wz")
-		case "Sul": // Not sure about this one
-			fix = append(fix, "Su")
 		case "VWz":
 			fix = append(fix, "V", "Wz")
 		case "SelGe":
 			fix = append(fix, "Sel", "Ge")
 		case "SuGe":
 			fix = append(fix, "Su", "Ge")
+		case "SoMi":
+			fix = append(fix, "So", "Mi")
+		case "BWz":
+			fix = append(fix, "B", "Wz")
+		case "SoWz":
+			fix = append(fix, "So", "Wz")
+		case "RoGe":
+			fix = append(fix, "Ro", "Ge")
+		case "WzEi":
+			fix = append(fix, "Wz", "Ei")
+		case "VMi":
+			fix = append(fix, "V", "Mi")
+		case "MiV":
+			fix = append(fix, "Mi", "V")
+		case "lMi":
+			fix = append(fix, "Sel", "Mi")
 		case "Wzel":
 			fix = append(fix, "Wz")
-		case "Sun":
+		case "Sun", "Son", "Soja":
 			fix = append(fix, "So")
 		case "Ma":
 			fix = append(fix, "Man")
-		case "Wed":
+		case "Wed", "Wi":
 			fix = append(fix, "Mi")
 		case "Se":
 			fix = append(fix, "Wa")
-		case "3", "cond":
+		case "Alk":
+			fix = append(fix, "A")
+		case "Sesam", "Sessam":
+			fix = append(fix, "Ses")
+		case "Seli", "Sl":
+			fix = append(fix, "Sel")
+		case "Gen":
+			fix = append(fix, "Ge")
+		case "Sul": // Not sure about this one
+			fix = append(fix, "Su")
+		case "3", "cond", "Pin":
 			// these are mismatches and no longer used
 		default:
 			fix = append(fix, a)
@@ -172,6 +197,7 @@ func (menu *MenuItem) renderAnnot(logger *zerolog.Logger, annot string, english 
 
 	{
 		ing := annotations.Ingredient(annot)
+		ing.DoNormalize()
 		if ing, ok := ing.Normalize(); ok {
 			ingredients[ing] = struct{}{}
 			if english {
