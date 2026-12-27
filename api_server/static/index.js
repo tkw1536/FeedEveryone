@@ -84,7 +84,7 @@
             if (!href.startsWith('#')) return null;
             const section = document.getElementById(href.substring(1));
             if (!section) return null;
-            if (section.tagName !== 'SECTION') return null;
+            if (section.tagName !== 'ARTICLE') return null;
 
             // parse all the data values
             const values = Array.from(section.querySelectorAll('tr'))
@@ -97,16 +97,17 @@
                     const category = summary.textContent;
 
 
-                    // find elements with exactly two elements
-                    const tds = tr.querySelectorAll('td');
-                    if (tds.length != 2) return null;
+                    // find rows with a header label and a value cell
+                    const th = tr.querySelector('th');
+                    const td = tr.querySelector('td');
+                    if (!th || !td) return null;
 
                     // find all the attributes of this thing
-                    const value = tds[1].querySelector('math mn');
+                    const value = td.querySelector('math mn');
                     if (!value) return null;
                     const sort = parseFloat(value.textContent.replaceAll(',', '.'));
 
-                    const attr = tds[0].textContent.trim();
+                    const attr = th.textContent.trim();
 
                     // add it to the appropriate critera set
                     if (!criteriaCategories.has(category)) {
@@ -120,7 +121,7 @@
                         attr,
                         {
                             sort: sort,
-                            value: tds[1].querySelector('math'),
+                            value: td.querySelector('math'),
                         }
                     ];
                 })
@@ -218,7 +219,6 @@
         criteria.forEach(criterion => {
             // create an element that sorts increasing by default
             const a = document.createElement('a');
-            a.setAttribute('role', 'menuitem');
             a.setAttribute('href', 'javascript:void(0)');
             a.setAttribute('data-sort-criterion', criterion);
             a.setAttribute('data-sort-stage', '0');

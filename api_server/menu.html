@@ -12,7 +12,8 @@
     <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
         <p id='add-share-button'>
             {{ .Alternate }}
-
+        </p>
+        <p>
             {{ if $english }}
                 <a href="/en/">Back To Overview</a>
             {{ else }}
@@ -49,7 +50,7 @@
                 {{ end }}
             </summary>
 
-            <div id="autosort-ui" role="menu"
+            <div id="autosort-ui"
                 {{ if $english }}
                     data-increasing-text="Increasing"
                     data-decreasing-text="Decreasing"
