@@ -158,7 +158,7 @@ article:first-of-type {
 }
 
 @media (min-width: 820px) {
-    .menu-toc {
+    :root.js .menu-toc {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
         gap: 2rem;
         align-items: start;
@@ -211,7 +211,7 @@ table tbody th {
     font-weight: 500;
 }
 
-table td:last-child {
+.menu-details table td:last-child {
     text-align: right;
 }
 
@@ -308,11 +308,16 @@ h6:hover .autolink {
 }
 
 .autosort-ui {
+    display: none;
     margin: 0;
     padding: 0.5rem 0.75rem;
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 6px;
+}
+
+:root.js .autosort-ui {
+    display: block;
 }
 
 .autosort-label {
