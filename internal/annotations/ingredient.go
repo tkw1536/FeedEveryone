@@ -3,6 +3,7 @@ package annotations
 import (
 	"html/template"
 
+	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/fmap"
 )
 
@@ -80,6 +81,10 @@ var ingredientDE = map[Ingredient]string{
 	Alcohol:    "mit Alkohol",
 	Glutenfree: "Glutenfrei",
 	CO2Neutral: "CO2 Neutral",
+}
+
+func Ingredients() []Ingredient {
+	return internal.SortedKeysOf(ingredientOrder, func(a, b Ingredient) int { return a.Cmp(b) })
 }
 
 func (i Ingredient) Cmp(other Ingredient) int {

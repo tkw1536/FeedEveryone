@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"github.com/swaggest/swgui/v5emb"
+	"github.com/tkw1536/faulunch/internal/annotations"
 	"github.com/tkw1536/faulunch/internal/location"
 	"github.com/tkw1536/faulunch/internal/ltime"
 
@@ -30,6 +31,7 @@ func (server *Server) registerAPIRoutes() {
 	server.mux.HandleFunc("GET /api/v1/healthcheck", server.handleAPIHealth)
 	server.mux.HandleFunc("GET /api/v1/sync", server.handleAPISync)
 	server.mux.HandleFunc("GET /api/v1/locations", server.handleAPILocations)
+	server.mux.HandleFunc("GET /api/v1/annotations", server.handleAPIAnnotations)
 	server.mux.HandleFunc("GET /api/v1/menu/{location}", server.handleAPIMenuDays)
 	server.mux.HandleFunc("GET /api/v1/menu/{location}/{day}", server.handleAPIMenu)
 	server.mux.HandleFunc("GET /api/v1/sqlite", server.handleAPIsqlite)
@@ -100,6 +102,48 @@ func (server *Server) handleAPILocations(w http.ResponseWriter, r *http.Request)
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(results)
+}
+
+type annotationLabel struct {
+	DE string `json:"DE"`
+	EN string `json:"EN"`
+}
+
+type apiAnnotations struct {
+	Additives         map[annotations.Additive]annotationLabel   `json:"Additives"`
+	Allergens         map[annotations.Allergen]annotationLabel   `json:"Allergens"`
+	Ingredients       map[annotations.Ingredient]annotationLabel `json:"Ingredients"`
+	DietaryCategories map[DietaryCategory]annotationLabel        `json:"DietaryCategories"`
+}
+
+func (server *Server) handleAPIAnnotations(w http.ResponseWriter, r *http.Request) {
+	additives := make(map[annotations.Additive]annotationLabel)
+	for _, a := range annotations.Additives() {
+		additives[a] = annotationLabel{DE: a.DEString(), EN: a.ENString()}
+	}
+
+	allergens := make(map[annotations.Allergen]annotationLabel)
+	for _, a := range annotations.Allergens() {
+		allergens[a] = annotationLabel{DE: a.DEString(), EN: a.ENString()}
+	}
+
+	ingredients := make(map[annotations.Ingredient]annotationLabel)
+	for _, i := range annotations.Ingredients() {
+		ingredients[i] = annotationLabel{DE: i.DEString(), EN: i.ENString()}
+	}
+
+	dietaryCategories := make(map[DietaryCategory]annotationLabel)
+	for _, d := range DietaryCategories() {
+		dietaryCategories[d] = annotationLabel{DE: d.DEString(), EN: d.ENString()}
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(apiAnnotations{
+		Additives:         additives,
+		Allergens:         allergens,
+		Ingredients:       ingredients,
+		DietaryCategories: dietaryCategories,
+	})
 }
 
 func (server *Server) handleAPIMenuDays(w http.ResponseWriter, r *http.Request) {

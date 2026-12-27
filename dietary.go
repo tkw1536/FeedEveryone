@@ -54,6 +54,16 @@ const (
 	DietaryCategoryVegan      DietaryCategory = "vegan"
 )
 
+// DietaryCategories returns all defined dietary categories.
+func DietaryCategories() []DietaryCategory {
+	return []DietaryCategory{
+		DietaryCategoryMeat,
+		DietaryCategoryFish,
+		DietaryCategoryVegetarian,
+		DietaryCategoryVegan,
+	}
+}
+
 func (d DietaryCategory) IsRestricted() bool {
 	return d != "" && d != DietaryCategoryMeat
 }

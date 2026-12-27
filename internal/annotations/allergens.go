@@ -3,6 +3,7 @@ package annotations
 import (
 	"html/template"
 
+	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/fmap"
 )
 
@@ -12,6 +13,10 @@ import (
 // The underlying list of mandatory allergens follows Annex II of Regulation (EU) No 1169/2011 (Food Information to Consumers):
 // https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169
 type Allergen string
+
+func Allergens() []Allergen {
+	return internal.SortedKeysOf(allergenOrder, func(a, b Allergen) int { return a.Cmp(b) })
+}
 
 func (a Allergen) Cmp(other Allergen) int {
 	return allergenOrder[a] - allergenOrder[other]

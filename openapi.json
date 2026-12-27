@@ -126,6 +126,27 @@
             }
          }
       },
+      "/annotations": {
+         "get": {
+            "tags": [
+               "annotations"
+            ],
+            "summary": "List all annotation definitions",
+            "description": "Return German and English labels for all known additives, allergens, ingredients, and dietary categories.",
+            "responses": {
+               "200": {
+                  "description": "Annotation definitions",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "$ref": "#/components/schemas/Annotations"
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
       "/menu/{locationID}": {
          "get": {
             "tags": [
@@ -685,6 +706,62 @@
                   "enum": [
                      "Not Found"
                   ]
+               }
+            }
+         },
+         "AnnotationLabel": {
+            "type": "object",
+            "description": "Localized labels for an annotation or dietary category code.",
+            "required": [
+               "DE",
+               "EN"
+            ],
+            "properties": {
+               "DE": {
+                  "type": "string",
+                  "description": "German description",
+                  "example": "mit Farbstoff"
+               },
+               "EN": {
+                  "type": "string",
+                  "description": "English description",
+                  "example": "contains colour additives"
+               }
+            }
+         },
+         "Annotations": {
+            "type": "object",
+            "description": "Lookup tables for all known additive, allergen, ingredient, and dietary category codes.",
+            "required": [
+               "Additives",
+               "Allergens",
+               "Ingredients",
+               "DietaryCategories"
+            ],
+            "properties": {
+               "Additives": {
+                  "type": "object",
+                  "additionalProperties": {
+                     "$ref": "#/components/schemas/AnnotationLabel"
+                  }
+               },
+               "Allergens": {
+                  "type": "object",
+                  "additionalProperties": {
+                     "$ref": "#/components/schemas/AnnotationLabel"
+                  }
+               },
+               "Ingredients": {
+                  "type": "object",
+                  "additionalProperties": {
+                     "$ref": "#/components/schemas/AnnotationLabel"
+                  }
+               },
+               "DietaryCategories": {
+                  "type": "object",
+                  "additionalProperties": {
+                     "$ref": "#/components/schemas/AnnotationLabel"
+                  }
                }
             }
          }

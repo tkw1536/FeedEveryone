@@ -3,6 +3,7 @@ package annotations
 import (
 	"html/template"
 
+	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/fmap"
 )
 
@@ -27,6 +28,10 @@ var additiveOrder = fmap.Order(
 	Color, Caffeine, Preservatives, Sweeteners, Antioxidant, FlavorEnhancers, Sulphurated, Blackened, Waxed, Phosphate, Phenylalanine,
 	Coating,
 )
+
+func Additives() []Additive {
+	return internal.SortedKeysOf(additiveOrder, func(a, b Additive) int { return a.Cmp(b) })
+}
 
 func (a Additive) Cmp(other Additive) int {
 	return additiveOrder[a] - additiveOrder[other]
