@@ -7,7 +7,8 @@
 
 <header>
     <h1>
-        FauLunch - {{ $loc.Name }} - {{ if .English }}{{.Day.ENHTML}}{{ else }}{{.Day.DEHTML}}{{ end }}
+        FauLunch - {{ $loc.Name }}
+        <small>{{ if .English }}{{.Day.ENHTML}}{{ else }}{{.Day.DEHTML}}{{ end }}</small>
     </h1>
     <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
         <p id='add-share-button'>
@@ -27,28 +28,30 @@
 {{ $needBrokenEnglishNote := false }}
 <main>
     {{ if $english }}
-        <p>
+        <p class="menu-intro">
             This page contains a simple menu for <em>{{ $loc.Name }}</em> ({{$loc.Address}}) on {{.Day.ENHTML}}.
         </p>
-
-        <h2 id="menu">This Menu</h2>
     {{ else }}
-        <p>
+        <p class="menu-intro">
             Diese Seite enthält ein einfaches Menü der <em>{{ $loc.Name }}</em> ({{$loc.Address}}) für {{.Day.DEHTML}}.
         </p>
-
-        <h2 id="menu">Dieses Menü</h2>
     {{ end }}
 
-    <nav aria-label="{{ if $english }}Menu items{{ else }}Menüpunkte{{ end }}">
-        <details class="autosort-ui">
-            <summary>
-                {{ if $english }}
-                    Sort
-                {{ else }}
-                    Sortieren
-                {{ end }}
-            </summary>
+    <nav class="menu-toc" aria-label="{{ if $english }}Menu items{{ else }}Menüpunkte{{ end }}">
+        <ul id="autosort-list">
+            {{ range .Items }}
+                <li>
+                    <a href="#{{ $annotate.ID .Category }}">{{if $english }}{{ .CategoryEN }}{{ else }}{{ .Category }}{{ end }}</a>
+                    {{ if .DietaryCategory.IsRestricted }}<span class="badge">{{ if $english }}{{.DietaryCategory.ENString}}{{else}}{{.DietaryCategory.DEString}}{{end}}</span>{{ end }}
+                    {{ if .GlutenFree }}<span class="badge">{{ if $english }}Gluten-Free{{else}}Glutenfrei{{end}}</span>{{ end }}
+                </li>
+            {{ end }}
+        </ul>
+
+        <div class="autosort-ui">
+            <p class="autosort-label">
+                {{ if $english }}Sort{{ else }}Sortieren{{ end }}
+            </p>
 
             <div id="autosort-ui"
                 {{ if $english }}
@@ -64,18 +67,10 @@
                     (Menüsortierung benötigt JavaScript)
                 {{ end }}
             </div>
-        </details>
-
-        <ul id="autosort-list">
-            {{ range .Items }}
-                <li>
-                    <a href="#{{ $annotate.ID .Category }}">{{if $english }}{{ .CategoryEN }}{{ else }}{{ .Category }}{{ end }}</a>
-                    {{ if .DietaryCategory.IsRestricted }}<span class="badge">{{ if $english }}{{.DietaryCategory.ENString}}{{else}}{{.DietaryCategory.DEString}}{{end}}</span>{{ end }}
-                    {{ if .GlutenFree }}<span class="badge">{{ if $english }}Gluten-Free{{else}}Glutenfrei{{end}}</span>{{ end }}
-                </li>
-            {{ end }}
-        </ul>
+        </div>
     </nav>
+
+    <h2 id="menu">{{ if $english }}This Menu{{ else }}Dieses Menü{{ end }}</h2>
 
     {{ range .Items }}
         <article id="{{ $annotate.ID .Category }}">
@@ -135,6 +130,7 @@
                     <p>{{ .HTMLBeilagenDE }}</p>
                 {{ end }}
             {{ end }}
+            <div class="menu-details">
                 <details open>
                     <summary>{{ if $english }}Price{{ else }}Preis{{ end }}</summary>
                     <table>
@@ -308,6 +304,7 @@
                         </tbody>
                     </table>
                 </details>
+            </div>
         </article>
     {{ end }}
 

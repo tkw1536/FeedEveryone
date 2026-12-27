@@ -20,6 +20,52 @@
 })();
 
 (function () {
+    const element = document.getElementById('add-share-button');
+    if (!element) return;
+
+    const isGerman = document.documentElement.lang === 'de';
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const currentTheme = () => {
+        const stored = document.documentElement.dataset.theme;
+        if (stored === 'light' || stored === 'dark') return stored;
+        return media.matches ? 'dark' : 'light';
+    };
+
+    const a = document.createElement('a');
+    a.setAttribute('href', 'javascript:void(0)');
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden', 'true');
+    a.append(icon);
+
+    const updateLabel = () => {
+        const dark = currentTheme() === 'dark';
+        const label = isGerman
+            ? (dark ? 'Heller Modus' : 'Dunkler Modus')
+            : (dark ? 'Light Mode' : 'Dark Mode');
+        icon.textContent = dark ? '☀️' : '🌙';
+        a.setAttribute('aria-label', label);
+        a.setAttribute('title', label);
+    };
+
+    a.addEventListener('click', (evt) => {
+        evt.preventDefault();
+        const next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try {
+            localStorage.setItem('theme', next);
+        } catch (e) {}
+        updateLabel();
+    });
+
+    updateLabel();
+    media.addEventListener('change', updateLabel);
+
+    element.append(document.createTextNode(' '));
+    element.append(a);
+})();
+
+(function () {
     // ensure the share api is there
     if (typeof navigator.share !== 'function') {
         console.warn('navigator.share is not a function');
@@ -35,12 +81,18 @@
 
     // create element
     const a = document.createElement('a');
+    const shareLabel = document.documentElement.lang !== 'de' ? 'Share' : 'Teilen';
     a.setAttribute('href', 'javascript:void(0)');
-    a.append(document.createTextNode(document.documentElement.lang !== 'de' ? 'Share' : 'Teilen'));
+    a.setAttribute('aria-label', shareLabel);
+    a.setAttribute('title', shareLabel);
+    const shareIcon = document.createElement('span');
+    shareIcon.setAttribute('aria-hidden', 'true');
+    shareIcon.textContent = '🔗';
+    a.append(shareIcon);
 
-    // add the link
-    element.prepend(document.createTextNode(' '));
-    element.prepend(a);
+    // add the link (after language and theme controls)
+    element.append(document.createTextNode(' '));
+    element.append(a);
 
     a.addEventListener('click', (evt) => {
         evt.preventDefault();

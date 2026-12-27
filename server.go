@@ -180,16 +180,16 @@ func (gc globalContext) LangAttr() template.HTMLAttr {
 
 func (gc globalContext) Alternate() template.HTML {
 	alternate := gc.requestURI
-	var lang, title string
+	var lang, flag, label string
 	if gc.English {
 		alternate = strings.ReplaceAll(alternate, "/en/", "/de/")
-		lang, title = "de", "🇩🇪 Deutsche Version"
+		lang, flag, label = "de", "🇩🇪", "Deutsche Version"
 	} else {
 		alternate = strings.ReplaceAll(alternate, "/de/", "/en/")
-		lang, title = "en", "🇬🇧 English Version"
+		lang, flag, label = "en", "🇬🇧", "English Version"
 	}
 
-	return template.HTML("<a href='" + alternate + "' rel='alternate' lang='" + lang + "'>" + title + "</a>")
+	return template.HTML("<a href='" + alternate + "' rel='alternate' lang='" + lang + "' aria-label='" + label + "' title='" + label + "'><span aria-hidden='true'>" + flag + "</span></a>")
 }
 
 type indexContext struct {
