@@ -11,7 +11,7 @@
         --text: white;
         --link: #4DA6FF;
         --border: #CCCCCC;
-        --definition: rgb(78, 109, 78);
+        --definition: #8ab88a;
         --autolink: grey;
         --background: #1a1a1a;
     }
@@ -50,10 +50,6 @@ footer {
 a,
 a:visited {
     color: var(--link);
-}
-
-p {
-    text-align: justify;
 }
 
 table {
@@ -165,7 +161,7 @@ h6:hover .autolink {
     position: relative;
     top: -0.1em;
     padding: 0.2em;
-    font-size: 0.5em;
+    font-size: 0.75rem;
     background-color: var(--definition);
     color: var(--background);
     border-radius: 0.2em;
