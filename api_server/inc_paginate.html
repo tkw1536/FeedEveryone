@@ -1,3 +1,4 @@
+<nav aria-label="{{ if .English }}Other menus{{ else }}Andere Menüs{{ end }}">
 <ul>
     {{ $context := . }}
 
@@ -8,9 +9,9 @@
     {{ end }}
 
     {{ if (and .Pagination.Prev .Pagination.Head) }}
-        <li>...</li>
+        <li aria-hidden="true">…</li>
     {{ end }}
-    
+
     {{ range .Pagination.Prev }}
         <li>
             {{ $context.Link . }}
@@ -18,9 +19,7 @@
     {{ end }}
 
     <li>
-        <b>
-            {{ $context.Link .Pagination.Now }}
-        </b>
+        {{ $context.LinkCurrent .Pagination.Now }}
     </li>
 
     {{ range .Pagination.Next }}
@@ -30,7 +29,7 @@
     {{ end }}
 
     {{ if (and .Pagination.Next .Pagination.Tail) }}
-        <li>...</li>
+        <li aria-hidden="true">…</li>
     {{ end }}
 
     {{ range .Pagination.Tail }}
@@ -40,3 +39,4 @@
     {{ end }}
 
 </ul>
+</nav>

@@ -130,7 +130,7 @@ func (ld LocationDescription) Type(english bool) string {
 func (ld LocationDescription) Address() template.HTML {
 	full := fmt.Sprintf("%s %s, %s %s", ld.Street, ld.StreetNo, ld.ZIP, ld.City)
 	url := "https://www.openstreetmap.org/search?query=" + url.QueryEscape(full)
-	return template.HTML("<a href='" + url + "' rel='noopener noreferer' target='_blank' title='Address'>" + template.HTMLEscapeString(full) + "</a>")
+	return template.HTML("<a href='" + url + "' rel='noopener noreferrer' target='_blank' title='Address'>" + template.HTMLEscapeString(full) + "</a>")
 }
 
 func (ld LocationDescription) kind() int {

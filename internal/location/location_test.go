@@ -266,7 +266,7 @@ func TestLocationDescription_Address(t *testing.T) {
 	if !strings.Contains(html, "target='_blank'") {
 		t.Errorf("Address() does not open in new tab: %v", html)
 	}
-	if !strings.Contains(html, "rel='noopener noreferer'") {
+	if !strings.Contains(html, "rel='noopener noreferrer'") {
 		t.Errorf("Address() missing rel attribute: %v", html)
 	}
 }

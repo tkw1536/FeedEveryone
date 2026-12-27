@@ -9,7 +9,7 @@
     <h1>
         FauLunch - {{ $loc.Name }} - {{ if .English }}{{.Day.ENHTML}}{{ else }}{{.Day.DEHTML}}{{ end }}
     </h1>
-    <nav>
+    <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
         <p id='add-share-button'>
             {{ .Alternate }}
 
@@ -39,7 +39,7 @@
         <h2 id="menu">Dieses Menü</h2>
     {{ end }}
 
-    <nav>
+    <nav aria-label="{{ if $english }}Menu items{{ else }}Menüpunkte{{ end }}">
         <details class="autosort-ui">
             <summary>
                 {{ if $english }}
@@ -77,7 +77,7 @@
     </nav>
 
     {{ range .Items }}
-        <section id="{{ $annotate.ID .Category }}">
+        <article id="{{ $annotate.ID .Category }}">
             <h3>
                 {{if $english }}{{ .CategoryEN }}{{ else }}{{ .Category }}{{ end }}
                 {{ if .DietaryCategory.IsRestricted }}<span class="badge">{{ if $english }}{{.DietaryCategory.ENString}}{{else}}{{.DietaryCategory.DEString}}{{end}}</span>{{ end }}
@@ -134,23 +134,22 @@
                     <p>{{ .HTMLBeilagenDE }}</p>
                 {{ end }}
             {{ end }}
-            <div>
                 <details open>
                     <summary>{{ if $english }}Price{{ else }}Preis{{ end }}</summary>
                     <table>
                         <thead>
                             <tr>
-                                <th>
+                                <th scope="col">
                                     {{ if $english }}Group{{ else }}Gruppe{{ end }}
                                 </th>
-                                <th>
+                                <th scope="col">
                                     {{ if $english }}Price{{ else }}Preis{{ end }}
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>{{ if $english }}Student{{ else }}Student{{ end }}</td>
+                                <th scope="row">{{ if $english }}Student{{ else }}Student{{ end }}</th>
                                 <td>
                                     <math>
                                         <mn>{{ if $english }}{{ .Preis1.ENString }}{{ else }}{{ .Preis1.DEString }}{{ end }}</mn>
@@ -161,7 +160,7 @@
                             </tr>
 
                             <tr>
-                                <td>{{ if $english }}Employee{{ else }}Mitarbeiter{{ end }}</td>
+                                <th scope="row">{{ if $english }}Employee{{ else }}Mitarbeiter{{ end }}</th>
                                 <td>
                                     <math>
                                         <mn>{{ if $english }}{{ .Preis2.ENString }}{{ else }}{{ .Preis2.DEString }}{{ end }}</mn>
@@ -172,7 +171,7 @@
                             </tr>
 
                             <tr>
-                                <td>{{ if $english }}Guest{{ else }}Gast{{ end }}</td>
+                                <th scope="row">{{ if $english }}Guest{{ else }}Gast{{ end }}</th>
                                 <td>
                                     <math>
                                         <mn>{{ if $english }}{{ .Preis3.ENString }}{{ else }}{{ .Preis3.DEString }}{{ end }}</mn>
@@ -191,17 +190,17 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>
+                                <th scope="col">
                                     {{ if $english }}Nutrient{{ else }}Nährstoff{{ end }}
                                 </th>
-                                <th>
+                                <th scope="col">
                                     {{ if $english }}Amount per portion{{ else }}Menge pro Portion{{ end }}
                                 </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>{{ if $english }}Energy{{ else }}Energie{{ end }}</td>
+                                <th scope="row">{{ if $english }}Energy{{ else }}Energie{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -222,7 +221,7 @@
                             </tr>
 
                             <tr>
-                                <td>{{ if $english }}Fat{{ else }}Fett{{ end }}</td>
+                                <th scope="row">{{ if $english }}Fat{{ else }}Fett{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -234,7 +233,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td class="indent">{{ if $english }}saturated fatty acids{{ else }}davon gesättigte Fettsäuren{{ end }}</td>
+                                <th scope="row" class="indent">{{ if $english }}saturated fatty acids{{ else }}davon gesättigte Fettsäuren{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -246,7 +245,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>{{ if $english }}Carbohydrates{{ else }}Kohlenhydrate{{ end }}</td>
+                                <th scope="row">{{ if $english }}Carbohydrates{{ else }}Kohlenhydrate{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -258,7 +257,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td class="indent">{{ if $english }}Sugar{{ else }}davon Zucker{{ end }}</td>
+                                <th scope="row" class="indent">{{ if $english }}Sugar{{ else }}davon Zucker{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -270,7 +269,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>{{ if $english }}Dietary fibre{{ else }}Ballaststoffe{{ end }}</td>
+                                <th scope="row">{{ if $english }}Dietary fibre{{ else }}Ballaststoffe{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -282,7 +281,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>{{ if $english }}Protein{{ else }}Eiweiss{{ end }}</td>
+                                <th scope="row">{{ if $english }}Protein{{ else }}Eiweiss{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -294,7 +293,7 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td>{{ if $english }}Salt{{ else }}Salz{{ end }}</td>
+                                <th scope="row">{{ if $english }}Salt{{ else }}Salz{{ end }}</th>
                                 <td>
                                     <math>
                                         <mrow>
@@ -308,18 +307,15 @@
                         </tbody>
                     </table>
                 </details>
-            </div>
-        </section>
+        </article>
     {{ end }}
 
     {{ if $needBrokenEnglishNote }}
-        <div>
-            <p role="note" class="broken-english-note" id="broken-english-note">
-                It sometimes happens that specific descriptions are only available in German.
-                This is a flaw in the original data, we receive german content in fields labeled as containing english text.
-                Unfortunately we cannot detect or fix this automatically.
-            </p>
-        </div>
+        <p role="note" class="broken-english-note" id="broken-english-note">
+            It sometimes happens that specific descriptions are only available in German.
+            This is a flaw in the original data, we receive german content in fields labeled as containing english text.
+            Unfortunately we cannot detect or fix this automatically.
+        </p>
     {{ end }}
 
     <h2 id="legend">
@@ -336,10 +332,10 @@
                 <caption>{{ if $english }}Ingredients{{ else }}Zutaten{{ end }}</caption>
                 <thead>
                     <tr>
-                        <th>
+                        <th scope="col">
                             {{ if $english }}Abbreviation{{ else }}Abkürzung{{ end }}
                         </th>
-                        <th>
+                        <th scope="col">
                             {{ if $english }}Meaning{{ else }}Bedeutung{{ end }}
                         </th>
                     </tr>
@@ -347,9 +343,9 @@
                 <tbody>
                     {{ range .Ingredients }}
                         <tr id="ing-{{.}}">
-                            <td>
+                            <th scope="row">
                                 {{ . }}
-                            </td>
+                            </th>
                             <td>
                                 {{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
                             </td>
@@ -361,13 +357,13 @@
 
         {{ if .Additives }}
             <table>
-                <caption>{{ if $english }}Additives{{ else }}Additive{{ end }}</caption>
+                <caption>{{ if $english }}Additives{{ else }}Zusatzstoffe{{ end }}</caption>
                 <thead>
                     <tr>
-                        <th>
+                        <th scope="col">
                             {{ if $english }}Abbreviation{{ else }}Abkürzung{{ end }}
                         </th>
-                        <th>
+                        <th scope="col">
                             {{ if $english }}Meaning{{ else }}Bedeutung{{ end }}
                         </th>
                     </tr>
@@ -375,9 +371,9 @@
                 <tbody>
                     {{ range .Additives }}
                     <tr id="add-{{.}}">
-                        <td>
+                        <th scope="row">
                             {{ . }}
-                        </td>
+                        </th>
                         <td>
                             {{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
                         </td>
@@ -392,10 +388,10 @@
                 <caption>{{ if $english }}Allergens{{ else }}Allergene{{ end }}</caption>
                 <thead>
                     <tr>
-                        <th>
+                        <th scope="col">
                             {{ if $english }}Abbreviation{{ else }}Abkürzung{{ end }}
                         </th>
-                        <th>
+                        <th scope="col">
                             {{ if $english }}Meaning{{ else }}Bedeutung{{ end }}
                         </th>
                     </tr>
@@ -403,9 +399,9 @@
                 <tbody>
                     {{ range .Allergens }}
                         <tr id="all-{{.}}">
-                            <td>
+                            <th scope="row">
                                 {{ . }}
-                            </td>
+                            </th>
                             <td>
                                 {{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
                             </td>

@@ -74,7 +74,7 @@ table td:last-child {
     text-align: right;
 }
 
-td.indent:before {
+.indent:before {
     content: "- ";
 }
 

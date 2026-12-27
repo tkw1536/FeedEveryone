@@ -54,7 +54,7 @@ func (legal ServerLegal) DEHTML() template.HTML {
 	if legal.Link == "" || legal.DEString == "" {
 		return ""
 	}
-	return template.HTML("<a href='" + legal.Link + "' target='_blank' rel='noopener noreferer'>" + template.HTMLEscapeString(legal.DEString) + "</a>")
+	return template.HTML("<a href='" + legal.Link + "' target='_blank' rel='noopener noreferrer'>" + template.HTMLEscapeString(legal.DEString) + "</a>")
 }
 func (legal ServerLegal) ENHTML() template.HTML {
 	if legal.ENString == "" {
@@ -63,7 +63,7 @@ func (legal ServerLegal) ENHTML() template.HTML {
 	if legal.Link == "" || legal.ENString == "" {
 		return ""
 	}
-	return template.HTML("<a href='" + legal.Link + "' target='_blank' rel='noopener noreferer'>" + template.HTMLEscapeString(legal.ENString) + "</a>")
+	return template.HTML("<a href='" + legal.Link + "' target='_blank' rel='noopener noreferrer'>" + template.HTMLEscapeString(legal.ENString) + "</a>")
 }
 
 var matcher = language.NewMatcher([]language.Tag{
@@ -247,6 +247,14 @@ func (mc menuContext) ID(id string) string {
 }
 
 func (mc menuContext) Link(d ltime.Day) template.HTML {
+	return mc.link(d, false)
+}
+
+func (mc menuContext) LinkCurrent(d ltime.Day) template.HTML {
+	return mc.link(d, true)
+}
+
+func (mc menuContext) link(d ltime.Day, current bool) template.HTML {
 	link := string(mc.Location) + "/" + d.String()
 	var date string
 	if mc.globalContext.English {
@@ -257,6 +265,9 @@ func (mc menuContext) Link(d ltime.Day) template.HTML {
 		date = string(d.DEHTML())
 	}
 
+	if current {
+		return template.HTML("<a href='" + link + "' aria-current='page'>" + date + "</a>")
+	}
 	return template.HTML("<a href='" + link + "'>" + date + "</a>")
 }
 
