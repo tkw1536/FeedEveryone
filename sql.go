@@ -68,14 +68,19 @@ var categoryTranslations = map[string]string{
 	"Essen":             "Meal",
 	"Aktionsessen":      "Special Meal",
 	"Aktion":            "Special",
+	"Aktionstheke":      "Special Counter",
 	"Suppe":             "Soup",
 	"Suppen":            "Soups",
+	"Su3":               "Soup 3",
+	"Su4":               "Soup 4",
 	"SB-Theke":          "Self-Service Counter",
 	"Tagesangebot":      "Daily Special",
 	"Tipp des Tages":    "Tip Of The Day",
 	"Pizza":             "Pizza",
 	"vegetarisch/vegan": "Vegetarian/Vegan",
 	"Fleisch/Fisch":     "Meat/Fish",
+	"Pastagericht":      "Pasta",
+	"LMP":               "LMP",
 }
 
 func (m *MenuItem) UpdateComputedFields(logger *zerolog.Logger) {
