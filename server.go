@@ -14,10 +14,10 @@ import (
 	"time"
 
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/annotations"
 	"github.com/tkw1536/faulunch/internal/location"
 	"github.com/tkw1536/faulunch/internal/ltime"
+	"github.com/tkw1536/faulunch/internal/sort"
 	"golang.org/x/text/language"
 )
 
@@ -327,9 +327,9 @@ func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english b
 		}
 	}
 
-	mc.Additives = internal.SortedKeysOf(additivesSet, func(a, b annotations.Additive) int { return a.Cmp(b) })
-	mc.Allergens = internal.SortedKeysOf(allergensSet, func(a, b annotations.Allergen) int { return a.Cmp(b) })
-	mc.Ingredients = internal.SortedKeysOf(ingredientsSet, func(a, b annotations.Ingredient) int { return a.Cmp(b) })
+	mc.Additives = sort.SortedKeysOf(additivesSet, func(a, b annotations.Additive) int { return a.Cmp(b) })
+	mc.Allergens = sort.SortedKeysOf(allergensSet, func(a, b annotations.Allergen) int { return a.Cmp(b) })
+	mc.Ingredients = sort.SortedKeysOf(ingredientsSet, func(a, b annotations.Ingredient) int { return a.Cmp(b) })
 
 	// and execute the template
 	{

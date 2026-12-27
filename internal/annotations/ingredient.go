@@ -3,8 +3,8 @@ package annotations
 import (
 	"html/template"
 
-	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/fmap"
+	"github.com/tkw1536/faulunch/internal/sort"
 )
 
 type Ingredient string
@@ -84,7 +84,7 @@ var ingredientDE = map[Ingredient]string{
 }
 
 func Ingredients() []Ingredient {
-	return internal.SortedKeysOf(ingredientOrder, func(a, b Ingredient) int { return a.Cmp(b) })
+	return sort.SortedKeysOf(ingredientOrder, func(a, b Ingredient) int { return a.Cmp(b) })
 }
 
 func (i Ingredient) Cmp(other Ingredient) int {

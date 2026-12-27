@@ -3,8 +3,8 @@ package annotations
 import (
 	"html/template"
 
-	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/fmap"
+	"github.com/tkw1536/faulunch/internal/sort"
 )
 
 // Allergen represents a declarable food allergen using the short codes from
@@ -15,7 +15,7 @@ import (
 type Allergen string
 
 func Allergens() []Allergen {
-	return internal.SortedKeysOf(allergenOrder, func(a, b Allergen) int { return a.Cmp(b) })
+	return sort.SortedKeysOf(allergenOrder, func(a, b Allergen) int { return a.Cmp(b) })
 }
 
 func (a Allergen) Cmp(other Allergen) int {

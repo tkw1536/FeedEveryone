@@ -8,7 +8,7 @@ import (
 	"html/template"
 	"net/url"
 
-	"github.com/tkw1536/faulunch/internal"
+	"github.com/tkw1536/faulunch/internal/sort"
 )
 
 type Location string
@@ -51,7 +51,7 @@ const (
 )
 
 func Locations() []Location {
-	keys := internal.SortedKeysOf(locationIDs, func(a, b Location) int {
+	keys := sort.SortedKeysOf(locationIDs, func(a, b Location) int {
 		return locationIDs[a] - locationIDs[b]
 	})
 	return keys

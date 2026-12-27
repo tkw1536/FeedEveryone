@@ -3,8 +3,8 @@ package annotations
 import (
 	"html/template"
 
-	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/fmap"
+	"github.com/tkw1536/faulunch/internal/sort"
 )
 
 type Additive string
@@ -30,7 +30,7 @@ var additiveOrder = fmap.Order(
 )
 
 func Additives() []Additive {
-	return internal.SortedKeysOf(additiveOrder, func(a, b Additive) int { return a.Cmp(b) })
+	return sort.SortedKeysOf(additiveOrder, func(a, b Additive) int { return a.Cmp(b) })
 }
 
 func (a Additive) Cmp(other Additive) int {

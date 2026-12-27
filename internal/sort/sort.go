@@ -1,5 +1,5 @@
-//spellchecker:words internal
-package internal
+//spellchecker:words sort
+package sort
 
 //spellchecker:words slices
 import "slices"

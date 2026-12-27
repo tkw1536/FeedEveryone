@@ -84,12 +84,13 @@
                 {{ if .GlutenFree }}<span class="badge">{{ if $english }}Gluten-Free{{else}}Glutenfrei{{end}}</span>{{ end }}
             </h3>
             {{ if $english }}
-                {{ if .TitleEN }}
+                {{ if and .TitleEN (not .TitleENMightBeGerman) }}
                     <p>{{ .HTMLTitleEN }}</p>
                 {{ else }}
                     <p lang="de">
                         {{ .HTMLTitleDE }}
-                        <span role="note" lang="en">Unfortunately this description is only available in German.</span>
+                        {{ $needBrokenEnglishNote = true }}
+                        <span role="note" lang="en"><a href="#broken-english-note" title="Why this is only available in German">(German only)</a></span>
                     </p>
                 {{ end }}
             {{ else }}
@@ -108,17 +109,21 @@
 
             {{ if $english }}
                 {{ if .DescriptionEN }}
-                    <p>
+                    <p{{ if .DescriptionENMightBeGerman }} lang="de"{{ end }}>
                         {{ .HTMLDescriptionEN }}
-                        {{ $needBrokenEnglishNote = true }}
-                        <span role="note"><a href="#broken-english-note" title="Explanation why description is sometimes only available in German">Unfortunately this description is sometimes only available in German. </a></span>
+                        {{ if .DescriptionENMightBeGerman }}
+                            {{ $needBrokenEnglishNote = true }}
+                            <span role="note" lang="en"><a href="#broken-english-note" title="Why this is only available in German">(German only)</a></span>
+                        {{ end }}
                     </p>
                 {{ end }}
                 {{ if .BeilagenEN }}
-                    <p>
+                    <p{{ if .BeilagenENMightBeGerman }} lang="de"{{ end }}>
                         {{ .HTMLBeilagenEN }}
-                        {{ $needBrokenEnglishNote = true }}
-                        <span role="note"><a href="#broken-english-note" title="Explanation why description is sometimes only available in German" role="note">Unfortunately this description is sometimes only available in German. </a></span>
+                        {{ if .BeilagenENMightBeGerman }}
+                            {{ $needBrokenEnglishNote = true }}
+                            <span role="note" lang="en"><a href="#broken-english-note" title="Why this is only available in German">(German only)</a></span>
+                        {{ end }}
                     </p>
                 {{ end }}
             {{ else }}

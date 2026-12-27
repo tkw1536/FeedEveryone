@@ -19,48 +19,48 @@
          "name": "menu",
          "description": "Access menus"
       },
-{
-      "name": "sync",
-      "description": "Access meta information about synchronization"
-   },
-   {
-      "name": "health",
-      "description": "Health check endpoints"
-   }
-],
-"paths": {
-   "/healthcheck": {
-      "get": {
-         "tags": [
-            "health"
-         ],
-         "summary": "Check if the API is healthy",
-         "description": "Returns a healthy status if the database connection is active, otherwise returns an internal server error.",
-         "responses": {
-            "200": {
-               "description": "API is healthy",
-               "content": {
-                  "application/json": {
-                     "schema": {
-                        "$ref": "#/components/schemas/HealthyStatus"
+      {
+         "name": "sync",
+         "description": "Access meta information about synchronization"
+      },
+      {
+         "name": "health",
+         "description": "Health check endpoints"
+      }
+   ],
+   "paths": {
+      "/healthcheck": {
+         "get": {
+            "tags": [
+               "health"
+            ],
+            "summary": "Check if the API is healthy",
+            "description": "Returns a healthy status if the database connection is active, otherwise returns an internal server error.",
+            "responses": {
+               "200": {
+                  "description": "API is healthy",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "$ref": "#/components/schemas/HealthyStatus"
+                        }
                      }
                   }
-               }
-            },
-            "500": {
-               "description": "API is unhealthy",
-               "content": {
-                  "application/json": {
-                     "schema": {
-                        "$ref": "#/components/schemas/InternalServerError"
+               },
+               "500": {
+                  "description": "API is unhealthy",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "$ref": "#/components/schemas/InternalServerError"
+                        }
                      }
                   }
                }
             }
          }
-      }
-   },
-   "/sync": {
+      },
+      "/sync": {
          "get": {
             "tags": [
                "sync"
@@ -370,10 +370,12 @@
                "Ballaststoffe",
                "BeilagenDE",
                "BeilagenEN",
+               "BeilagenENMightBeGerman",
                "Category",
                "CategoryEN",
                "DescriptionDE",
                "DescriptionEN",
+               "DescriptionENMightBeGerman",
                "DietaryCategory",
                "Eiweiss",
                "Fett",
@@ -396,6 +398,7 @@
                "Salz",
                "TitleDE",
                "TitleEN",
+               "TitleENMightBeGerman",
                "Zucker"
             ],
             "properties": {
@@ -488,283 +491,295 @@
                   "type": "boolean",
                   "description": "is the menu item gluten free"
                },
-               "DietaryCategory": {
-                  "type": "string",
-                  "description": "the dietary category of the menu item",
-                  "example": "meat",
-                  "enum": [
-                     "meat",
-                     "fish",
-                     "vegetarian",
-                     "vegan"
-                  ]
-               },
-               "Kh": {
-                  "type": "number",
-                  "format": "float",
-                  "description": "amount of carbohydrates in grams",
-                  "example": 107.9
-               },
-               "Zucker": {
-                  "type": "number",
-                  "format": "float",
-                  "description": "amount of sugar in grams",
-                  "example": 56.9
-               },
-               "Ballaststoffe": {
-                  "type": "number",
-                  "format": "float",
-                  "description": "amount of dietary fibre in grams",
-                  "example": 0
-               },
-               "Eiweiss": {
-                  "type": "number",
-                  "format": "float",
-                  "description": "amount of protein in grams",
-                  "example": 14.1
-               },
-               "Salz": {
-                  "type": "number",
-                  "format": "float",
-                  "description": "amount of salt in grams",
-                  "example": 1.2
-               },
-               "HTMLTitleDE": {
-                  "type": "string",
-                  "description": "html version of the TitleDE field with annotation references surrounded by spans and inline links to appropriate annotation tables"
-               },
-               "HTMLTitleEN": {
-                  "type": "string",
-                  "description": "html version of the TitleEN field with annotation references surrounded by spans and inline links to appropriate annotation tables"
-               },
-               "HTMLDescriptionDE": {
-                  "type": "string",
-                  "description": "html version of the DescriptionDE field with annotation references surrounded by spans and inline links to appropriate annotation tables. "
-               },
-               "HTMLDescriptionEN": {
-                  "type": "string",
-                  "description": "html version of the DescriptionEN field with annotation references surrounded by spans and inline links to appropriate annotation tables. "
-               },
-               "HTMLBeilagenDE": {
-                  "type": "string",
-                  "description": "html version of the BeilagenDE field with annotation references replaced with <span class='annot'> and inline links to appropriate annotation tables. "
-               },
-               "HTMLBeilagenEN": {
-                  "type": "string",
-                  "description": "html version of the BeilagenEN field with annotation references replaced with <span class='annot'> and inline links to appropriate annotation tables. "
-               },
-               "AllergenAnnotations": {
-                  "type": "array",
-                  "items": {
-                     "$ref": "#/components/schemas/Allergen"
+                  "TitleENMightBeGerman": {
+                     "type": "boolean",
+                     "description": "Whether the English title may actually be in German or untranslated."
                   },
-                  "description": "Allergens found in item description."
-               },
-               "AdditiveAnnotations": {
-                  "type": "array",
-                  "items": {
-                     "$ref": "#/components/schemas/Additive"
+                  "DescriptionENMightBeGerman": {
+                     "type": "boolean",
+                     "description": "Whether the English description may actually be in German or untranslated."
                   },
-                  "description": "Additives found in item description."
-               },
-               "IngredientAnnotations": {
-                  "type": "array",
-                  "items": {
-                     "$ref": "#/components/schemas/Ingredient"
+                  "BeilagenENMightBeGerman": {
+                     "type": "boolean",
+                     "description": "Whether the English side dishes text may actually be in German or untranslated."
                   },
-                  "description": "Ingredients found in item description or pictogram field."
-               }
-            }
-         },
-         "SyncEvent": {
-            "type": "object",
-            "description": "An event representing a synchronization with the upstream server",
-            "required": [
-               "start",
-               "stop"
-            ],
-            "properties": {
-               "start": {
-                  "type": "number",
-                  "description": "Unix timestamp (seconds since epoch) when the synchronization was started",
-                  "example": 1683704244
-               },
-               "stop": {
-                  "type": "number",
-                  "description": "Unix timestamp (seconds since epoch) when the synchronization was stopped",
-                  "example": 1683704246
-               }
-            }
-         },
-         "Additive": {
-            "type": "string",
-            "description": "An additive of an item. The numbers mean:\n\n* `1` - contains colour additives\n* `2` - contains caffeine\n* `4` - contains preservatives\n* `5` - contains sweeteners\n* `7` - contains antioxidant\n* `8` - contains flavour enhancers\n* `9` - sulphurated\n* `10` - blackened\n* `11` - waxed\n* `12` - contains phosphate\n* `13` - contains sweeteners = contains a source of phenylalanine\n* `30` - compound coating\n",
-            "enum": [
-               "1",
-               "2",
-               "4",
-               "5",
-               "7",
-               "8",
-               "9",
-               "10",
-               "11",
-               "12",
-               "13",
-               "30"
-           ]
-         },
-         "Allergen": {
-            "type": "string",
-            "description": "An allergen of an item. The abbreviations mean:\n\n* `Wz` - cereals containing gluten wheat (spelt, kamut)\n* `Ro` - cereals containing gluten rye\n* `Ge` - cereals containing gluten barley\n* `Hf` - cereals containing gluten oats\n* `Kr` - contains crustaceans\n* `Ei` - eggs\n* `Fi` - fish\n* `Er` - peanuts\n* `So` - soybeans\n* `Mi` - milk/lactose\n* `Man` - almonds\n* `Hs` - hazelnuts\n* `Wa` - walnuts\n* `Ka` - cashew nuts\n* `Pe` - pecan nuts\n* `Pa` - brazil nuts\n* `Pi` - pistachios\n* `Mac` - macadamia nuts\n* `Sel` - celeriac\n* `Sen` - mustard\n* `Ses` - sesame\n* `Su` - sulphur dioxide and sulphites\n* `Lu` - lupines\n* `We` - mollusca\n",
-            "enum": [
-               "Wz",
-               "Ro",
-               "Ge",
-               "Hf",
-               "Kr",
-               "Ei",
-               "Fi",
-               "Er",
-               "So",
-               "Mi",
-               "Man",
-               "Hs",
-               "Wa",
-               "Ka",
-               "Pe",
-               "Pa",
-               "Pi",
-               "Mac",
-               "Sel",
-               "Sen",
-               "Ses",
-               "Su",
-               "Lu",
-               "We"
-            ]
-         },
-         "Ingredient": {
-            "type": "string",
-            "description": "An ingredient of an item. The abbreviations mean:\n\n * `S` - Pork\n * `R` - Beef\n * `G` - Poultry\n * `L` - Lamb\n * `W` - Game\n * `F` - Fish\n * `V` - Vegetarian\n * `veg` - Vegan\n * `Bio` - organic (certified by DE-ÖKO-006)\n * `MSC` - sustainable fish (certified by MSC - C - 51840)\n * `A` - with alcohol\n * `Gf` - Gluten Free\n * `MV` - Mensa Vital\n * `CO2` - CO2 Neutral\n",
-            "enum": [
-               "S",
-               "R",
-               "G",
-               "L",
-               "W",
-               "F",
-               "V",
-               "veg",
-               "Bio",
-               "MSC",
-               "A",
-               "Gf",
-               "MV",
-               "CO2"
-            ]
-         },
-         "HealthyStatus": {
-            "type": "object",
-            "description": "A status indicating that the API is healthy",
-            "required": [
-               "status"
-            ],
-            "properties": {
-               "status": {
-                  "type": "string",
-                  "enum": [
-                     "healthy"
-                  ]
-               }
-            }
-         },
-         "InternalServerError": {
-            "type": "object",
-            "description": "An error indicating that an internal server error occurred",
-            "required": [
-               "status"
-            ],
-            "properties": {
-               "status": {
-                  "type": "string",
-                  "enum": [
-                     "Internal Server Error"
-                  ]
-               }
-            }
-         },
-         "NotFoundError": {
-            "type": "object",
-            "description": "An error indicating that the value was not found",
-            "required": [
-               "status"
-            ],
-            "properties": {
-               "status": {
-                  "type": "string",
-                  "enum": [
-                     "Not Found"
-                  ]
-               }
-            }
-         },
-         "AnnotationLabel": {
-            "type": "object",
-            "description": "Localized labels for an annotation or dietary category code.",
-            "required": [
-               "DE",
-               "EN"
-            ],
-            "properties": {
-               "DE": {
-                  "type": "string",
-                  "description": "German description",
-                  "example": "mit Farbstoff"
-               },
-               "EN": {
-                  "type": "string",
-                  "description": "English description",
-                  "example": "contains colour additives"
-               }
-            }
-         },
-         "Annotations": {
-            "type": "object",
-            "description": "Lookup tables for all known additive, allergen, ingredient, and dietary category codes.",
-            "required": [
-               "Additives",
-               "Allergens",
-               "Ingredients",
-               "DietaryCategories"
-            ],
-            "properties": {
-               "Additives": {
-                  "type": "object",
-                  "additionalProperties": {
-                     "$ref": "#/components/schemas/AnnotationLabel"
+                  "DietaryCategory": {
+                     "type": "string",
+                     "description": "the dietary category of the menu item",
+                     "example": "meat",
+                     "enum": [
+                        "meat",
+                        "fish",
+                        "vegetarian",
+                        "vegan"
+                     ]
+                  },
+                  "Kh": {
+                     "type": "number",
+                     "format": "float",
+                     "description": "amount of carbohydrates in grams",
+                     "example": 107.9
+                  },
+                  "Zucker": {
+                     "type": "number",
+                     "format": "float",
+                     "description": "amount of sugar in grams",
+                     "example": 56.9
+                  },
+                  "Ballaststoffe": {
+                     "type": "number",
+                     "format": "float",
+                     "description": "amount of dietary fibre in grams",
+                     "example": 0
+                  },
+                  "Eiweiss": {
+                     "type": "number",
+                     "format": "float",
+                     "description": "amount of protein in grams",
+                     "example": 14.1
+                  },
+                  "Salz": {
+                     "type": "number",
+                     "format": "float",
+                     "description": "amount of salt in grams",
+                     "example": 1.2
+                  },
+                  "HTMLTitleDE": {
+                     "type": "string",
+                     "description": "html version of the TitleDE field with annotation references surrounded by spans and inline links to appropriate annotation tables"
+                  },
+                  "HTMLTitleEN": {
+                     "type": "string",
+                     "description": "html version of the TitleEN field with annotation references surrounded by spans and inline links to appropriate annotation tables"
+                  },
+                  "HTMLDescriptionDE": {
+                     "type": "string",
+                     "description": "html version of the DescriptionDE field with annotation references surrounded by spans and inline links to appropriate annotation tables. "
+                  },
+                  "HTMLDescriptionEN": {
+                     "type": "string",
+                     "description": "html version of the DescriptionEN field with annotation references surrounded by spans and inline links to appropriate annotation tables. "
+                  },
+                  "HTMLBeilagenDE": {
+                     "type": "string",
+                     "description": "html version of the BeilagenDE field with annotation references replaced with <span class='annot'> and inline links to appropriate annotation tables. "
+                  },
+                  "HTMLBeilagenEN": {
+                     "type": "string",
+                     "description": "html version of the BeilagenEN field with annotation references replaced with <span class='annot'> and inline links to appropriate annotation tables. "
+                  },
+                  "AllergenAnnotations": {
+                     "type": "array",
+                     "items": {
+                        "$ref": "#/components/schemas/Allergen"
+                     },
+                     "description": "Allergens found in item description."
+                  },
+                  "AdditiveAnnotations": {
+                     "type": "array",
+                     "items": {
+                        "$ref": "#/components/schemas/Additive"
+                     },
+                     "description": "Additives found in item description."
+                  },
+                  "IngredientAnnotations": {
+                     "type": "array",
+                     "items": {
+                        "$ref": "#/components/schemas/Ingredient"
+                     },
+                     "description": "Ingredients found in item description or pictogram field."
                   }
-               },
-               "Allergens": {
-                  "type": "object",
-                  "additionalProperties": {
-                     "$ref": "#/components/schemas/AnnotationLabel"
+               }
+            },
+            "SyncEvent": {
+               "type": "object",
+               "description": "An event representing a synchronization with the upstream server",
+               "required": [
+                  "start",
+                  "stop"
+               ],
+               "properties": {
+                  "start": {
+                     "type": "number",
+                     "description": "Unix timestamp (seconds since epoch) when the synchronization was started",
+                     "example": 1683704244
+                  },
+                  "stop": {
+                     "type": "number",
+                     "description": "Unix timestamp (seconds since epoch) when the synchronization was stopped",
+                     "example": 1683704246
                   }
-               },
-               "Ingredients": {
-                  "type": "object",
-                  "additionalProperties": {
-                     "$ref": "#/components/schemas/AnnotationLabel"
+               }
+            },
+            "Additive": {
+               "type": "string",
+               "description": "An additive of an item. The numbers mean:\n\n* `1` - contains colour additives\n* `2` - contains caffeine\n* `4` - contains preservatives\n* `5` - contains sweeteners\n* `7` - contains antioxidant\n* `8` - contains flavour enhancers\n* `9` - sulphurated\n* `10` - blackened\n* `11` - waxed\n* `12` - contains phosphate\n* `13` - contains sweeteners = contains a source of phenylalanine\n* `30` - compound coating\n",
+               "enum": [
+                  "1",
+                  "2",
+                  "4",
+                  "5",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "30"
+               ]
+            },
+            "Allergen": {
+               "type": "string",
+               "description": "An allergen of an item. The abbreviations mean:\n\n* `Wz` - cereals containing gluten wheat (spelt, kamut)\n* `Ro` - cereals containing gluten rye\n* `Ge` - cereals containing gluten barley\n* `Hf` - cereals containing gluten oats\n* `Kr` - contains crustaceans\n* `Ei` - eggs\n* `Fi` - fish\n* `Er` - peanuts\n* `So` - soybeans\n* `Mi` - milk/lactose\n* `Man` - almonds\n* `Hs` - hazelnuts\n* `Wa` - walnuts\n* `Ka` - cashew nuts\n* `Pe` - pecan nuts\n* `Pa` - brazil nuts\n* `Pi` - pistachios\n* `Mac` - macadamia nuts\n* `Sel` - celeriac\n* `Sen` - mustard\n* `Ses` - sesame\n* `Su` - sulphur dioxide and sulphites\n* `Lu` - lupines\n* `We` - mollusca\n",
+               "enum": [
+                  "Wz",
+                  "Ro",
+                  "Ge",
+                  "Hf",
+                  "Kr",
+                  "Ei",
+                  "Fi",
+                  "Er",
+                  "So",
+                  "Mi",
+                  "Man",
+                  "Hs",
+                  "Wa",
+                  "Ka",
+                  "Pe",
+                  "Pa",
+                  "Pi",
+                  "Mac",
+                  "Sel",
+                  "Sen",
+                  "Ses",
+                  "Su",
+                  "Lu",
+                  "We"
+               ]
+            },
+            "Ingredient": {
+               "type": "string",
+               "description": "An ingredient of an item. The abbreviations mean:\n\n * `S` - Pork\n * `R` - Beef\n * `G` - Poultry\n * `L` - Lamb\n * `W` - Game\n * `F` - Fish\n * `V` - Vegetarian\n * `veg` - Vegan\n * `Bio` - organic (certified by DE-ÖKO-006)\n * `MSC` - sustainable fish (certified by MSC - C - 51840)\n * `A` - with alcohol\n * `Gf` - Gluten Free\n * `MV` - Mensa Vital\n * `CO2` - CO2 Neutral\n",
+               "enum": [
+                  "S",
+                  "R",
+                  "G",
+                  "L",
+                  "W",
+                  "F",
+                  "V",
+                  "veg",
+                  "Bio",
+                  "MSC",
+                  "A",
+                  "Gf",
+                  "MV",
+                  "CO2"
+               ]
+            },
+            "HealthyStatus": {
+               "type": "object",
+               "description": "A status indicating that the API is healthy",
+               "required": [
+                  "status"
+               ],
+               "properties": {
+                  "status": {
+                     "type": "string",
+                     "enum": [
+                        "healthy"
+                     ]
                   }
-               },
-               "DietaryCategories": {
-                  "type": "object",
-                  "additionalProperties": {
-                     "$ref": "#/components/schemas/AnnotationLabel"
+               }
+            },
+            "InternalServerError": {
+               "type": "object",
+               "description": "An error indicating that an internal server error occurred",
+               "required": [
+                  "status"
+               ],
+               "properties": {
+                  "status": {
+                     "type": "string",
+                     "enum": [
+                        "Internal Server Error"
+                     ]
+                  }
+               }
+            },
+            "NotFoundError": {
+               "type": "object",
+               "description": "An error indicating that the value was not found",
+               "required": [
+                  "status"
+               ],
+               "properties": {
+                  "status": {
+                     "type": "string",
+                     "enum": [
+                        "Not Found"
+                     ]
+                  }
+               }
+            },
+            "AnnotationLabel": {
+               "type": "object",
+               "description": "Localized labels for an annotation or dietary category code.",
+               "required": [
+                  "DE",
+                  "EN"
+               ],
+               "properties": {
+                  "DE": {
+                     "type": "string",
+                     "description": "German description",
+                     "example": "mit Farbstoff"
+                  },
+                  "EN": {
+                     "type": "string",
+                     "description": "English description",
+                     "example": "contains colour additives"
+                  }
+               }
+            },
+            "Annotations": {
+               "type": "object",
+               "description": "Lookup tables for all known additive, allergen, ingredient, and dietary category codes.",
+               "required": [
+                  "Additives",
+                  "Allergens",
+                  "Ingredients",
+                  "DietaryCategories"
+               ],
+               "properties": {
+                  "Additives": {
+                     "type": "object",
+                     "additionalProperties": {
+                        "$ref": "#/components/schemas/AnnotationLabel"
+                     }
+                  },
+                  "Allergens": {
+                     "type": "object",
+                     "additionalProperties": {
+                        "$ref": "#/components/schemas/AnnotationLabel"
+                     }
+                  },
+                  "Ingredients": {
+                     "type": "object",
+                     "additionalProperties": {
+                        "$ref": "#/components/schemas/AnnotationLabel"
+                     }
+                  },
+                  "DietaryCategories": {
+                     "type": "object",
+                     "additionalProperties": {
+                        "$ref": "#/components/schemas/AnnotationLabel"
+                     }
                   }
                }
             }
          }
       }
    }
-}

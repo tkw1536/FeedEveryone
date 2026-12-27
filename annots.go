@@ -11,6 +11,7 @@ import (
 	"github.com/rs/zerolog"
 	"github.com/tkw1536/faulunch/internal"
 	"github.com/tkw1536/faulunch/internal/annotations"
+	"github.com/tkw1536/faulunch/internal/sort"
 )
 
 var annotationPattern = regexp.MustCompile(`\([^)\s]+\)`)
@@ -36,9 +37,9 @@ func (item *MenuItem) extractAnnotations(logger *zerolog.Logger) {
 	// store all the additive and ingredient data
 	// then sort it for convenience
 
-	internal.SetJSONData(&item.AdditiveAnnotations, internal.SortedKeysOf(additives, func(a, b annotations.Additive) int { return a.Cmp(b) }))
-	internal.SetJSONData(&item.AllergenAnnotations, internal.SortedKeysOf(allergens, func(a, b annotations.Allergen) int { return a.Cmp(b) }))
-	internal.SetJSONData(&item.IngredientAnnotations, internal.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) }))
+	internal.SetJSONData(&item.AdditiveAnnotations, sort.SortedKeysOf(additives, func(a, b annotations.Additive) int { return a.Cmp(b) }))
+	internal.SetJSONData(&item.AllergenAnnotations, sort.SortedKeysOf(allergens, func(a, b annotations.Allergen) int { return a.Cmp(b) }))
+	internal.SetJSONData(&item.IngredientAnnotations, sort.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) }))
 }
 
 // RenderAnnotations renders annotations in the provided text
@@ -228,6 +229,6 @@ func (menu *MenuItem) parseIngredients(s string, logger *zerolog.Logger) []annot
 		ingredients[ing] = struct{}{}
 	}
 
-	ings := internal.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) })
+	ings := sort.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) })
 	return ings
 }

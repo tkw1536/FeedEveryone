@@ -8,6 +8,7 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/tkw1536/faulunch/internal/annotations"
+	"github.com/tkw1536/faulunch/internal/lang"
 	"github.com/tkw1536/faulunch/internal/location"
 	"github.com/tkw1536/faulunch/internal/ltime"
 	"github.com/tkw1536/faulunch/internal/types"
@@ -51,6 +52,10 @@ type MenuItem struct {
 	GlutenFree      bool            // is this gluten free?
 	DietaryCategory DietaryCategory // the dietary category of this item
 
+	TitleENMightBeGerman       bool // whether TitleEN may actually be in German or untranslated
+	DescriptionENMightBeGerman bool // whether DescriptionEN may actually be in German or untranslated
+	BeilagenENMightBeGerman    bool // whether BeilagenEN may actually be in German or untranslated
+
 	// Annotations properly replaced with <span class='#type'> and inside <sup>s
 	HTMLTitleDE       template.HTML
 	HTMLTitleEN       template.HTML
@@ -88,6 +93,13 @@ func (m *MenuItem) UpdateComputedFields(logger *zerolog.Logger) {
 	m.extractAnnotations(logger)
 	m.extractGlutenFree()
 	m.extractDietaryCategory()
+	m.extractEnglishTranslationFlags()
+}
+
+func (m *MenuItem) extractEnglishTranslationFlags() {
+	m.TitleENMightBeGerman = lang.EnglishTextMightBeGerman(m.TitleDE, m.TitleEN)
+	m.DescriptionENMightBeGerman = lang.EnglishTextMightBeGerman(m.DescriptionDE, m.DescriptionEN)
+	m.BeilagenENMightBeGerman = lang.EnglishTextMightBeGerman(m.BeilagenDE, m.BeilagenEN)
 }
 
 func (m *MenuItem) translateCategoryNames(logger *zerolog.Logger) {
