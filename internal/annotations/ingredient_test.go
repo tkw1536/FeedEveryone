@@ -112,14 +112,20 @@ func TestIngredient_LocalizedDef(t *testing.T) {
 		{
 			name:   "Vegetarian",
 			i:      annotations.Vegetarian,
-			wantEN: "<a class='annot' href='#ing-V' title='vegetarian'>vegetarian</a>",
-			wantDE: "<a class='annot' href='#ing-V' title='Vegetarisch'>Vegetarisch</a>",
+			wantEN: "<a class='annot' href='#ing-V' title='vegetarian'><span aria-hidden='true'>🥕</span> vegetarian</a>",
+			wantDE: "<a class='annot' href='#ing-V' title='Vegetarisch'><span aria-hidden='true'>🥕</span> Vegetarisch</a>",
 		},
 		{
 			name:   "Vegan",
 			i:      annotations.Vegan,
-			wantEN: "<a class='annot' href='#ing-veg' title='vegan'>vegan</a>",
-			wantDE: "<a class='annot' href='#ing-veg' title='Vegan'>Vegan</a>",
+			wantEN: "<a class='annot' href='#ing-veg' title='vegan'><span aria-hidden='true'>🌱</span> vegan</a>",
+			wantDE: "<a class='annot' href='#ing-veg' title='Vegan'><span aria-hidden='true'>🌱</span> Vegan</a>",
+		},
+		{
+			name:   "Glutenfree",
+			i:      annotations.Glutenfree,
+			wantEN: "<a class='annot' href='#ing-Gf' title='gluten free'><span aria-hidden='true'>🚫🌾</span> gluten free</a>",
+			wantDE: "<a class='annot' href='#ing-Gf' title='Glutenfrei'><span aria-hidden='true'>🚫🌾</span> Glutenfrei</a>",
 		},
 	}
 

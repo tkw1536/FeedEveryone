@@ -345,7 +345,7 @@
                                 {{ . }}
                             </th>
                             <td>
-                                {{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
+                                {{ with .Icon }}<span aria-hidden="true">{{ . }}</span> {{ end }}{{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
                             </td>
                         </tr>
                     {{ end }}

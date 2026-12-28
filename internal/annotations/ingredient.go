@@ -100,6 +100,37 @@ func (i Ingredient) Normalize() (Ingredient, bool) {
 	return key, ok
 }
 
+var ingredientIcon = map[Ingredient]string{
+	Vegetarian: "🥕",
+
+	Beef:    "🐄",
+	Poultry: "🍗",
+	Lamb:    "🐑",
+	FishI:   "🐟",
+	Pork:    "🐖",
+	Game:    "🦌",
+
+	Vegan:      "🌱",
+	MensaVital: "💚",
+	Organic:    "🌿",
+	FishMSC:    "🎣",
+
+	Alcohol:    "🍷",
+	Glutenfree: "🚫🌾",
+	CO2Neutral: "🌍",
+}
+
+func (i Ingredient) Icon() string {
+	return ingredientIcon[i]
+}
+
+func (i Ingredient) defLabel(text string) string {
+	if icon := i.Icon(); icon != "" {
+		return "<span aria-hidden='true'>" + icon + "</span> " + text
+	}
+	return text
+}
+
 func (i Ingredient) ENString() string {
 	return ingredientEN[i]
 }
@@ -107,7 +138,7 @@ func (i Ingredient) ENHTML() template.HTML {
 	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.ENString() + "'>" + string(i) + "</a>")
 }
 func (i Ingredient) ENDef() template.HTML {
-	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.ENString() + "'>" + i.ENString() + "</a>")
+	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.ENString() + "'>" + i.defLabel(i.ENString()) + "</a>")
 }
 
 func (i Ingredient) DEString() string {
@@ -117,5 +148,5 @@ func (i Ingredient) DEHTML() template.HTML {
 	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.DEString() + "'>" + string(i) + "</a>")
 }
 func (i Ingredient) DEDef() template.HTML {
-	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.DEString() + "'>" + i.DEString() + "</a>")
+	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.DEString() + "'>" + i.defLabel(i.DEString()) + "</a>")
 }
