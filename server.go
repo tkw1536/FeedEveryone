@@ -138,6 +138,16 @@ func (server *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			server.HandleMenu(loc, day, false, w, r)
 		})
 
+		// stats
+		server.mux.HandleFunc("GET /en/stats/{location}", func(w http.ResponseWriter, r *http.Request) {
+			loc := location.Location(r.PathValue("location"))
+			server.HandleStats(loc, true, w, r)
+		})
+		server.mux.HandleFunc("GET /de/stats/{location}", func(w http.ResponseWriter, r *http.Request) {
+			loc := location.Location(r.PathValue("location"))
+			server.HandleStats(loc, false, w, r)
+		})
+
 		// API
 		server.registerAPIRoutes()
 	})
@@ -348,4 +358,46 @@ func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english b
 		err := apiServerTemplate.ExecuteTemplate(w, "menu.html", mc)
 		logger.Debug().Err(err).Msg("ExecuteTemplate")
 	}
+}
+
+type statsContext struct {
+	globalContext
+
+	Location location.Location
+	Stats    LocationStats
+}
+
+func (server *Server) HandleStats(loc location.Location, english bool, w http.ResponseWriter, r *http.Request) {
+	logger := server.Logger.With().Str("route", "HandleStats").Str("location", string(loc)).Logger()
+
+	exists, err := server.API.KnowsLocation(loc)
+	logger.Debug().Err(err).Bool("exists", exists).Msg("API.KnowsLocation")
+	if err != nil || !exists {
+		http.NotFound(w, r)
+		return
+	}
+
+	st, err := server.API.LocationStats(r.Context(), loc)
+	logger.Debug().Err(err).Msg("API.LocationStats")
+	if err != nil {
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+
+	ctx := statsContext{
+		globalContext: globalContext{
+			English:    english,
+			requestURI: r.URL.RequestURI(),
+			legal:      server.Legal,
+		},
+		Location: loc,
+		Stats:    st,
+	}
+	if err := ctx.loadLastSync(r.Context(), &server.API); err != nil {
+		logger.Debug().Err(err).Msg("LoadLastSync")
+	}
+
+	w.Header().Add("Content-Type", "text/html")
+	err = apiServerTemplate.ExecuteTemplate(w, "stats.html", ctx)
+	logger.Debug().Err(err).Msg("ExecuteTemplate")
 }

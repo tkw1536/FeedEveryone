@@ -245,7 +245,7 @@ var locationDescriptions = map[Location]LocationDescription{
 		City:     "Ingolstadt",
 	},
 	MensaLmp: {
-		Name:      "Mensa Langemarkplatz",
+		Name:      "Mensa Langemarckplatz",
 		Refactory: true,
 
 		Street:   "Langemarckplatz",

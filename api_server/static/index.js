@@ -308,3 +308,203 @@
 
     doSort(null, true);
 })();
+
+(function () {
+    document.querySelectorAll('svg.stats-svg').forEach((svg) => {
+        const circles = Array.from(svg.querySelectorAll('circle[data-idx]'));
+        if (circles.length === 0) return;
+
+        // Suppress native SVG <title> hover tooltips once the custom tooltip is active;
+        // the <svg>'s aria-label keeps the accessible name for screen readers.
+        svg.querySelectorAll('title').forEach((t) => t.remove());
+
+        const byIdx = new Map();
+        circles.forEach((c) => {
+            const idx = c.getAttribute('data-idx');
+            if (!byIdx.has(idx)) {
+                byIdx.set(idx, {
+                    x: parseFloat(c.getAttribute('cx')),
+                    label: c.getAttribute('data-label'),
+                    points: [],
+                });
+            }
+            byIdx.get(idx).points.push({
+                circle: c,
+                series: c.getAttribute('data-series'),
+                value: c.getAttribute('data-value'),
+                color: c.getAttribute('data-color'),
+            });
+        });
+
+        const columns = Array.from(byIdx.values()).sort((a, b) => a.x - b.x);
+        const crosshair = svg.querySelector('.stats-crosshair');
+        const vb = svg.viewBox.baseVal;
+        const container = svg.parentElement;
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'stats-tooltip';
+        tooltip.hidden = true;
+        container.appendChild(tooltip);
+
+        let activeCircles = [];
+        const clear = () => {
+            if (crosshair) crosshair.setAttribute('visibility', 'hidden');
+            tooltip.hidden = true;
+            activeCircles.forEach((c) => c.setAttribute('r', '3'));
+            activeCircles = [];
+        };
+
+        const show = (evt) => {
+            const rect = svg.getBoundingClientRect();
+            const svgX = ((evt.clientX - rect.left) / rect.width) * vb.width;
+
+            let best = columns[0];
+            let bestDist = Math.abs(svgX - best.x);
+            for (let i = 1; i < columns.length; i++) {
+                const d = Math.abs(svgX - columns[i].x);
+                if (d < bestDist) {
+                    best = columns[i];
+                    bestDist = d;
+                }
+            }
+
+            activeCircles.forEach((c) => c.setAttribute('r', '3'));
+            activeCircles = best.points.map((p) => {
+                p.circle.setAttribute('r', '5.5');
+                return p.circle;
+            });
+
+            if (crosshair) {
+                crosshair.setAttribute('x1', best.x);
+                crosshair.setAttribute('x2', best.x);
+                crosshair.setAttribute('visibility', 'visible');
+            }
+
+            tooltip.innerHTML = '';
+            const heading = document.createElement('div');
+            heading.className = 'stats-tooltip-title';
+            heading.textContent = best.label;
+            tooltip.appendChild(heading);
+
+            best.points.forEach((p) => {
+                const row = document.createElement('div');
+                row.className = 'stats-tooltip-row';
+
+                const dot = document.createElement('span');
+                dot.className = 'stats-tooltip-dot';
+                dot.style.backgroundColor = p.color;
+
+                const name = document.createElement('span');
+                name.textContent = p.series;
+
+                const val = document.createElement('strong');
+                val.textContent = p.value;
+
+                row.append(dot, name, val);
+                tooltip.appendChild(row);
+            });
+
+            tooltip.hidden = false;
+            const cRect = container.getBoundingClientRect();
+            const pxX = ((best.x / vb.width) * rect.width) + (rect.left - cRect.left);
+            const tipW = tooltip.offsetWidth;
+            const flipLeft = pxX + 14 + tipW > cRect.width;
+            tooltip.style.left = (flipLeft ? pxX - tipW - 14 : pxX + 14) + 'px';
+            tooltip.style.top = (rect.top - cRect.top + 32) + 'px';
+        };
+
+        svg.addEventListener('pointermove', show);
+        svg.addEventListener('pointerdown', show);
+        svg.addEventListener('pointerleave', clear);
+    });
+
+    document.querySelectorAll('svg.stats-stacked-svg').forEach((svg) => {
+        const rects = Array.from(svg.querySelectorAll('rect[data-idx]'));
+        if (rects.length === 0) return;
+
+        svg.querySelectorAll('title').forEach((t) => t.remove());
+
+        const byIdx = new Map();
+        rects.forEach((r) => {
+            const idx = r.getAttribute('data-idx');
+            if (!byIdx.has(idx)) {
+                byIdx.set(idx, {
+                    x: parseFloat(r.getAttribute('data-cx')),
+                    label: r.getAttribute('data-label'),
+                    points: [],
+                });
+            }
+            byIdx.get(idx).points.push({
+                series: r.getAttribute('data-series'),
+                value: r.getAttribute('data-value'),
+                color: r.getAttribute('data-color'),
+            });
+        });
+
+        // Show segments top-to-bottom matching the visual stack order
+        const columns = Array.from(byIdx.values()).sort((a, b) => a.x - b.x);
+        columns.forEach((col) => col.points.reverse());
+
+        const vb = svg.viewBox.baseVal;
+        const container = svg.parentElement;
+        container.style.position = 'relative';
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'stats-tooltip';
+        tooltip.hidden = true;
+        container.appendChild(tooltip);
+
+        const clear = () => { tooltip.hidden = true; };
+
+        const show = (evt) => {
+            const rect = svg.getBoundingClientRect();
+            const svgX = ((evt.clientX - rect.left) / rect.width) * vb.width;
+
+            let best = columns[0];
+            let bestDist = Math.abs(svgX - best.x);
+            for (let i = 1; i < columns.length; i++) {
+                const d = Math.abs(svgX - columns[i].x);
+                if (d < bestDist) {
+                    best = columns[i];
+                    bestDist = d;
+                }
+            }
+
+            tooltip.innerHTML = '';
+            const heading = document.createElement('div');
+            heading.className = 'stats-tooltip-title';
+            heading.textContent = best.label;
+            tooltip.appendChild(heading);
+
+            best.points.forEach((p) => {
+                const row = document.createElement('div');
+                row.className = 'stats-tooltip-row';
+
+                const dot = document.createElement('span');
+                dot.className = 'stats-tooltip-dot';
+                dot.style.backgroundColor = p.color;
+
+                const name = document.createElement('span');
+                name.textContent = p.series;
+
+                const val = document.createElement('strong');
+                val.textContent = p.value;
+
+                row.append(dot, name, val);
+                tooltip.appendChild(row);
+            });
+
+            tooltip.hidden = false;
+            const cRect = container.getBoundingClientRect();
+            const pxX = ((best.x / vb.width) * rect.width) + (rect.left - cRect.left);
+            const tipW = tooltip.offsetWidth;
+            const flipLeft = pxX + 14 + tipW > cRect.width;
+            tooltip.style.left = (flipLeft ? pxX - tipW - 14 : pxX + 14) + 'px';
+            tooltip.style.top = (rect.top - cRect.top + 16) + 'px';
+        };
+
+        svg.addEventListener('pointermove', show);
+        svg.addEventListener('pointerdown', show);
+        svg.addEventListener('pointerleave', clear);
+    });
+})();

@@ -1,0 +1,93 @@
+{{ template "inc_head.html" . }}
+{{ $loc := .Location.Description }}
+{{ $english := .English }}
+<title>FauLunch - {{ $loc.Name }} - {{ if $english }}Statistics{{ else }}Statistiken{{ end }}</title>
+<meta name="description" content="{{ if $english }}Monthly menu statistics for {{ $loc.Name }}{{ else }}Monatliche Menü-Statistiken für {{ $loc.Name }}{{ end }}">
+
+<header>
+    <h1>
+        FauLunch - {{ $loc.Name }}
+        <small>{{ if $english }}Statistics{{ else }}Statistiken{{ end }}</small>
+    </h1>
+    <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
+        <p id='add-share-button'>
+            {{ .Alternate }}
+        </p>
+        <p>
+            {{ if $english }}
+                <a href="/en/{{ .Location }}/">Current Menu</a>
+                ·
+                <a href="/en/">Back To Overview</a>
+            {{ else }}
+                <a href="/de/{{ .Location }}/">Aktuelles Menü</a>
+                ·
+                <a href="/de/">Zurück zur Übersicht</a>
+            {{ end }}
+        </p>
+    </nav>
+</header>
+
+<main>
+    {{ if $english }}
+        <p>
+            Menu statistics for <em>{{ $loc.Name }}</em> ({{ $loc.Address }}). Monthly charts only include months with at least 5 open days.
+        </p>
+    {{ else }}
+        <p>
+            Menü-Statistiken für <em>{{ $loc.Name }}</em> ({{ $loc.Address }}). Monatliche Diagramme berücksichtigen nur Monate mit mindestens 5 Öffnungstagen.
+        </p>
+    {{ end }}
+
+    {{ if .Stats.Months }}
+        <section class="stats-section">
+            <h2 id="dietary-mix">
+                {{ if $english }}Dietary mix{{ else }}Ernährungsform{{ end }}
+            </h2>
+            <div class="stats-bars">
+                <figure class="stats-bar-card">
+                    <figcaption>{{ if $english }}Overall{{ else }}Gesamt{{ end }}</figcaption>
+                    {{ .Stats.DietaryMixSVG $english }}
+                </figure>
+
+                <figure class="stats-bar-card">
+                    <figcaption>{{ if $english }}By weekday{{ else }}Nach Wochentag{{ end }}</figcaption>
+                    {{ .Stats.WeekdaysSVG $english }}
+                </figure>
+            </div>
+            <p class="stats-note">
+                {{ if $english }}
+                    Overall, {{ .Stats.GlutenFreePercent }} of dishes are gluten-free.
+                {{ else }}
+                    Insgesamt sind {{ .Stats.GlutenFreePercent }} der Gerichte glutenfrei.
+                {{ end }}
+            </p>
+        </section>
+
+        <section class="stats-chart">
+            <h2 id="dietary-share">
+                {{ if $english }}Share of dishes by dietary category{{ else }}Anteil der Gerichte nach Ernährungsform{{ end }}
+            </h2>
+            {{ .Stats.DietaryShareSVG $english }}
+        </section>
+
+        <section class="stats-chart">
+            <h2 id="prices">
+                {{ if $english }}Average meal prices{{ else }}Durchschnittliche Preise{{ end }}
+            </h2>
+            {{ .Stats.PricesSVG $english }}
+        </section>
+
+        <section class="stats-chart">
+            <h2 id="dishes-per-day">
+                {{ if $english }}Average dishes per open day{{ else }}Durchschnittliche Gerichte pro Öffnungstag{{ end }}
+            </h2>
+            {{ .Stats.DishesPerDaySVG $english }}
+        </section>
+    {{ else }}
+        <p>
+            {{ if $english }}Not enough historical data is available yet for this location.{{ else }}Für diesen Standort liegen noch nicht genügend historische Daten vor.{{ end }}
+        </p>
+    {{ end }}
+</main>
+
+{{ template "inc_footer.html" . }}

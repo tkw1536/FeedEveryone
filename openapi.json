@@ -147,6 +147,59 @@
             }
          }
       },
+      "/stats/{locationID}": {
+         "get": {
+            "tags": [
+               "stats"
+            ],
+            "summary": "Get monthly statistics for a location",
+            "description": "Return monthly aggregated menu statistics (dietary counts, dish totals, and average prices) for full months (at least 5 open days).",
+            "parameters": [
+               {
+                  "in": "path",
+                  "name": "locationID",
+                  "example": "mensa-sued",
+                  "schema": {
+                     "type": "string"
+                  },
+                  "required": true,
+                  "description": "ID of location to fetch statistics for."
+               }
+            ],
+            "responses": {
+               "200": {
+                  "description": "Monthly location statistics",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "$ref": "#/components/schemas/LocationStats"
+                        }
+                     }
+                  }
+               },
+               "404": {
+                  "description": "Location Not Found",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "$ref": "#/components/schemas/NotFoundError"
+                        }
+                     }
+                  }
+               },
+               "500": {
+                  "description": "Lookup failed",
+                  "content": {
+                     "application/json": {
+                        "schema": {
+                           "$ref": "#/components/schemas/InternalServerError"
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      },
       "/menu/{locationID}": {
          "get": {
             "tags": [
@@ -776,6 +829,193 @@
                      "type": "object",
                      "additionalProperties": {
                         "$ref": "#/components/schemas/AnnotationLabel"
+                     }
+                  }
+               }
+            },
+            "MonthlyStats": {
+               "type": "object",
+               "description": "Aggregated statistics for a single location and month.",
+               "required": [
+                  "Month",
+                  "Days",
+                  "Total",
+                  "Vegan",
+                  "Vegetarian",
+                  "Fish",
+                  "Meat",
+                  "GlutenFree",
+                  "AvgPreis1",
+                  "AvgPreis2",
+                  "AvgPreis3"
+               ],
+               "properties": {
+                  "Month": {
+                     "type": "string",
+                     "example": "2023-02"
+                  },
+                  "Days": {
+                     "type": "integer",
+                     "example": 20
+                  },
+                  "Total": {
+                     "type": "integer",
+                     "example": 89
+                  },
+                  "Vegan": {
+                     "type": "integer",
+                     "example": 24
+                  },
+                  "Vegetarian": {
+                     "type": "integer",
+                     "example": 14
+                  },
+                  "Fish": {
+                     "type": "integer",
+                     "example": 14
+                  },
+                  "Meat": {
+                     "type": "integer",
+                     "example": 37
+                  },
+                  "GlutenFree": {
+                     "type": "integer",
+                     "example": 14
+                  },
+                  "AvgPreis1": {
+                     "type": "number",
+                     "example": 3.15
+                  },
+                  "AvgPreis2": {
+                     "type": "number",
+                     "example": 4.21
+                  },
+                  "AvgPreis3": {
+                     "type": "number",
+                     "example": 6.23
+                  }
+               }
+            },
+            "TotalsStats": {
+               "type": "object",
+               "description": "Overall aggregated counts for a single location.",
+               "required": [
+                  "Days",
+                  "Total",
+                  "Vegan",
+                  "Vegetarian",
+                  "Fish",
+                  "Meat",
+                  "GlutenFree"
+               ],
+               "properties": {
+                  "Days": {
+                     "type": "integer",
+                     "example": 941
+                  },
+                  "Total": {
+                     "type": "integer",
+                     "example": 3021
+                  },
+                  "Vegan": {
+                     "type": "integer",
+                     "example": 1150
+                  },
+                  "Vegetarian": {
+                     "type": "integer",
+                     "example": 530
+                  },
+                  "Fish": {
+                     "type": "integer",
+                     "example": 290
+                  },
+                  "Meat": {
+                     "type": "integer",
+                     "example": 1051
+                  },
+                  "GlutenFree": {
+                     "type": "integer",
+                     "example": 490
+                  }
+               }
+            },
+            "WeekdayStats": {
+               "type": "object",
+               "description": "Aggregated counts for a single weekday (1=Monday .. 7=Sunday).",
+               "required": [
+                  "Weekday",
+                  "Days",
+                  "Total",
+                  "Vegan",
+                  "Vegetarian",
+                  "Fish",
+                  "Meat",
+                  "GlutenFree"
+               ],
+               "properties": {
+                  "Weekday": {
+                     "type": "integer",
+                     "minimum": 1,
+                     "maximum": 7,
+                     "example": 1
+                  },
+                  "Days": {
+                     "type": "integer",
+                     "example": 182
+                  },
+                  "Total": {
+                     "type": "integer",
+                     "example": 560
+                  },
+                  "Vegan": {
+                     "type": "integer",
+                     "example": 220
+                  },
+                  "Vegetarian": {
+                     "type": "integer",
+                     "example": 100
+                  },
+                  "Fish": {
+                     "type": "integer",
+                     "example": 55
+                  },
+                  "Meat": {
+                     "type": "integer",
+                     "example": 185
+                  },
+                  "GlutenFree": {
+                     "type": "integer",
+                     "example": 90
+                  }
+               }
+            },
+            "LocationStats": {
+               "type": "object",
+               "description": "Monthly, overall, and weekday statistics for a single location.",
+               "required": [
+                  "Location",
+                  "Months",
+                  "Totals",
+                  "Weekdays"
+               ],
+               "properties": {
+                  "Location": {
+                     "type": "string",
+                     "example": "mensa-sued"
+                  },
+                  "Months": {
+                     "type": "array",
+                     "items": {
+                        "$ref": "#/components/schemas/MonthlyStats"
+                     }
+                  },
+                  "Totals": {
+                     "$ref": "#/components/schemas/TotalsStats"
+                  },
+                  "Weekdays": {
+                     "type": "array",
+                     "items": {
+                        "$ref": "#/components/schemas/WeekdayStats"
                      }
                   }
                }

@@ -32,6 +32,7 @@ func (server *Server) registerAPIRoutes() {
 	server.mux.HandleFunc("GET /api/v1/sync", server.handleAPISync)
 	server.mux.HandleFunc("GET /api/v1/locations", server.handleAPILocations)
 	server.mux.HandleFunc("GET /api/v1/annotations", server.handleAPIAnnotations)
+	server.mux.HandleFunc("GET /api/v1/stats/{location}", server.handleAPIStats)
 	server.mux.HandleFunc("GET /api/v1/menu/{location}", server.handleAPIMenuDays)
 	server.mux.HandleFunc("GET /api/v1/menu/{location}/{day}", server.handleAPIMenu)
 	server.mux.HandleFunc("GET /api/v1/sqlite", server.handleAPIsqlite)
@@ -219,6 +220,33 @@ func (server *Server) handleAPIMenu(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(results)
+}
+
+func (server *Server) handleAPIStats(w http.ResponseWriter, r *http.Request) {
+	loc := location.Location(r.PathValue("location"))
+
+	logger := server.Logger.With().Str("route", "API.Stats").Str("location", string(loc)).Logger()
+
+	exists, err := server.API.KnowsLocation(loc)
+	logger.Trace().Err(err).Bool("exists", exists).Msg("API.KnowsLocation")
+	if err != nil {
+		server.handleInternalServerError(w)
+		return
+	}
+	if !exists {
+		server.handleNotFound(w)
+		return
+	}
+
+	result, err := server.API.LocationStats(r.Context(), loc)
+	logger.Trace().Err(err).Msg("API.LocationStats")
+	if err != nil {
+		server.handleInternalServerError(w)
+		return
+	}
+
+	w.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(w).Encode(result)
 }
 
 func (server *Server) handleAPIsqlite(w http.ResponseWriter, r *http.Request) {

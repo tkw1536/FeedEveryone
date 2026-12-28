@@ -147,7 +147,7 @@ func TestLocation_Description(t *testing.T) {
 		{
 			name:        "MensaLmp has address",
 			location:    location.MensaLmp,
-			wantName:    "Mensa Langemarkplatz",
+			wantName:    "Mensa Langemarckplatz",
 			isRefactory: true,
 			isCafe:      false,
 			isInternal:  false,
