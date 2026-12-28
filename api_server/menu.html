@@ -48,10 +48,9 @@
             {{ end }}
         </ul>
 
-        <div class="autosort-ui">
-            <p class="autosort-label">
-                {{ if $english }}Sort{{ else }}Sortieren{{ end }}
-            </p>
+        {{ if gt (len .Items) 1 }}
+        <details class="autosort-ui" open>
+            <summary>{{ if $english }}Sort{{ else }}Sortieren{{ end }}</summary>
 
             <div id="autosort-ui"
                 {{ if $english }}
@@ -67,7 +66,8 @@
                     (Menüsortierung benötigt JavaScript)
                 {{ end }}
             </div>
-        </div>
+        </details>
+        {{ end }}
     </nav>
 
     <h2 id="menu">{{ if $english }}This Menu{{ else }}Dieses Menü{{ end }}</h2>
@@ -134,16 +134,6 @@
                 <details open>
                     <summary>{{ if $english }}Price{{ else }}Preis{{ end }}</summary>
                     <table>
-                        <thead>
-                            <tr>
-                                <th scope="col">
-                                    {{ if $english }}Group{{ else }}Gruppe{{ end }}
-                                </th>
-                                <th scope="col">
-                                    {{ if $english }}Price{{ else }}Preis{{ end }}
-                                </th>
-                            </tr>
-                        </thead>
                         <tbody>
                             <tr>
                                 <th scope="row">{{ if $english }}Student{{ else }}Student{{ end }}</th>
@@ -172,7 +162,7 @@
                                 <td>
                                     <math>
                                         <mn>{{ if $english }}{{ .Preis3.ENString }}{{ else }}{{ .Preis3.DEString }}{{ end }}</mn>
-                                        <mo>&InvisibleTimes;</mo>
+                                        <mo rspace='thickmathspace'>&InvisibleTimes;</mo>
                                         <mi mathvariant='normal' class='MathML-Unit'>€</mi>
                                     </math>
                                 </td>
@@ -182,19 +172,9 @@
                 </details>
 
                 <details>
-                    <summary>{{ if $english }}Nutritional values{{ else }}Nährwertangaben{{ end }}</summary>
+                    <summary>{{ if $english }}Nutritional values (per portion){{ else }}Nährwertangaben (pro Portion){{ end }}</summary>
 
                     <table>
-                        <thead>
-                            <tr>
-                                <th scope="col">
-                                    {{ if $english }}Nutrient{{ else }}Nährstoff{{ end }}
-                                </th>
-                                <th scope="col">
-                                    {{ if $english }}Amount per portion{{ else }}Menge pro Portion{{ end }}
-                                </th>
-                            </tr>
-                        </thead>
                         <tbody>
                             <tr>
                                 <th scope="row">{{ if $english }}Energy{{ else }}Energie{{ end }}</th>
@@ -324,28 +304,21 @@
         {{ end }}
     </h2>
 
-    <div>
+    <div class="legend-tables">
         {{ if .Ingredients }}
-            <table>
+            <table class="legend-table">
                 <caption>{{ if $english }}Ingredients{{ else }}Zutaten{{ end }}</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">
-                            {{ if $english }}Abbreviation{{ else }}Abkürzung{{ end }}
-                        </th>
-                        <th scope="col">
-                            {{ if $english }}Meaning{{ else }}Bedeutung{{ end }}
-                        </th>
-                    </tr>
-                </thead>
                 <tbody>
                     {{ range .Ingredients }}
                         <tr id="ing-{{.}}">
                             <th scope="row">
                                 {{ . }}
                             </th>
+                            <td class="legend-icon" aria-hidden="true">
+                                {{ .Icon }}
+                            </td>
                             <td>
-                                {{ with .Icon }}<span aria-hidden="true">{{ . }}</span> {{ end }}{{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
+                                {{ if $english }}{{ .ENString }}{{ else }}{{ .DEString }}{{ end }}
                             </td>
                         </tr>
                     {{ end }}
@@ -354,18 +327,8 @@
         {{ end }}
 
         {{ if .Additives }}
-            <table>
+            <table class="legend-table">
                 <caption>{{ if $english }}Additives{{ else }}Zusatzstoffe{{ end }}</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">
-                            {{ if $english }}Abbreviation{{ else }}Abkürzung{{ end }}
-                        </th>
-                        <th scope="col">
-                            {{ if $english }}Meaning{{ else }}Bedeutung{{ end }}
-                        </th>
-                    </tr>
-                </thead>
                 <tbody>
                     {{ range .Additives }}
                     <tr id="add-{{.}}">
@@ -382,18 +345,8 @@
         {{ end }}
 
         {{ if .Allergens }}
-            <table>
+            <table class="legend-table">
                 <caption>{{ if $english }}Allergens{{ else }}Allergene{{ end }}</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">
-                            {{ if $english }}Abbreviation{{ else }}Abkürzung{{ end }}
-                        </th>
-                        <th scope="col">
-                            {{ if $english }}Meaning{{ else }}Bedeutung{{ end }}
-                        </th>
-                    </tr>
-                </thead>
                 <tbody>
                     {{ range .Allergens }}
                         <tr id="all-{{.}}">

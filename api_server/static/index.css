@@ -158,8 +158,8 @@ article:first-of-type {
 }
 
 @media (min-width: 820px) {
-    :root.js .menu-toc {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    :root.js .menu-toc:has(.autosort-ui) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
         gap: 2rem;
         align-items: start;
     }
@@ -211,8 +211,82 @@ table tbody th {
     font-weight: 500;
 }
 
+.menu-details details {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+}
+
+.menu-details summary {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.menu-details details[open] summary {
+    border-bottom: none;
+}
+
+.menu-details table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.menu-details table th,
+.menu-details table td {
+    padding: 0.2rem 0.55rem;
+}
+
 .menu-details table td:last-child {
     text-align: right;
+}
+
+.legend-tables {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.legend-table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    break-inside: avoid;
+}
+
+@media (min-width: 820px) {
+    .legend-tables {
+        display: block;
+        column-count: 2;
+        column-gap: 1.5rem;
+    }
+
+    .legend-table {
+        margin-bottom: 1rem;
+    }
+}
+
+.legend-table caption {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 0.35rem 0.65rem;
+    margin-bottom: 0;
+}
+
+.legend-table th {
+    white-space: nowrap;
+}
+
+.legend-icon {
+    text-align: center;
+    white-space: nowrap;
 }
 
 .indent::before {
@@ -310,34 +384,48 @@ h6:hover .autolink {
 .autosort-ui {
     display: none;
     margin: 0;
-    padding: 0.5rem 0.75rem;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
 }
 
 :root.js .autosort-ui {
     display: block;
 }
 
-.autosort-label {
-    margin: 0 0 0.35rem;
-    font-size: 0.8rem;
-    color: var(--text);
+.autosort-ui summary {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.55rem;
+    font-size: 0.85rem;
     font-weight: 600;
+    cursor: pointer;
+}
+
+.autosort-ui[open] summary {
+    border-bottom: none;
 }
 
 #autosort-ui {
     font-size: 0.85rem;
     color: var(--muted);
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--border);
 }
 
-#autosort-ui p {
+#autosort-ui .sort-group + .sort-group {
+    margin-top: 0.6rem;
+}
+
+#autosort-ui .sort-group-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+}
+
+#autosort-ui .sort-group-options {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 0.35rem;
-    margin: 0.35rem 0;
 }
 
 #autosort-ui a {

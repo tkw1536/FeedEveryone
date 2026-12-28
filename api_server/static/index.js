@@ -263,10 +263,18 @@
     autoSortUI.innerHTML = '';
 
     criteriaCategories.forEach((criteria, category) => {
-        const p = document.createElement('p');
-        autoSortUI.appendChild(p);
+        const group = document.createElement('div');
+        group.className = 'sort-group';
+        autoSortUI.appendChild(group);
 
-        p.appendChild(document.createTextNode(category + ': '));
+        const label = document.createElement('span');
+        label.className = 'sort-group-label';
+        label.textContent = category.replace(/\s*\([^)]*\)\s*$/, '');
+        group.appendChild(label);
+
+        const options = document.createElement('div');
+        options.className = 'sort-group-options';
+        group.appendChild(options);
 
         criteria.forEach(criterion => {
             // create an element that sorts increasing by default
@@ -293,8 +301,7 @@
                 };
             });
 
-            p.appendChild(a);
-            p.appendChild(document.createTextNode(' '));
+            options.appendChild(a);
         });
     });
 
