@@ -557,6 +557,84 @@ h6:hover .autolink {
     flex-shrink: 0;
 }
 
+.calendar-nav {
+    max-width: 24rem;
+    margin-top: 0.75rem;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.calendar-step {
+    text-decoration: none;
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    color: var(--link);
+}
+
+.calendar-step:hover {
+    background-color: var(--background);
+}
+
+.calendar-disabled {
+    color: var(--muted);
+    opacity: 0.4;
+}
+
+table.calendar {
+    display: table;
+    width: 100%;
+    margin: 0;
+    table-layout: fixed;
+    font-size: 0.85rem;
+}
+
+table.calendar th,
+table.calendar td {
+    text-align: center;
+    padding: 0;
+}
+
+table.calendar th {
+    padding: 0.3rem 0.15rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+table.calendar td a,
+table.calendar td .calendar-unavailable {
+    display: block;
+    padding: 0.35rem 0;
+}
+
+table.calendar td a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+table.calendar td a:hover {
+    background-color: var(--surface);
+}
+
+table.calendar td a[aria-current="page"] {
+    background-color: var(--link);
+    color: var(--background);
+    font-weight: 600;
+}
+
+table.calendar td .calendar-unavailable {
+    color: var(--muted);
+}
+
 footer {
     font-size: 0.85rem;
     color: var(--muted);

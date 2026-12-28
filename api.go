@@ -5,7 +5,6 @@ package faulunch
 import (
 	"errors"
 	"net/http"
-
 	"slices"
 
 	"github.com/tkw1536/faulunch/internal/location"
@@ -196,4 +195,68 @@ func (api *API) MenuItems(location location.Location, day ltime.Day) (items []Me
 	slices.SortStableFunc(items, func(a, b MenuItem) int { return a.Cmp(b) })
 	err = res.Error
 	return
+}
+
+// menuCalendar holds a location's month calendar grid along with navigation
+// targets resolved from the database for HTML template rendering.
+type menuCalendar struct {
+	Day       ltime.Day
+	First     ltime.Day
+	PrevMonth ltime.Day
+	NextMonth ltime.Day
+	Last      ltime.Day
+	Weeks     [][]ltime.CalendarCell
+}
+
+// monthCalendar builds a Mon–Sun menuCalendar for the month containing day.
+func (api *API) monthCalendar(loc location.Location, day ltime.Day) (menuCalendar, error) {
+	startDay, endDay := ltime.MonthBounds(day)
+
+	var daysInMonth []ltime.Day
+	if err := api.DB.Model(&MenuItem{}).
+		Where("Location = ? AND day >= ? AND day < ?", loc, startDay, endDay).
+		Distinct("day").
+		Pluck("day", &daysInMonth).Error; err != nil {
+		return menuCalendar{}, err
+	}
+
+	firstInRange := func(order, where string, args ...any) (ltime.Day, error) {
+		var days []ltime.Day
+		err := api.DB.Model(&MenuItem{}).Where(where, args...).Order(order).Limit(1).Pluck("day", &days).Error
+		if err != nil || len(days) == 0 {
+			return 0, err
+		}
+		return days[0], nil
+	}
+
+	prevMonth, err := firstInRange("day DESC", "Location = ? AND day < ?", loc, startDay)
+	if err != nil {
+		return menuCalendar{}, err
+	}
+	nextMonth, err := firstInRange("day ASC", "Location = ? AND day >= ?", loc, endDay)
+	if err != nil {
+		return menuCalendar{}, err
+	}
+	firstDay, err := firstInRange("day ASC", "Location = ?", loc)
+	if err != nil {
+		return menuCalendar{}, err
+	}
+	lastDay, err := firstInRange("day DESC", "Location = ?", loc)
+	if err != nil {
+		return menuCalendar{}, err
+	}
+
+	cal := menuCalendar{
+		Day:       day,
+		PrevMonth: prevMonth,
+		NextMonth: nextMonth,
+		Weeks:     ltime.MonthWeeks(day, daysInMonth),
+	}
+	if firstDay != 0 && firstDay != day {
+		cal.First = firstDay
+	}
+	if lastDay != 0 && lastDay != day {
+		cal.Last = lastDay
+	}
+	return cal, nil
 }

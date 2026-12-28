@@ -266,10 +266,10 @@ func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.R
 type menuContext struct {
 	globalContext
 
-	Day        ltime.Day
-	Location   location.Location
-	Pagination Pagination
-	Items      []MenuItem
+	Day      ltime.Day
+	Location location.Location
+	Calendar menuCalendar
+	Items    []MenuItem
 
 	Allergens   []annotations.Allergen
 	Additives   []annotations.Additive
@@ -304,10 +304,6 @@ func (mc menuContext) link(d ltime.Day, current bool) template.HTML {
 	}
 	return template.HTML("<a href='" + link + "'>" + date + "</a>")
 }
-
-const (
-	menuPaginationSize = 2
-)
 
 func (server *Server) renderEmptyMenu(loc location.Location, day ltime.Day, english bool, w http.ResponseWriter, r *http.Request) {
 	logger := server.Logger.With().Str("route", "HandleEmptyMenu").Str("location", string(loc)).Logger()
@@ -388,8 +384,8 @@ func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english b
 		return
 	}
 
-	mc.Pagination, err = server.API.DayPagination(loc, day, menuPaginationSize)
-	logger.Debug().Err(err).Msg("API.DayPagination")
+	mc.Calendar, err = server.API.monthCalendar(loc, day)
+	logger.Debug().Err(err).Msg("API.monthCalendar")
 	if err != nil {
 		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		return

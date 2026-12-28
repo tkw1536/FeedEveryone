@@ -189,3 +189,15 @@ func (d Day) ENString() string {
 func (d Day) ENHTML() template.HTML {
 	return template.HTML("<time datetime='" + d.Time().Format(dateStamp) + "'>" + d.ENString() + "</time>")
 }
+
+// ENMonthYear formats the month and year in English (e.g. "December 2026").
+func (d Day) ENMonthYear() string {
+	t := d.Time()
+	return fmt.Sprintf("%s %04d", monthsEN[t.Month()-1], t.Year())
+}
+
+// DEMonthYear formats the month and year in German (e.g. "Dezember 2026").
+func (d Day) DEMonthYear() string {
+	t := d.Time()
+	return fmt.Sprintf("%s %04d", monthsDE[t.Month()-1], t.Year())
+}

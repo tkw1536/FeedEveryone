@@ -1,42 +1,77 @@
-<nav aria-label="{{ if .English }}Other menus{{ else }}Andere Menüs{{ end }}">
-<ul>
-    {{ $context := . }}
+{{ $english := .English }}
+{{ $loc := .Location }}
+{{ $cal := .Calendar }}
+<nav class="calendar-nav" aria-label="{{ if $english }}Other menus{{ else }}Andere Menüs{{ end }}">
+    <div class="calendar-header">
+        <span class="calendar-steps">
+            {{ if $cal.First }}
+                <a class="calendar-step" href="/{{ if $english }}en{{ else }}de{{ end }}/{{ $loc }}/{{ $cal.First }}" aria-label="{{ if $english }}First menu{{ else }}Erstes Menü{{ end }}" title="{{ if $english }}{{ $cal.First.ENString }}{{ else }}{{ $cal.First.DEString }}{{ end }}"><span aria-hidden="true">«</span></a>
+            {{ else }}
+                <span class="calendar-step calendar-disabled" aria-hidden="true">«</span>
+            {{ end }}
+            {{ if $cal.PrevMonth }}
+                <a class="calendar-step" href="/{{ if $english }}en{{ else }}de{{ end }}/{{ $loc }}/{{ $cal.PrevMonth }}" aria-label="{{ if $english }}Previous month{{ else }}Vorheriger Monat{{ end }}" title="{{ if $english }}{{ $cal.PrevMonth.ENMonthYear }}{{ else }}{{ $cal.PrevMonth.DEMonthYear }}{{ end }}"><span aria-hidden="true">←</span></a>
+            {{ else }}
+                <span class="calendar-step calendar-disabled" aria-hidden="true">←</span>
+            {{ end }}
+        </span>
 
-    {{ range .Pagination.Head }}
-        <li>
-           {{ $context.Link . }}
-        </li>
-    {{ end }}
+        <span class="calendar-month">
+            {{ if $english }}{{ $cal.Day.ENMonthYear }}{{ else }}{{ $cal.Day.DEMonthYear }}{{ end }}
+        </span>
 
-    {{ if (and .Pagination.Prev .Pagination.Head) }}
-        <li aria-hidden="true">…</li>
-    {{ end }}
+        <span class="calendar-steps">
+            {{ if $cal.NextMonth }}
+                <a class="calendar-step" href="/{{ if $english }}en{{ else }}de{{ end }}/{{ $loc }}/{{ $cal.NextMonth }}" aria-label="{{ if $english }}Next month{{ else }}Nächster Monat{{ end }}" title="{{ if $english }}{{ $cal.NextMonth.ENMonthYear }}{{ else }}{{ $cal.NextMonth.DEMonthYear }}{{ end }}"><span aria-hidden="true">→</span></a>
+            {{ else }}
+                <span class="calendar-step calendar-disabled" aria-hidden="true">→</span>
+            {{ end }}
+            {{ if $cal.Last }}
+                <a class="calendar-step" href="/{{ if $english }}en{{ else }}de{{ end }}/{{ $loc }}/{{ $cal.Last }}" aria-label="{{ if $english }}Latest menu{{ else }}Neuestes Menü{{ end }}" title="{{ if $english }}{{ $cal.Last.ENString }}{{ else }}{{ $cal.Last.DEString }}{{ end }}"><span aria-hidden="true">»</span></a>
+            {{ else }}
+                <span class="calendar-step calendar-disabled" aria-hidden="true">»</span>
+            {{ end }}
+        </span>
+    </div>
 
-    {{ range .Pagination.Prev }}
-        <li>
-            {{ $context.Link . }}
-        </li>
-    {{ end }}
-
-    <li>
-        {{ $context.LinkCurrent .Pagination.Now }}
-    </li>
-
-    {{ range .Pagination.Next }}
-    <li>
-        {{ $context.Link . }}
-    </li>
-    {{ end }}
-
-    {{ if (and .Pagination.Next .Pagination.Tail) }}
-        <li aria-hidden="true">…</li>
-    {{ end }}
-
-    {{ range .Pagination.Tail }}
-        <li>
-            {{ $context.Link . }}
-        </li>
-    {{ end }}
-
-</ul>
+    <table class="calendar">
+        <thead>
+            <tr>
+                {{ if $english }}
+                    <th scope="col" title="Monday">Mon</th>
+                    <th scope="col" title="Tuesday">Tue</th>
+                    <th scope="col" title="Wednesday">Wed</th>
+                    <th scope="col" title="Thursday">Thu</th>
+                    <th scope="col" title="Friday">Fri</th>
+                    <th scope="col" title="Saturday">Sat</th>
+                    <th scope="col" title="Sunday">Sun</th>
+                {{ else }}
+                    <th scope="col" title="Montag">Mo</th>
+                    <th scope="col" title="Dienstag">Di</th>
+                    <th scope="col" title="Mittwoch">Mi</th>
+                    <th scope="col" title="Donnerstag">Do</th>
+                    <th scope="col" title="Freitag">Fr</th>
+                    <th scope="col" title="Samstag">Sa</th>
+                    <th scope="col" title="Sonntag">So</th>
+                {{ end }}
+            </tr>
+        </thead>
+        <tbody>
+            {{ range $cal.Weeks }}
+                <tr>
+                    {{ range . }}
+                        <td>
+                            {{ if .InMonth }}
+                                {{ if .Available }}
+                                    <a href="/{{ if $english }}en{{ else }}de{{ end }}/{{ $loc }}/{{ .Date }}"{{ if .Current }} aria-current="page"{{ end }} title="{{ if $english }}{{ .Date.ENString }}{{ else }}{{ .Date.DEString }}{{ end }}">{{ .Number }}</a>
+                                {{ else }}
+                                    <span class="calendar-unavailable">{{ .Number }}</span>
+                                {{ end }}
+                            {{ end }}
+                        </td>
+                    {{ end }}
+                </tr>
+            {{ end }}
+        </tbody>
+    </table>
 </nav>
