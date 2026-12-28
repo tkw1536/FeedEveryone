@@ -1,16 +1,18 @@
 //spellchecker:words faulunch
 package faulunch
 
-//spellchecker:words crypto encoding base64 embed html template http rand regexp strings sync time github zerolog faulunch internal golang text language
+//spellchecker:words crypto encoding base64 embed errors html template http rand regexp slices strings sync time github zerolog faulunch internal golang text language
 import (
 	"context"
 	"crypto/rand"
 	"embed"
 	"encoding/base64"
+	"errors"
 	"html/template"
 	"net/http"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -235,7 +237,7 @@ func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.R
 	results, err := server.API.Locations()
 	logger.Debug().Err(err).Msg("API.Locations")
 
-	if err != nil || len(results) == 0 {
+	if err != nil {
 		http.NotFound(w, r)
 		return
 	}
@@ -307,13 +309,44 @@ const (
 	menuPaginationSize = 2
 )
 
+func (server *Server) renderEmptyMenu(loc location.Location, day ltime.Day, english bool, w http.ResponseWriter, r *http.Request) {
+	logger := server.Logger.With().Str("route", "HandleEmptyMenu").Str("location", string(loc)).Logger()
+
+	mc := menuContext{
+		globalContext: globalContext{
+			English:    english,
+			requestURI: r.URL.RequestURI(),
+			legal:      server.Legal,
+		},
+		Location: loc,
+		Day:      day,
+	}
+	if err := mc.loadLastSync(r.Context(), &server.API); err != nil {
+		logger.Debug().Err(err).Msg("LoadLastSync")
+	}
+
+	mc.setCSP(w)
+	w.Header().Add("Content-Type", "text/html")
+	err := apiServerTemplate.ExecuteTemplate(w, "empty.html", mc)
+	logger.Debug().Err(err).Msg("ExecuteTemplate")
+}
+
 func (server *Server) HandleLocation(loc location.Location, english bool, w http.ResponseWriter, r *http.Request) {
 	logger := server.Logger.With().Str("route", "HandleLocation").Str("location", string(loc)).Logger()
+
+	if !slices.Contains(location.Locations(), loc) {
+		http.NotFound(w, r)
+		return
+	}
 
 	now, err := server.API.CurrentDay(loc, ltime.Today())
 	logger.Debug().Err(err).Msg("API.CurrentDay")
 	if err != nil {
-		http.NotFound(w, r)
+		if errors.Is(err, errNoCurrent) {
+			server.renderEmptyMenu(loc, 0, english, w, r)
+			return
+		}
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		return
 	}
 	server.HandleMenu(loc, now, english, w, r)
@@ -321,6 +354,11 @@ func (server *Server) HandleLocation(loc location.Location, english bool, w http
 
 func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english bool, w http.ResponseWriter, r *http.Request) {
 	logger := server.Logger.With().Str("route", "HandleMenu").Str("location", string(loc)).Stringer("day", day).Logger()
+
+	if !slices.Contains(location.Locations(), loc) {
+		http.NotFound(w, r)
+		return
+	}
 
 	mc := menuContext{
 		globalContext: globalContext{
@@ -341,15 +379,19 @@ func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english b
 	// fetch all the items
 	mc.Items, err = server.API.MenuItems(loc, day)
 	logger.Debug().Err(err).Msg("API.MenuItems")
-	if err != nil || len(mc.Items) == 0 {
-		http.NotFound(w, r)
+	if err != nil {
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+		return
+	}
+	if len(mc.Items) == 0 {
+		server.renderEmptyMenu(loc, day, english, w, r)
 		return
 	}
 
 	mc.Pagination, err = server.API.DayPagination(loc, day, menuPaginationSize)
 	logger.Debug().Err(err).Msg("API.DayPagination")
 	if err != nil {
-		http.NotFound(w, r)
+		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		return
 	}
 

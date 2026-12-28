@@ -31,16 +31,26 @@
     </h2>
     
     
-    <ul>
-        {{ $english := .English }}
-        {{ range .Locations }}
-            {{ $desc := .Description }}
-            <li>
-                <a href="/{{ if $english }}en{{else}}de{{end}}/{{.}}" title="{{ if $english }}Menu for{{else}}Menü für{{end}} {{ $desc.Name }}">{{ $desc.Name }}</a>, {{ $desc.Type $english }}
-                <a class="stats-link" href="/{{ if $english }}en{{else}}de{{end}}/stats/{{.}}" aria-label="{{ if $english }}Statistics for{{ else }}Statistiken für{{ end }} {{ $desc.Name }}" title="{{ if $english }}Statistics for{{ else }}Statistiken für{{ end }} {{ $desc.Name }}"><span aria-hidden="true">📊</span></a>
-            </li>
-        {{ end }}
-    </ul>
+    {{ if .Locations }}
+        <ul>
+            {{ $english := .English }}
+            {{ range .Locations }}
+                {{ $desc := .Description }}
+                <li>
+                    <a href="/{{ if $english }}en{{else}}de{{end}}/{{.}}" title="{{ if $english }}Menu for{{else}}Menü für{{end}} {{ $desc.Name }}">{{ $desc.Name }}</a>, {{ $desc.Type $english }}
+                    <a class="stats-link" href="/{{ if $english }}en{{else}}de{{end}}/stats/{{.}}" aria-label="{{ if $english }}Statistics for{{ else }}Statistiken für{{ end }} {{ $desc.Name }}" title="{{ if $english }}Statistics for{{ else }}Statistiken für{{ end }} {{ $desc.Name }}"><span aria-hidden="true">📊</span></a>
+                </li>
+            {{ end }}
+        </ul>
+    {{ else }}
+        <p>
+            {{ if .English }}
+                No menus are available yet. Please check back later.
+            {{ else }}
+                Derzeit sind noch keine Menüs verfügbar. Bitte schau später wieder vorbei.
+            {{ end }}
+        </p>
+    {{ end }}
 </main>
 
 

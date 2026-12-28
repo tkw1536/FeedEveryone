@@ -1,0 +1,42 @@
+{{ template "inc_head.html" . }}
+{{ $loc := .Location.Description }}
+{{ $english := .English }}
+<title>FauLunch - {{ $loc.Name }}</title>
+<meta name="description" content="{{ if $english }}No menus currently available for {{ $loc.Name }}{{ else }}Derzeit keine Menüs für {{ $loc.Name }} verfügbar{{ end }}">
+
+<header>
+    <h1>
+        FauLunch - {{ $loc.Name }}
+        {{ if .Day }}<small>{{ if $english }}{{.Day.ENHTML}}{{ else }}{{.Day.DEHTML}}{{ end }}</small>{{ end }}
+    </h1>
+    <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
+        <p id='add-share-button'>
+            {{ .Alternate }}
+        </p>
+        <p>
+            {{ if $english }}
+                <a href="/en/stats/{{ .Location }}">Stats</a>
+                ·
+                <a href="/en/">Back To Overview</a>
+            {{ else }}
+                <a href="/de/stats/{{ .Location }}">Statistiken</a>
+                ·
+                <a href="/de/">Zurück zur Übersicht</a>
+            {{ end }}
+        </p>
+    </nav>
+</header>
+
+<main>
+    {{ if $english }}
+        <p>
+            No menus are currently available for <em>{{ $loc.Name }}</em> ({{ $loc.Address }}).
+        </p>
+    {{ else }}
+        <p>
+            Für <em>{{ $loc.Name }}</em> ({{ $loc.Address }}) sind derzeit keine Menüs verfügbar.
+        </p>
+    {{ end }}
+</main>
+
+{{ template "inc_footer.html" . }}
