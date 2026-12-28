@@ -1,10 +1,12 @@
 //spellchecker:words faulunch
 package faulunch
 
-//spellchecker:words embed html template http regexp strings sync time github zerolog faulunch internal golang text language
+//spellchecker:words crypto encoding base64 embed html template http rand regexp strings sync time github zerolog faulunch internal golang text language
 import (
 	"context"
+	"crypto/rand"
 	"embed"
+	"encoding/base64"
 	"html/template"
 	"net/http"
 	"path/filepath"
@@ -158,9 +160,28 @@ func (server *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 type globalContext struct {
 	requestURI string // uri being requested
 	English    bool
+	Nonce      string
 
 	legal    ServerLegal
 	LastSync time.Time
+}
+
+// setCSP generates a fresh per-request CSP nonce, stores it on gc.Nonce,
+// and writes a strict Content-Security-Policy header.
+func (gc *globalContext) setCSP(w http.ResponseWriter) {
+	var raw [16]byte
+	if _, err := rand.Read(raw[:]); err != nil {
+		panic(err)
+	}
+	gc.Nonce = base64.RawStdEncoding.EncodeToString(raw[:])
+	csp := "default-src 'none'; " +
+		"script-src 'nonce-" + gc.Nonce + "'; " +
+		"style-src 'nonce-" + gc.Nonce + "'; " +
+		"img-src 'self' data:; " +
+		"base-uri 'none'; " +
+		"form-action 'none'; " +
+		"frame-ancestors 'none'"
+	w.Header().Set("Content-Security-Policy", csp)
 }
 
 func (gc *globalContext) loadLastSync(ctx context.Context, api *API) error {
@@ -233,6 +254,7 @@ func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.R
 			logger.Debug().Err(err).Msg("LoadLastSync")
 		}
 
+		context.setCSP(w)
 		w.Header().Add("Content-Type", "text/html")
 		err := apiServerTemplate.ExecuteTemplate(w, "index.html", context)
 		logger.Debug().Err(err).Msg("ExecuteTemplate")
@@ -354,6 +376,7 @@ func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english b
 
 	// and execute the template
 	{
+		mc.setCSP(w)
 		w.Header().Add("Content-Type", "text/html")
 		err := apiServerTemplate.ExecuteTemplate(w, "menu.html", mc)
 		logger.Debug().Err(err).Msg("ExecuteTemplate")
@@ -397,6 +420,7 @@ func (server *Server) HandleStats(loc location.Location, english bool, w http.Re
 		logger.Debug().Err(err).Msg("LoadLastSync")
 	}
 
+	ctx.setCSP(w)
 	w.Header().Add("Content-Type", "text/html")
 	err = apiServerTemplate.ExecuteTemplate(w, "stats.html", ctx)
 	logger.Debug().Err(err).Msg("ExecuteTemplate")

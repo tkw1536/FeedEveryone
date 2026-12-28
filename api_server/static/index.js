@@ -33,7 +33,7 @@
     };
 
     const a = document.createElement('a');
-    a.setAttribute('href', 'javascript:void(0)');
+    a.setAttribute('href', '#');
     const icon = document.createElement('span');
     icon.setAttribute('aria-hidden', 'true');
     a.append(icon);
@@ -82,7 +82,7 @@
     // create element
     const a = document.createElement('a');
     const shareLabel = document.documentElement.lang !== 'de' ? 'Share' : 'Teilen';
-    a.setAttribute('href', 'javascript:void(0)');
+    a.setAttribute('href', '#');
     a.setAttribute('aria-label', shareLabel);
     a.setAttribute('title', shareLabel);
     const shareIcon = document.createElement('span');
@@ -279,7 +279,7 @@
         criteria.forEach(criterion => {
             // create an element that sorts increasing by default
             const a = document.createElement('a');
-            a.setAttribute('href', 'javascript:void(0)');
+            a.setAttribute('href', '#');
             a.setAttribute('data-sort-criterion', criterion);
             a.setAttribute('data-sort-stage', '0');
 

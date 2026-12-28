@@ -16,4 +16,4 @@
     {{ .LegalHTML }}
 </footer>
 
-<script>{{ static_js "index" }}</script>
+<script nonce="{{ .Nonce }}">{{ static_js "index" }}</script>
