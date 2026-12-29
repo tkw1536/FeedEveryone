@@ -14,7 +14,7 @@ import (
 	_ "time/tzdata"
 )
 
-// Day represents a single day, represented as a unix timestamp
+// Day represents a single day, represented as a unix timestamp.
 type Day int64
 
 // ParseDay parses a day from an unknown input value.
@@ -74,7 +74,7 @@ func ParseDay(value any) Day {
 	return Day(di)
 }
 
-// Today returns the current day
+// Today returns the current day.
 func Today() Day {
 	return normalizeDay(time.Now())
 }
@@ -121,12 +121,12 @@ func (d Day) GormDBDataType(db *gorm.DB, field *schema.Field) string {
 	return "integer"
 }
 
-// Equal compares if this day is equal to another day
+// Equal compares if this day is equal to another day.
 func (d Day) Equal(other Day) bool {
 	return int64(d) == int64(other)
 }
 
-// Day returns driver value, being int64
+// Day returns driver value, being int64.
 func (d Day) Value() (driver.Value, error) {
 	return int64(d), nil
 }

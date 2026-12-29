@@ -15,7 +15,7 @@ import (
 	"gorm.io/datatypes"
 )
 
-// MenuItem represents a single item on a menu
+// MenuItem represents a single item on a menu.
 type MenuItem struct {
 	ID uint `gorm:"primaryKey" json:"-"`
 

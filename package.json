@@ -5,8 +5,11 @@
     "frontend:format": "prettier --write \"api_server/static/**/*.{js,css}\"",
     "frontend:format:check": "prettier --check \"api_server/static/**/*.{js,css}\"",
     "frontend:lint": "npm run frontend:typecheck && npm run frontend:format:check",
-    "backend:lint": "go tool golangci-lint run",
+    "backend:format": "gofmt -w . && go tool golangci-lint run --fix",
+    "backend:format:check": "test -z \"$(gofmt -l .)\"",
+    "backend:lint": "go tool golangci-lint run && npm run backend:format:check",
     "backend:test": "go test ./...",
+    "format": "npm run frontend:format && npm run backend:format",
     "lint": "npm run frontend:lint && npm run backend:lint",
     "test": "npm run backend:test"
   },

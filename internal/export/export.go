@@ -61,7 +61,7 @@ type exporter struct {
 	exportTime time.Time
 }
 
-// cleanup removes the temporary file if it exists
+// cleanup removes the temporary file if it exists.
 func (e *exporter) cleanup() error {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -80,7 +80,7 @@ func (e *exporter) cleanup() error {
 	return nil
 }
 
-// getCurrentID runs the query and returns the current identifier
+// getCurrentID runs the query and returns the current identifier.
 func (e *exporter) getCurrentID() (string, error) {
 	var id string
 	err := e.db.QueryRowContext(e.ctx, e.query).Scan(&id)
@@ -159,7 +159,7 @@ func (e *exporter) ensureExport() (string, time.Time, error) {
 	return tmpPath, e.exportTime, nil
 }
 
-// write writes the database export to the given http.ResponseWriter using http.ServeContent
+// write writes the database export to the given http.ResponseWriter using http.ServeContent.
 func (e *exporter) write(w http.ResponseWriter, r *http.Request) error {
 	if e.ctx.Err() != nil {
 		return e.ctx.Err()

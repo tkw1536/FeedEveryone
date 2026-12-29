@@ -61,5 +61,4 @@ func main() {
 			panic("failed to sync all locations")
 		}
 	}
-
 }

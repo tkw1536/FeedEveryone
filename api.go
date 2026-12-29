@@ -113,7 +113,6 @@ func (api *API) DayPagination(location location.Location, query ltime.Day, size 
 
 	// remove invalid values from head
 	{
-
 		// determine the limit for values to be the first value in prev
 		// or (if that is empty) the current day
 		limit := pagination.Now
@@ -135,7 +134,6 @@ func (api *API) DayPagination(location location.Location, query ltime.Day, size 
 
 	// remove duplicate values from tail
 	{
-
 		// determine the limit for values to be the last value in .Next
 		// or (if that is empty) the current day
 		limit := pagination.Now
@@ -164,14 +162,14 @@ func (api *API) DayPagination(location location.Location, query ltime.Day, size 
 	return
 }
 
-// reverse reverses a list
+// reverse reverses a list.
 func reverse[S ~[]E, E any](s S) {
 	for i, j := 0, len(s)-1; i < j; i, j = i+1, j-1 {
 		s[i], s[j] = s[j], s[i]
 	}
 }
 
-// KnowsLocation checks if at least one time for the given location is known
+// KnowsLocation checks if at least one time for the given location is known.
 func (api *API) KnowsLocation(location location.Location) (exists bool, err error) {
 	err = api.DB.Model(&MenuItem{}).Where("Location = ?", location).Select("count(*) > 0").Find(&exists).Error
 	return

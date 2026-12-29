@@ -11,7 +11,7 @@ import (
 	"gorm.io/gorm"
 )
 
-// SyncEvent represents a synchronization event stored in the database
+// SyncEvent represents a synchronization event stored in the database.
 type SyncEvent struct {
 	ID uint `gorm:"primaryKey" json:"-"`
 
@@ -29,7 +29,7 @@ func (se *SyncEvent) Finish() {
 	se.Stop = time.Now().Unix()
 }
 
-// Store stores this SyncEvent in the database
+// Store stores this SyncEvent in the database.
 func (se *SyncEvent) Store(ctx context.Context, db *gorm.DB) error {
 	err := gorm.G[SyncEvent](db).Create(ctx, se)
 	if err != nil {

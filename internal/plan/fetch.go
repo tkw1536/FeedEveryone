@@ -40,7 +40,7 @@ func Fetch(ctx context.Context, client ClientLike, loc location.Location, englis
 	return
 }
 
-// PlanURL returns the url of a given plan and language
+// PlanURL returns the url of a given plan and language.
 func PlanURL(loc location.Location, english bool) string {
 	dest := "https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/xml/"
 	if english {

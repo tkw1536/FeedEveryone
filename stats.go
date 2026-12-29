@@ -217,9 +217,9 @@ func (ls LocationStats) DietaryShareSVG(english bool) template.HTML {
 	}
 
 	return stats.LineChart{
-		Title:    title,
-		YLabel:   yLabel,
-		Labels:   ls.labels(),
+		Title:  title,
+		YLabel: yLabel,
+		Labels: ls.labels(),
 		Series: []stats.Series{
 			{Name: lVegan, Color: "#2e7d32", Values: vegan},
 			{Name: lVeg, Color: "#0969da", Values: vegetarian},
@@ -269,9 +269,9 @@ func (ls LocationStats) DishesPerDaySVG(english bool) template.HTML {
 	}
 
 	return stats.LineChart{
-		Title:    title,
-		YLabel:   yLabel,
-		Labels:   ls.labels(),
+		Title:  title,
+		YLabel: yLabel,
+		Labels: ls.labels(),
 		Series: []stats.Series{
 			{Name: lTotal, Color: "var(--text)", Values: total},
 			{Name: lVegan, Color: "#2e7d32", Values: vegan},
@@ -322,9 +322,9 @@ func (ls LocationStats) PricesSVG(english bool) template.HTML {
 	}
 
 	return stats.LineChart{
-		Title:    title,
-		YLabel:   yLabel,
-		Labels:   ls.labels(),
+		Title:  title,
+		YLabel: yLabel,
+		Labels: ls.labels(),
 		Series: []stats.Series{
 			{Name: lS, Color: "#2e7d32", Values: p1},
 			{Name: lE, Color: "#0969da", Values: p2},

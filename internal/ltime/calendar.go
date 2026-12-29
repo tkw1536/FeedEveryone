@@ -39,7 +39,7 @@ func MonthWeeks(day Day, availableDays []Day) [][]CalendarCell {
 
 	var weeks [][]CalendarCell
 	week := make([]CalendarCell, 0, 7)
-	for i := 0; i < leadingEmpty; i++ {
+	for range leadingEmpty {
 		week = append(week, CalendarCell{})
 	}
 	for d := 1; d <= daysCount; d++ {

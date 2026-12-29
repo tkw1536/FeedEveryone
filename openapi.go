@@ -18,7 +18,7 @@ import (
 //go:embed openapi.json
 var openAPIJSON []byte
 
-// registerAPIRoutes registers API routes to the server mux
+// registerAPIRoutes registers API routes to the server mux.
 func (server *Server) registerAPIRoutes() {
 	// api + documentation
 	server.mux.Handle("GET /api/", v5emb.NewHandler("FauLunch API", "/api/openapi.json", "/api/"))
@@ -40,7 +40,7 @@ func (server *Server) registerAPIRoutes() {
 
 const notFoundError = `{"status":"Not Found"}`
 
-// handleNotFound sends a not found response to the caller
+// handleNotFound sends a not found response to the caller.
 func (server *Server) handleNotFound(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusNotFound)
@@ -52,7 +52,7 @@ const (
 	statusHealthy       = `{"status":"healthy"}`
 )
 
-// handleInternalServerError sends an internal server error
+// handleInternalServerError sends an internal server error.
 func (server *Server) handleInternalServerError(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusInternalServerError)

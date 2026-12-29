@@ -15,7 +15,7 @@ func (lp LPrice) ENString() string {
 	return strconv.FormatFloat(float64(lp), 'f', 2, 64)
 }
 
-// LFloat represents a localized float
+// LFloat represents a localized float.
 type LFloat float64
 
 func (lf LFloat) DEString() string {

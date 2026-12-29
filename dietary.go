@@ -46,7 +46,7 @@ func (m *MenuItem) getDietaryCategory() DietaryCategory {
 // DietaryCategory represents the dietary category of a menu item.
 type DietaryCategory string
 
-// Different dietary categories
+// Different dietary categories.
 const (
 	DietaryCategoryMeat       DietaryCategory = "meat"
 	DietaryCategoryFish       DietaryCategory = "fish"

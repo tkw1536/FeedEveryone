@@ -57,7 +57,7 @@ func (fmap FMap[K, V]) Key(key K) (K, bool) {
 	return key, false
 }
 
-// Get returns the key and value for a given element
+// Get returns the key and value for a given element.
 func (fmap FMap[K, V]) Get(key K) (K, V, bool) {
 	key, ok := fmap.Key(key)
 	if !ok {

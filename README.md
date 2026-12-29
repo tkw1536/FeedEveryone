@@ -15,9 +15,11 @@ go run ./cmd/sync data.sqlite
 go run ./cmd/serve -debug data.sqlite
 
 npm ci
+npm run format           # format JS, CSS, and Go
 npm run frontend:lint    # typecheck + format check
 npm run frontend:format  # auto-format JS and CSS
-npm run backend:lint     # go tool golangci-lint run
+npm run backend:lint     # golangci-lint + format check
+npm run backend:format   # auto-format Go (gofmt)
 npm run backend:test     # go test ./...
 npm run lint             # frontend + backend lint
 ```

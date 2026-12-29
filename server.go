@@ -190,7 +190,6 @@ func (gc *globalContext) loadLastSync(ctx context.Context, api *API) error {
 	lastSync, err := api.LastSync(ctx)
 	if err != nil {
 		return err
-
 	}
 	gc.LastSync = time.Unix(lastSync.Stop, 0).UTC()
 	return nil
@@ -291,7 +290,7 @@ func (mc menuContext) LinkCurrent(d ltime.Day) template.HTML {
 func (mc menuContext) link(d ltime.Day, current bool) template.HTML {
 	link := string(mc.Location) + "/" + d.String()
 	var date string
-	if mc.globalContext.English {
+	if mc.English {
 		link = "/en/" + link
 		date = string(d.ENHTML())
 	} else {

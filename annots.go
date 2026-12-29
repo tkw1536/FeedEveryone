@@ -42,7 +42,7 @@ func (item *MenuItem) extractAnnotations(logger *zerolog.Logger) {
 	internal.SetJSONData(&item.IngredientAnnotations, sort.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) }))
 }
 
-// RenderAnnotations renders annotations in the provided text
+// RenderAnnotations renders annotations in the provided text.
 func (menu *MenuItem) renderAnnotations(logger *zerolog.Logger, text string, english bool, additives map[annotations.Additive]struct{}, allergens map[annotations.Allergen]struct{}, ingredients map[annotations.Ingredient]struct{}) template.HTML {
 	values := annotationPattern.Split(text, -1)
 	for i, v := range values {
@@ -54,7 +54,6 @@ func (menu *MenuItem) renderAnnotations(logger *zerolog.Logger, text string, eng
 	var builder strings.Builder
 	var buffer []string
 	for i, value := range values {
-
 		// write the current non-match
 		// and check if there is a following value
 		builder.WriteString(value)
@@ -93,7 +92,7 @@ func (menu *MenuItem) renderAnnotations(logger *zerolog.Logger, text string, eng
 	return template.HTML(builder.String())
 }
 
-// fixes typos in the annotations
+// fixes typos in the annotations.
 func fixAnnotTypos(annots []string) []string {
 	fix := make([]string, 0, len(annots))
 	for _, a := range annots {
@@ -159,7 +158,7 @@ func fixAnnotTypos(annots []string) []string {
 	return fix
 }
 
-// validMatches checks if at least one annotation inside the match is valid
+// validMatches checks if at least one annotation inside the match is valid.
 func anyValidAnnot(matches ...string) bool {
 	for _, c := range matches {
 		if annotations.Additive(c).Known() || annotations.Allergen(c).Known() || annotations.Ingredient(c).Known() {
@@ -169,7 +168,7 @@ func anyValidAnnot(matches ...string) bool {
 	return false
 }
 
-// renders and extracts a single annotation
+// renders and extracts a single annotation.
 func (menu *MenuItem) renderAnnot(logger *zerolog.Logger, annot string, english bool, additives map[annotations.Additive]struct{}, allergens map[annotations.Allergen]struct{}, ingredients map[annotations.Ingredient]struct{}) template.HTML {
 	{
 		add := annotations.Additive(annot)
@@ -184,7 +183,6 @@ func (menu *MenuItem) renderAnnot(logger *zerolog.Logger, annot string, english 
 	}
 
 	{
-
 		all := annotations.Allergen(annot)
 		if all, ok := all.Normalize(); ok {
 			allergens[all] = struct{}{}
@@ -216,7 +214,7 @@ func (menu *MenuItem) renderAnnot(logger *zerolog.Logger, annot string, english 
 
 var pictogramRegexp = regexp.MustCompile(regexp.QuoteMeta("https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/") + `([^\.]+)` + regexp.QuoteMeta(".png"))
 
-// ParseIngredients parses ingredients from a list of pictograms
+// ParseIngredients parses ingredients from a list of pictograms.
 func (menu *MenuItem) parseIngredients(s string, logger *zerolog.Logger) []annotations.Ingredient {
 	ingredients := make(map[annotations.Ingredient]struct{})
 	for _, match := range pictogramRegexp.FindAllStringSubmatch(s, -1) {

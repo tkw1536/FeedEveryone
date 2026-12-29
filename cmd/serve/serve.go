@@ -147,7 +147,6 @@ func main() {
 			}
 			minify.ServeHTTP(w, r)
 		})
-
 	}
 
 	// start listening
@@ -178,7 +177,6 @@ func main() {
 		<-done
 		log.Info().Msg("server shutdown complete")
 	}
-
 }
 
 var flagAutoSync time.Duration

@@ -144,7 +144,6 @@ func (ld LocationDescription) kind() int {
 }
 
 func (ld LocationDescription) Cmp(other LocationDescription) int {
-
 	// kind first
 	{
 		l, o := ld.kind(), other.kind()
@@ -396,7 +395,7 @@ var locationDescriptions = map[Location]LocationDescription{
 	},
 }
 
-// LocationOfID returns the id of the given location
+// LocationOfID returns the id of the given location.
 func LocationOfID(id int) Location {
 	for loc, lid := range locationIDs {
 		if lid == id {

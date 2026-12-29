@@ -1,7 +1,7 @@
 //spellchecker:words faulunch
 package faulunch
 
-// Language represents a language
+// Language represents a language.
 type Language string
 
 const (
