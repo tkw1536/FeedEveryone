@@ -8,6 +8,8 @@ import (
 )
 
 func TestParseDay(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name  string
 		input any
@@ -50,6 +52,7 @@ func TestParseDay(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := ltime.ParseDay(tt.input); got != tt.want {
 				t.Errorf("ParseDay() = %v, want %v", got, tt.want)
 			}
@@ -58,6 +61,8 @@ func TestParseDay(t *testing.T) {
 }
 
 func TestDay_Normalize(t *testing.T) {
+	t.Parallel()
+
 	// Create a day from a specific timestamp (2021-01-01 12:30:00 UTC)
 	d := ltime.Day(1609504200)
 	normalized := d.Normalize()
@@ -70,6 +75,8 @@ func TestDay_Normalize(t *testing.T) {
 }
 
 func TestDay_Add(t *testing.T) {
+	t.Parallel()
+
 	// Use a known date: 2021-01-01 00:00:00 Berlin time
 	berlin, _ := time.LoadLocation("Europe/Berlin")
 	baseTime := time.Date(2021, 1, 1, 0, 0, 0, 0, berlin)
@@ -88,6 +95,7 @@ func TestDay_Add(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			result := d.Add(tt.count)
 			resultTime := result.Time()
 			if !resultTime.Equal(tt.want) {
@@ -98,6 +106,8 @@ func TestDay_Add(t *testing.T) {
 }
 
 func TestDay_Equal(t *testing.T) {
+	t.Parallel()
+
 	d1 := ltime.Day(1609459200)
 	d2 := ltime.Day(1609459200)
 	d3 := ltime.Day(1609545600)
@@ -111,6 +121,8 @@ func TestDay_Equal(t *testing.T) {
 }
 
 func TestDay_Value(t *testing.T) {
+	t.Parallel()
+
 	d := ltime.Day(1609459200)
 	val, err := d.Value()
 	if err != nil {
@@ -122,6 +134,8 @@ func TestDay_Value(t *testing.T) {
 }
 
 func TestDay_Scan(t *testing.T) {
+	t.Parallel()
+
 	var d ltime.Day
 	err := d.Scan(int64(1609459200))
 	if err != nil {
@@ -133,6 +147,8 @@ func TestDay_Scan(t *testing.T) {
 }
 
 func TestDay_String(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		day  ltime.Day
@@ -144,6 +160,7 @@ func TestDay_String(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.day.String(); got != tt.want {
 				t.Errorf("String() = %v, want %v", got, tt.want)
 			}
@@ -152,6 +169,8 @@ func TestDay_String(t *testing.T) {
 }
 
 func TestDay_LocalizedString(t *testing.T) {
+	t.Parallel()
+
 	berlin, _ := time.LoadLocation("Europe/Berlin")
 
 	tests := []struct {
@@ -236,6 +255,7 @@ func TestDay_LocalizedString(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.day.ENString(); got != tt.wantEN {
 				t.Errorf("ENString() = %v, want %v", got, tt.wantEN)
 			}
@@ -247,6 +267,8 @@ func TestDay_LocalizedString(t *testing.T) {
 }
 
 func TestDay_LocalizedHTML(t *testing.T) {
+	t.Parallel()
+
 	berlin, _ := time.LoadLocation("Europe/Berlin")
 	d := ltime.Day(time.Date(2021, 1, 1, 0, 0, 0, 0, berlin).Unix())
 

@@ -37,9 +37,15 @@ func (item *MenuItem) extractAnnotations(logger *zerolog.Logger) {
 	// store all the additive and ingredient data
 	// then sort it for convenience
 
-	internal.SetJSONData(&item.AdditiveAnnotations, sort.SortedKeysOf(additives, func(a, b annotations.Additive) int { return a.Cmp(b) }))
-	internal.SetJSONData(&item.AllergenAnnotations, sort.SortedKeysOf(allergens, func(a, b annotations.Allergen) int { return a.Cmp(b) }))
-	internal.SetJSONData(&item.IngredientAnnotations, sort.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) }))
+	if err := internal.SetJSONData(&item.AdditiveAnnotations, sort.SortedKeysOf(additives, func(a, b annotations.Additive) int { return a.Cmp(b) })); err != nil {
+		logger.Err(err).Msg("failed to encode additive annotations")
+	}
+	if err := internal.SetJSONData(&item.AllergenAnnotations, sort.SortedKeysOf(allergens, func(a, b annotations.Allergen) int { return a.Cmp(b) })); err != nil {
+		logger.Err(err).Msg("failed to encode allergen annotations")
+	}
+	if err := internal.SetJSONData(&item.IngredientAnnotations, sort.SortedKeysOf(ingredients, func(a, b annotations.Ingredient) int { return a.Cmp(b) })); err != nil {
+		logger.Err(err).Msg("failed to encode ingredient annotations")
+	}
 }
 
 // RenderAnnotations renders annotations in the provided text.
@@ -89,7 +95,7 @@ func (menu *MenuItem) renderAnnotations(logger *zerolog.Logger, text string, eng
 		builder.WriteString("</span>")
 	}
 
-	return template.HTML(builder.String())
+	return template.HTML(builder.String()) //nolint:gosec // builder only contains HTML-escaped text and trusted annotation HTML
 }
 
 // fixes typos in the annotations.
@@ -209,7 +215,7 @@ func (menu *MenuItem) renderAnnot(logger *zerolog.Logger, annot string, english 
 
 	logger.Error().Str("annot", annot).Int("day", int(menu.Day)).Str("location", string(menu.Location)).Bool("english", english).Msg("Unknown annotation")
 
-	return template.HTML(template.HTMLEscapeString(annot))
+	return template.HTML(template.HTMLEscapeString(annot)) //nolint:gosec // annot is HTML-escaped
 }
 
 var pictogramRegexp = regexp.MustCompile(regexp.QuoteMeta("https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/") + `([^\.]+)` + regexp.QuoteMeta(".png"))

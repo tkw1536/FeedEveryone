@@ -7,6 +7,8 @@ import (
 )
 
 func TestIngredient_DoNormalize(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name  string
 		input annotations.Ingredient
@@ -19,6 +21,7 @@ func TestIngredient_DoNormalize(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got := tt.input
 			got.DoNormalize()
 			if got != tt.want {
@@ -29,6 +32,8 @@ func TestIngredient_DoNormalize(t *testing.T) {
 }
 
 func TestIngredient_LocalizedString(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		i      annotations.Ingredient
@@ -53,6 +58,7 @@ func TestIngredient_LocalizedString(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.i.ENString(); got != tt.wantEN {
 				t.Errorf("ENString() = %v, want %v", got, tt.wantEN)
 			}
@@ -64,6 +70,8 @@ func TestIngredient_LocalizedString(t *testing.T) {
 }
 
 func TestIngredient_LocalizedHTML(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		i      annotations.Ingredient
@@ -92,6 +100,7 @@ func TestIngredient_LocalizedHTML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := string(tt.i.ENHTML()); got != tt.wantEN {
 				t.Errorf("ENHTML() = %v, want %v", got, tt.wantEN)
 			}
@@ -103,6 +112,8 @@ func TestIngredient_LocalizedHTML(t *testing.T) {
 }
 
 func TestIngredient_LocalizedDef(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		i      annotations.Ingredient
@@ -131,6 +142,7 @@ func TestIngredient_LocalizedDef(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := string(tt.i.ENDef()); got != tt.wantEN {
 				t.Errorf("ENDef() = %v, want %v", got, tt.wantEN)
 			}

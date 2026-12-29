@@ -35,14 +35,14 @@ func (a Allergen) ENString() string {
 	return allergensEN[a]
 }
 func (a Allergen) ENHTML() template.HTML {
-	return template.HTML("<a class='annot' href='#all-" + string(a) + "' title='" + a.ENString() + "'>" + string(a) + "</a>")
+	return template.HTML("<a class='annot' href='#all-" + template.HTMLEscapeString(string(a)) + "' title='" + template.HTMLEscapeString(a.ENString()) + "'>" + template.HTMLEscapeString(string(a)) + "</a>") //nolint:gosec // all interpolated values are HTML-escaped
 }
 
 func (a Allergen) DEString() string {
 	return allergensDE[a]
 }
 func (a Allergen) DEHTML() template.HTML {
-	return template.HTML("<a class='annot' href='#all-" + string(a) + "' title='" + a.DEString() + "'>" + string(a) + "</a>")
+	return template.HTML("<a class='annot' href='#all-" + template.HTMLEscapeString(string(a)) + "' title='" + template.HTMLEscapeString(a.DEString()) + "'>" + template.HTMLEscapeString(string(a)) + "</a>") //nolint:gosec // all interpolated values are HTML-escaped
 }
 
 const (

@@ -43,7 +43,7 @@ var ErrNoSync = errors.New("database was never synced")
 func (api *API) LastSync(ctx context.Context) (se SyncEvent, err error) {
 	events, err := gorm.G[SyncEvent](api.DB).Order("Stop DESC").Limit(1).Find(ctx)
 	if err != nil {
-		return se, err
+		return se, fmt.Errorf("failed to query last sync event: %w", err)
 	}
 	if len(events) == 0 {
 		return se, ErrNoSync

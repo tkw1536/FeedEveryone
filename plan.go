@@ -56,7 +56,9 @@ func Merge(logger *zerolog.Logger, german plan.Plan, english plan.Plan) (loc loc
 				menu.Preis3 = types.LPrice(item.Preis3)
 
 				// TODO: Extract Piktogramme
-				internal.SetJSONData(&menu.Piktogramme, menu.parseIngredients(item.Piktogramme, logger))
+				if err := internal.SetJSONData(&menu.Piktogramme, menu.parseIngredients(item.Piktogramme, logger)); err != nil {
+					logger.Err(err).Msg("failed to encode ingredients")
+				}
 				menu.Kj = types.LFloat(item.Kj)
 				menu.Kcal = types.LFloat(item.Kcal)
 				menu.Fett = types.LFloat(item.Fett)

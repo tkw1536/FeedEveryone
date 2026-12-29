@@ -50,7 +50,7 @@ func (a Additive) ENString() string {
 	return additivesEN[a]
 }
 func (a Additive) ENHTML() template.HTML {
-	return template.HTML("<a class='annot' href='#add-" + string(a) + "' title='" + a.ENString() + "'>" + string(a) + "</a>")
+	return template.HTML("<a class='annot' href='#add-" + template.HTMLEscapeString(string(a)) + "' title='" + template.HTMLEscapeString(a.ENString()) + "'>" + template.HTMLEscapeString(string(a)) + "</a>") //nolint:gosec // all interpolated values are HTML-escaped
 }
 
 func (a Additive) DEString() string {
@@ -58,7 +58,7 @@ func (a Additive) DEString() string {
 }
 
 func (a Additive) DEHTML() template.HTML {
-	return template.HTML("<a class='annot' href='#add-" + string(a) + "' title='" + a.DEString() + "'>" + string(a) + "</a>")
+	return template.HTML("<a class='annot' href='#add-" + template.HTMLEscapeString(string(a)) + "' title='" + template.HTMLEscapeString(a.DEString()) + "'>" + template.HTMLEscapeString(string(a)) + "</a>") //nolint:gosec // all interpolated values are HTML-escaped
 }
 
 var additivesEN = map[Additive]string{

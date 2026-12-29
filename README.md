@@ -19,7 +19,7 @@ npm run format           # format JS, CSS, and Go
 npm run frontend:lint    # typecheck + format check
 npm run frontend:format  # auto-format JS and CSS
 npm run backend:lint     # golangci-lint + format check
-npm run backend:format   # auto-format Go (gofmt)
+npm run backend:format   # auto-format and fix Go (golangci-lint)
 npm run backend:test     # go test ./...
 npm run lint             # frontend + backend lint
 ```

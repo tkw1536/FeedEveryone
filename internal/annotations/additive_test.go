@@ -7,6 +7,8 @@ import (
 )
 
 func TestAdditive_LocalizedString(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		a      annotations.Additive
@@ -29,6 +31,7 @@ func TestAdditive_LocalizedString(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.a.ENString(); got != tt.wantEN {
 				t.Errorf("ENString() = %v, want %v", got, tt.wantEN)
 			}
@@ -40,6 +43,8 @@ func TestAdditive_LocalizedString(t *testing.T) {
 }
 
 func TestAdditive_LocalizedHTML(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		a      annotations.Additive
@@ -62,6 +67,7 @@ func TestAdditive_LocalizedHTML(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := string(tt.a.ENHTML()); got != tt.wantEN {
 				t.Errorf("ENHTML() = %v, want %v", got, tt.wantEN)
 			}

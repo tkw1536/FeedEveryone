@@ -48,12 +48,17 @@ func main() {
 	}
 
 	// bind the listener before opening the database
-	ln, err := net.Listen("tcp", flagAddr)
+	var lc net.ListenConfig
+	ln, err := lc.Listen(globalContext, "tcp", flagAddr)
 	if err != nil {
 		log.Err(err).Str("addr", flagAddr).Msg("server failed to listen")
 		return
 	}
-	defer ln.Close()
+	defer func() {
+		if err := ln.Close(); err != nil {
+			log.Err(err).Msg("failed to close listener")
+		}
+	}()
 	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Msg("server listening")
 
 	// open the database
@@ -84,7 +89,9 @@ func main() {
 			}
 		}()
 	} else {
-		faulunch.RefreshComputedFields(globalContext, &log, db)
+		if err := faulunch.RefreshComputedFields(globalContext, &log, db); err != nil {
+			log.Err(err).Msg("failed to refresh computed fields")
+		}
 	}
 
 	var copier func(w http.ResponseWriter, r *http.Request) error
@@ -95,7 +102,11 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		defer db.Close()
+		defer func() {
+			if err := db.Close(); err != nil {
+				log.Err(err).Msg("failed to close database")
+			}
+		}()
 
 		if !flagNoExport {
 			log.Info().Msg("enabling sqlite database export")
@@ -150,7 +161,11 @@ func main() {
 	}
 
 	// start listening
-	server := &http.Server{Addr: flagAddr, Handler: handler}
+	server := &http.Server{
+		Addr:              flagAddr,
+		Handler:           handler,
+		ReadHeaderTimeout: 10 * time.Second,
+	}
 	{
 		// allow graceful shutdown on interrupt
 		done := make(chan struct{})

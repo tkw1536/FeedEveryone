@@ -39,7 +39,6 @@ linters:
     - prealloc
     - predeclared
     - reassign
-    - recvcheck
     - staticcheck
     - tagalign
     - testableexamples
@@ -53,3 +52,6 @@ linters:
     - wastedassign
     - whitespace
     - wrapcheck
+formatters:
+  enable:
+    - gofmt

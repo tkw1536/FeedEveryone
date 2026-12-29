@@ -42,7 +42,11 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		defer db.Close()
+		defer func() {
+			if err := db.Close(); err != nil {
+				log.Err(err).Msg("failed to close database")
+			}
+		}()
 	}
 
 	// do the migration

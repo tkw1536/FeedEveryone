@@ -13,7 +13,7 @@ type FMap[K ~string, V any] map[K]V
 // Add adds a new element to this f-map.
 // If the element was previously contained, does not change the value.
 // Returns true if the element was not contained previously.
-func (fmap FMap[K, V]) Add(key K, value V) (new bool) {
+func (fmap FMap[K, V]) Add(key K, value V) (added bool) {
 	if fmap.Has(key) {
 		return false
 	}
@@ -25,7 +25,7 @@ func (fmap FMap[K, V]) Add(key K, value V) (new bool) {
 // Returns true iff the element was actually contained.
 func (fmap FMap[K, V]) Remove(key string) (ok bool) {
 	for elem := range fmap {
-		if strings.EqualFold(string(elem), string(key)) {
+		if strings.EqualFold(string(elem), key) {
 			delete(fmap, elem)
 			return true
 		}

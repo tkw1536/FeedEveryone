@@ -168,5 +168,5 @@ func (c LineChart) RenderSVG() template.HTML {
 	}
 
 	b.WriteString("</svg>")
-	return template.HTML(b.String())
+	return template.HTML(b.String()) //nolint:gosec // SVG elements and labels are escaped with html.EscapeString
 }

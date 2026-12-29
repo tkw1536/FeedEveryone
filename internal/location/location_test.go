@@ -11,6 +11,8 @@ import (
 )
 
 func TestLocation_Valid(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name     string
 		location location.Location
@@ -27,6 +29,7 @@ func TestLocation_Valid(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.location.Valid(); got != tt.want {
 				t.Errorf("Location.Valid() = %v, want %v", got, tt.want)
 			}
@@ -35,6 +38,8 @@ func TestLocation_Valid(t *testing.T) {
 }
 
 func TestLocations(t *testing.T) {
+	t.Parallel()
+
 	locs := location.Locations()
 
 	// Check that we have at least some locations
@@ -64,6 +69,8 @@ func TestLocations(t *testing.T) {
 }
 
 func TestLocation_ID(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name     string
 		location location.Location
@@ -80,6 +87,7 @@ func TestLocation_ID(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.location.ID(); got != tt.want {
 				t.Errorf("Location.ID() = %v, want %v", got, tt.want)
 			}
@@ -88,6 +96,8 @@ func TestLocation_ID(t *testing.T) {
 }
 
 func TestLocationOfID(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		id   int
@@ -104,6 +114,7 @@ func TestLocationOfID(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := location.LocationOfID(tt.id); got != tt.want {
 				t.Errorf("LocationOfID(%d) = %v, want %v", tt.id, got, tt.want)
 			}
@@ -112,6 +123,8 @@ func TestLocationOfID(t *testing.T) {
 }
 
 func TestLocation_Description(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name        string
 		location    location.Location
@@ -156,6 +169,7 @@ func TestLocation_Description(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			desc := tt.location.Description()
 			if desc.Name != tt.wantName {
 				t.Errorf("Description().Name = %v, want %v", desc.Name, tt.wantName)
@@ -174,6 +188,8 @@ func TestLocation_Description(t *testing.T) {
 }
 
 func TestLocationDescription_Type(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name    string
 		desc    location.LocationDescription
@@ -232,6 +248,7 @@ func TestLocationDescription_Type(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.desc.Type(tt.english); got != tt.want {
 				t.Errorf("LocationDescription.Type(%v) = %v, want %v", tt.english, got, tt.want)
 			}
@@ -240,6 +257,8 @@ func TestLocationDescription_Type(t *testing.T) {
 }
 
 func TestLocationDescription_Address(t *testing.T) {
+	t.Parallel()
+
 	desc := location.LocationDescription{
 		Street:   "Erwin-Rommel-Straße",
 		StreetNo: "60",
@@ -272,6 +291,8 @@ func TestLocationDescription_Address(t *testing.T) {
 }
 
 func TestLocationDescription_Cmp(t *testing.T) {
+	t.Parallel()
+
 	refactory := location.LocationDescription{Name: "A", Refactory: true, City: "A"}
 	cafe := location.LocationDescription{Name: "A", Cafe: true, City: "A"}
 	internal := location.LocationDescription{Name: "A", Internal: true, City: "A"}
@@ -322,6 +343,7 @@ func TestLocationDescription_Cmp(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.a.Cmp(tt.b); got != tt.want {
 				t.Errorf("Cmp() = %v, want %v", got, tt.want)
 			}
@@ -330,6 +352,8 @@ func TestLocationDescription_Cmp(t *testing.T) {
 }
 
 func TestLocation_MarshalJSON(t *testing.T) {
+	t.Parallel()
+
 	loc := location.MensaSued
 	data, err := json.Marshal(&loc)
 	if err != nil {
@@ -358,6 +382,8 @@ func TestLocation_MarshalJSON(t *testing.T) {
 }
 
 func TestLocation_IDRoundTrip(t *testing.T) {
+	t.Parallel()
+
 	// Test that LocationOfID(loc.ID()) == loc for all valid locations
 	for _, loc := range location.Locations() {
 		id := loc.ID()
@@ -373,6 +399,8 @@ func TestLocation_IDRoundTrip(t *testing.T) {
 }
 
 func TestAllLocationsHaveDescriptions(t *testing.T) {
+	t.Parallel()
+
 	for _, loc := range location.Locations() {
 		desc := loc.Description()
 		if desc.Name == "" {

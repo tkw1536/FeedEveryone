@@ -135,18 +135,18 @@ func (i Ingredient) ENString() string {
 	return ingredientEN[i]
 }
 func (i Ingredient) ENHTML() template.HTML {
-	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.ENString() + "'>" + string(i) + "</a>")
+	return template.HTML("<a class='annot' href='#ing-" + template.HTMLEscapeString(string(i)) + "' title='" + template.HTMLEscapeString(i.ENString()) + "'>" + template.HTMLEscapeString(string(i)) + "</a>") //nolint:gosec // all interpolated values are HTML-escaped
 }
 func (i Ingredient) ENDef() template.HTML {
-	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.ENString() + "'>" + i.defLabel(i.ENString()) + "</a>")
+	return template.HTML("<a class='annot' href='#ing-" + template.HTMLEscapeString(string(i)) + "' title='" + template.HTMLEscapeString(i.ENString()) + "'>" + i.defLabel(template.HTMLEscapeString(i.ENString())) + "</a>") //nolint:gosec // label and attributes are HTML-escaped; defLabel wraps icon in static span
 }
 
 func (i Ingredient) DEString() string {
 	return ingredientDE[i]
 }
 func (i Ingredient) DEHTML() template.HTML {
-	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.DEString() + "'>" + string(i) + "</a>")
+	return template.HTML("<a class='annot' href='#ing-" + template.HTMLEscapeString(string(i)) + "' title='" + template.HTMLEscapeString(i.DEString()) + "'>" + template.HTMLEscapeString(string(i)) + "</a>") //nolint:gosec // all interpolated values are HTML-escaped
 }
 func (i Ingredient) DEDef() template.HTML {
-	return template.HTML("<a class='annot' href='#ing-" + string(i) + "' title='" + i.DEString() + "'>" + i.defLabel(i.DEString()) + "</a>")
+	return template.HTML("<a class='annot' href='#ing-" + template.HTMLEscapeString(string(i)) + "' title='" + template.HTMLEscapeString(i.DEString()) + "'>" + i.defLabel(template.HTMLEscapeString(i.DEString())) + "</a>") //nolint:gosec // label and attributes are HTML-escaped; defLabel wraps icon in static span
 }

@@ -8,6 +8,8 @@ import (
 )
 
 func TestHorizontalBarChart_RenderSVG(t *testing.T) {
+	t.Parallel()
+
 	chart := stats.HorizontalBarChart{
 		Title: "Dietary <mix>",
 		Bars: []stats.Bar{
@@ -26,6 +28,8 @@ func TestHorizontalBarChart_RenderSVG(t *testing.T) {
 }
 
 func TestVerticalBarChart_RenderSVG(t *testing.T) {
+	t.Parallel()
+
 	chart := stats.VerticalBarChart{
 		Title: "Weekdays",
 		Bars: []stats.Bar{
@@ -44,6 +48,8 @@ func TestVerticalBarChart_RenderSVG(t *testing.T) {
 }
 
 func TestBarCharts_Empty(t *testing.T) {
+	t.Parallel()
+
 	if got := (stats.HorizontalBarChart{}).RenderSVG(); got != "" {
 		t.Errorf("expected empty horizontal SVG, got %q", got)
 	}
@@ -56,6 +62,8 @@ func TestBarCharts_Empty(t *testing.T) {
 }
 
 func TestStackedBarChart_RenderSVG(t *testing.T) {
+	t.Parallel()
+
 	chart := stats.StackedBarChart{
 		Title: "Dietary by weekday",
 		Legend: []stats.Series{

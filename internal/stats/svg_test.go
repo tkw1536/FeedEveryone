@@ -8,6 +8,8 @@ import (
 )
 
 func TestLineChart_RenderSVG(t *testing.T) {
+	t.Parallel()
+
 	chart := stats.LineChart{
 		Title:    "Test <Chart>",
 		Subtitle: "2023-02 to 2023-04",
@@ -39,6 +41,8 @@ func TestLineChart_RenderSVG(t *testing.T) {
 }
 
 func TestLineChart_RenderSVG_Empty(t *testing.T) {
+	t.Parallel()
+
 	var chart stats.LineChart
 	if got := chart.RenderSVG(); got != "" {
 		t.Errorf("RenderSVG() on empty chart = %q, want empty", got)

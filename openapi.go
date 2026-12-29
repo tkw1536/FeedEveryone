@@ -24,7 +24,9 @@ func (server *Server) registerAPIRoutes() {
 	server.mux.Handle("GET /api/", v5emb.NewHandler("FauLunch API", "/api/openapi.json", "/api/"))
 	server.mux.HandleFunc("GET /api/openapi.json", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		w.Write(openAPIJSON)
+		if _, err := w.Write(openAPIJSON); err != nil {
+			server.Logger.Err(err).Msg("failed to write openapi.json")
+		}
 	})
 
 	// api endpoints
@@ -44,7 +46,9 @@ const notFoundError = `{"status":"Not Found"}`
 func (server *Server) handleNotFound(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusNotFound)
-	w.Write([]byte(notFoundError))
+	if _, err := w.Write([]byte(notFoundError)); err != nil {
+		server.Logger.Err(err).Msg("failed to write not found response")
+	}
 }
 
 const (
@@ -56,7 +60,9 @@ const (
 func (server *Server) handleInternalServerError(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusInternalServerError)
-	w.Write([]byte(internalServerError))
+	if _, err := w.Write([]byte(internalServerError)); err != nil {
+		server.Logger.Err(err).Msg("failed to write internal server error response")
+	}
 }
 
 func (server *Server) handleAPIHealth(w http.ResponseWriter, r *http.Request) {
@@ -65,12 +71,16 @@ func (server *Server) handleAPIHealth(w http.ResponseWriter, r *http.Request) {
 	db, err := server.API.DB.DB()
 	if err != nil || db.PingContext(r.Context()) != nil {
 		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte(internalServerError))
+		if _, err := w.Write([]byte(internalServerError)); err != nil {
+			server.Logger.Err(err).Msg("failed to write health error response")
+		}
 		return
 	}
 
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(statusHealthy))
+	if _, err := w.Write([]byte(statusHealthy)); err != nil {
+		server.Logger.Err(err).Msg("failed to write health response")
+	}
 }
 
 func (server *Server) handleAPISync(w http.ResponseWriter, r *http.Request) {
@@ -86,7 +96,9 @@ func (server *Server) handleAPISync(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(sync)
+	if err := json.NewEncoder(w).Encode(sync); err != nil {
+		logger.Err(err).Msg("failed to encode response")
+	}
 }
 
 func (server *Server) handleAPILocations(w http.ResponseWriter, r *http.Request) {
@@ -102,7 +114,9 @@ func (server *Server) handleAPILocations(w http.ResponseWriter, r *http.Request)
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(results)
+	if err := json.NewEncoder(w).Encode(results); err != nil {
+		logger.Err(err).Msg("failed to encode response")
+	}
 }
 
 type annotationLabel struct {
@@ -139,12 +153,14 @@ func (server *Server) handleAPIAnnotations(w http.ResponseWriter, r *http.Reques
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(apiAnnotations{
+	if err := json.NewEncoder(w).Encode(apiAnnotations{
 		Additives:         additives,
 		Allergens:         allergens,
 		Ingredients:       ingredients,
 		DietaryCategories: dietaryCategories,
-	})
+	}); err != nil {
+		server.Logger.Err(err).Msg("failed to encode response")
+	}
 }
 
 func (server *Server) handleAPIMenuDays(w http.ResponseWriter, r *http.Request) {
@@ -196,7 +212,9 @@ func (server *Server) handleAPIMenuDays(w http.ResponseWriter, r *http.Request) 
 
 	// send the response
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(results)
+	if err := json.NewEncoder(w).Encode(results); err != nil {
+		logger.Err(err).Msg("failed to encode response")
+	}
 }
 
 func (server *Server) handleAPIMenu(w http.ResponseWriter, r *http.Request) {
@@ -219,7 +237,9 @@ func (server *Server) handleAPIMenu(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(results)
+	if err := json.NewEncoder(w).Encode(results); err != nil {
+		logger.Err(err).Msg("failed to encode response")
+	}
 }
 
 func (server *Server) handleAPIStats(w http.ResponseWriter, r *http.Request) {
@@ -246,7 +266,9 @@ func (server *Server) handleAPIStats(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(result)
+	if err := json.NewEncoder(w).Encode(result); err != nil {
+		logger.Err(err).Msg("failed to encode response")
+	}
 }
 
 func (server *Server) handleAPIsqlite(w http.ResponseWriter, r *http.Request) {

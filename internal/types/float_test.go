@@ -8,6 +8,8 @@ import (
 )
 
 func TestSmartFloat64_UnmarshalText(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name    string
 		input   string
@@ -41,6 +43,7 @@ func TestSmartFloat64_UnmarshalText(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			var got types.SmartFloat64
 			err := got.UnmarshalText([]byte(tt.input))
 			if (err != nil) != tt.wantErr {
@@ -55,6 +58,8 @@ func TestSmartFloat64_UnmarshalText(t *testing.T) {
 }
 
 func TestSmartFloat64_UnmarshalXMLAttr(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name    string
 		input   string
@@ -71,6 +76,7 @@ func TestSmartFloat64_UnmarshalXMLAttr(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			var got types.SmartFloat64
 			attr := xml.Attr{Value: tt.input}
 			err := got.UnmarshalXMLAttr(attr)

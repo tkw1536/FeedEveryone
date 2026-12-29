@@ -25,6 +25,8 @@ func (m *mockClient) Do(req *http.Request) (*http.Response, error) {
 }
 
 func TestPlanURL(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name    string
 		loc     location.Location
@@ -71,6 +73,7 @@ func TestPlanURL(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := plan.PlanURL(tt.loc, tt.english); got != tt.want {
 				t.Errorf("PlanURL() = %v, want %v", got, tt.want)
 			}
@@ -79,6 +82,8 @@ func TestPlanURL(t *testing.T) {
 }
 
 func TestFetch(t *testing.T) {
+	t.Parallel()
+
 	validXML := `<?xml version='1.0' encoding='utf-8'?>
 <speiseplan locationId='42'>
 <tag timestamp='1234567890'>
@@ -161,6 +166,7 @@ func TestFetch(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got, err := plan.Fetch(t.Context(), tt.client, tt.loc, tt.english)
 			if (err != nil) != tt.wantErr {
 				t.Errorf("Fetch() error = %v, wantErr %v", err, tt.wantErr)

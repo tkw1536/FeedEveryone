@@ -13,6 +13,8 @@ import (
 	"github.com/rs/zerolog"
 )
 
+var errExportInvalidated = errors.New("export invalidated during write")
+
 // NewExporter creates a new sqlite exporter.
 //
 // db is a database handle pointing to an sqlite database.
@@ -27,7 +29,7 @@ import (
 // The close function waits for the database to be deleted.
 //
 // The returned function may be called concurrently.
-func NewExporter(ctx context.Context, logger *zerolog.Logger, db *sql.DB, query string) (write func(w http.ResponseWriter, r *http.Request) error, close func() error) {
+func NewExporter(ctx context.Context, logger *zerolog.Logger, db *sql.DB, query string) (write func(w http.ResponseWriter, r *http.Request) error, closeFn func() error) {
 	e := &exporter{
 		ctx:    ctx,
 		logger: logger,
@@ -38,18 +40,19 @@ func NewExporter(ctx context.Context, logger *zerolog.Logger, db *sql.DB, query 
 	ctx, cancel := context.WithCancel(ctx)
 	go func() {
 		<-ctx.Done()
-		e.cleanup()
+		if err := e.cleanup(); err != nil {
+			logger.Err(err).Msg("failed to clean up export file")
+		}
 	}()
 
 	return e.write, func() error {
 		cancel()
-		e.cleanup()
-		return nil
+		return e.cleanup()
 	}
 }
 
 type exporter struct {
-	ctx    context.Context
+	ctx    context.Context //nolint:containedctx // exporter lifetime is tied to the context passed to NewExporter
 	logger *zerolog.Logger
 
 	db    *sql.DB
@@ -85,7 +88,7 @@ func (e *exporter) getCurrentID() (string, error) {
 	var id string
 	err := e.db.QueryRowContext(e.ctx, e.query).Scan(&id)
 	if err != nil {
-		return "", err
+		return "", fmt.Errorf("failed to query export ID: %w", err)
 	}
 	return id, nil
 }
@@ -133,7 +136,7 @@ func (e *exporter) ensureExport() (string, time.Time, error) {
 	// Create new temp file
 	tmpFile, err := os.CreateTemp("", "sqlite-export-*.db")
 	if err != nil {
-		return "", time.Time{}, err
+		return "", time.Time{}, fmt.Errorf("failed to create temporary file: %w", err)
 	}
 	tmpPath := tmpFile.Name()
 	if err := tmpFile.Close(); err != nil {
@@ -148,8 +151,10 @@ func (e *exporter) ensureExport() (string, time.Time, error) {
 	// Run VACUUM INTO
 	_, err = e.db.ExecContext(e.ctx, "VACUUM INTO ?", tmpPath)
 	if err != nil {
-		os.Remove(tmpPath)
-		return "", time.Time{}, err
+		if rmErr := os.Remove(tmpPath); rmErr != nil && !errors.Is(rmErr, os.ErrNotExist) {
+			e.logger.Err(rmErr).Str("path", tmpPath).Msg("failed to remove failed export file")
+		}
+		return "", time.Time{}, fmt.Errorf("failed to export database: %w", err)
 	}
 
 	e.tempFile = tmpPath
@@ -161,8 +166,8 @@ func (e *exporter) ensureExport() (string, time.Time, error) {
 
 // write writes the database export to the given http.ResponseWriter using http.ServeContent.
 func (e *exporter) write(w http.ResponseWriter, r *http.Request) error {
-	if e.ctx.Err() != nil {
-		return e.ctx.Err()
+	if err := e.ctx.Err(); err != nil {
+		return fmt.Errorf("export context canceled: %w", err)
 	}
 
 	path, exportTime, err := e.ensureExport()
@@ -175,14 +180,18 @@ func (e *exporter) write(w http.ResponseWriter, r *http.Request) error {
 
 	// Check that path is still valid
 	if e.tempFile != path {
-		return errors.New("export invalidated during write")
+		return errExportInvalidated
 	}
 
-	f, err := os.Open(path)
+	f, err := os.Open(path) //nolint:gosec // path is created internally via os.CreateTemp
 	if err != nil {
 		return fmt.Errorf("failed to open export file: %w", err)
 	}
-	defer f.Close()
+	defer func() {
+		if err := f.Close(); err != nil {
+			e.logger.Err(err).Str("path", path).Msg("failed to close export file")
+		}
+	}()
 
 	w.Header().Set("Content-Type", "application/x-sqlite3")
 	http.ServeContent(w, r, "export.db", exportTime, f)

@@ -16,6 +16,8 @@ func berlinDay(year int, month time.Month, day int) ltime.Day {
 }
 
 func TestMonthBounds(t *testing.T) {
+	t.Parallel()
+
 	d := berlinDay(2026, time.December, 23)
 	start, end := ltime.MonthBounds(d)
 
@@ -28,6 +30,8 @@ func TestMonthBounds(t *testing.T) {
 }
 
 func TestMonthWeeks(t *testing.T) {
+	t.Parallel()
+
 	d1 := berlinDay(2026, time.December, 1) // Tuesday -> 1 leading empty cell (Mon)
 	d23 := berlinDay(2026, time.December, 23)
 	d31 := berlinDay(2026, time.December, 31)

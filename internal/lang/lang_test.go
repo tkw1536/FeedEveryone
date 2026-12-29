@@ -7,6 +7,8 @@ import (
 )
 
 func TestEnglishTextMightBeGerman(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name string
 		de   string
@@ -31,6 +33,7 @@ func TestEnglishTextMightBeGerman(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := lang.EnglishTextMightBeGerman(tt.de, tt.en); got != tt.want {
 				t.Errorf("EnglishTextMightBeGerman(%q, %q) = %v, want %v", tt.de, tt.en, got, tt.want)
 			}

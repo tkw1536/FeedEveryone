@@ -32,12 +32,18 @@ func Fetch(ctx context.Context, client ClientLike, loc location.Location, englis
 	if err != nil {
 		return plan, fmt.Errorf("failed to fetch plan: %w", err)
 	}
+	defer func() {
+		_ = res.Body.Close()
+	}()
 	if res.StatusCode != http.StatusOK {
 		return plan, fmt.Errorf("failed to fetch plan: %w", errInvalidStatusCode)
 	}
 
 	err = xml.NewDecoder(res.Body).Decode(&plan)
-	return
+	if err != nil {
+		return plan, fmt.Errorf("failed to decode plan: %w", err)
+	}
+	return plan, nil
 }
 
 // PlanURL returns the url of a given plan and language.

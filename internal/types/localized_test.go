@@ -7,6 +7,8 @@ import (
 )
 
 func TestLPrice_String(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		price  types.LPrice
@@ -24,6 +26,7 @@ func TestLPrice_String(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.price.ENString(); got != tt.wantEN {
 				t.Errorf("LPrice.ENString() = %v, want %v", got, tt.wantEN)
 			}
@@ -35,6 +38,8 @@ func TestLPrice_String(t *testing.T) {
 }
 
 func TestLFloat_String(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name   string
 		value  types.LFloat
@@ -54,6 +59,7 @@ func TestLFloat_String(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := tt.value.ENString(); got != tt.wantEN {
 				t.Errorf("LFloat.ENString() = %v, want %v", got, tt.wantEN)
 			}

@@ -30,11 +30,11 @@ var apiServerData embed.FS
 var apiServerTemplate = template.Must(template.New("").Funcs(template.FuncMap{
 	"static_css": func(path string) (template.CSS, error) {
 		content, err := apiServerData.ReadFile(filepath.Join("api_server", "static", path+".css"))
-		return template.CSS(content), err
+		return template.CSS(content), err //nolint:gosec // reads embedded static asset
 	},
 	"static_js": func(path string) (template.JS, error) {
 		content, err := apiServerData.ReadFile(filepath.Join("api_server", "static", path+".js"))
-		return template.JS(content), err
+		return template.JS(content), err //nolint:gosec // reads embedded static asset
 	},
 }).ParseFS(apiServerData, "api_server/*.html"))
 
@@ -58,7 +58,7 @@ func (legal ServerLegal) DEHTML() template.HTML {
 	if legal.Link == "" || legal.DEString == "" {
 		return ""
 	}
-	return template.HTML("<a href='" + legal.Link + "' target='_blank' rel='noopener noreferrer'>" + template.HTMLEscapeString(legal.DEString) + "</a>")
+	return template.HTML("<a href='" + template.HTMLEscapeString(legal.Link) + "' target='_blank' rel='noopener noreferrer'>" + template.HTMLEscapeString(legal.DEString) + "</a>") //nolint:gosec // link and label are HTML-escaped
 }
 func (legal ServerLegal) ENHTML() template.HTML {
 	if legal.ENString == "" {
@@ -67,7 +67,7 @@ func (legal ServerLegal) ENHTML() template.HTML {
 	if legal.Link == "" || legal.ENString == "" {
 		return ""
 	}
-	return template.HTML("<a href='" + legal.Link + "' target='_blank' rel='noopener noreferrer'>" + template.HTMLEscapeString(legal.ENString) + "</a>")
+	return template.HTML("<a href='" + template.HTMLEscapeString(legal.Link) + "' target='_blank' rel='noopener noreferrer'>" + template.HTMLEscapeString(legal.ENString) + "</a>") //nolint:gosec // link and label are HTML-escaped
 }
 
 var matcher = language.NewMatcher([]language.Tag{
@@ -221,7 +221,7 @@ func (gc globalContext) Alternate() template.HTML {
 		lang, flag, label = "en", "🇬🇧", "English Version"
 	}
 
-	return template.HTML("<a href='" + alternate + "' rel='alternate' lang='" + lang + "' aria-label='" + label + "' title='" + label + "'><span aria-hidden='true'>" + flag + "</span></a>")
+	return template.HTML("<a href='" + template.HTMLEscapeString(alternate) + "' rel='alternate' lang='" + lang + "' aria-label='" + label + "' title='" + label + "'><span aria-hidden='true'>" + flag + "</span></a>") //nolint:gosec // alternate is HTML-escaped and other values are constants
 }
 
 type indexContext struct {
@@ -299,9 +299,9 @@ func (mc menuContext) link(d ltime.Day, current bool) template.HTML {
 	}
 
 	if current {
-		return template.HTML("<a href='" + link + "' aria-current='page'>" + date + "</a>")
+		return template.HTML("<a href='" + template.HTMLEscapeString(link) + "' aria-current='page'>" + date + "</a>") //nolint:gosec // link is HTML-escaped and date comes from Day.ENHTML/DEHTML
 	}
-	return template.HTML("<a href='" + link + "'>" + date + "</a>")
+	return template.HTML("<a href='" + template.HTMLEscapeString(link) + "'>" + date + "</a>") //nolint:gosec // link is HTML-escaped and date comes from Day.ENHTML/DEHTML
 }
 
 func (server *Server) renderEmptyMenu(loc location.Location, day ltime.Day, english bool, w http.ResponseWriter, r *http.Request) {

@@ -2,6 +2,7 @@ package types
 
 import (
 	"encoding/xml"
+	"fmt"
 	"strconv"
 	"strings"
 )
@@ -34,7 +35,10 @@ func (sf64 *SmartFloat64) UnmarshalText(text []byte) error {
 
 	f64, err := strconv.ParseFloat(value, 64)
 	*sf64 = SmartFloat64(f64)
-	return err
+	if err != nil {
+		return fmt.Errorf("failed to parse float %q: %w", value, err)
+	}
+	return nil
 }
 
 func (sf64 *SmartFloat64) UnmarshalXMLAttr(attr xml.Attr) error {

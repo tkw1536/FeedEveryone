@@ -7,6 +7,8 @@ import (
 )
 
 func TestFMap_Add(t *testing.T) {
+	t.Parallel()
+
 	// Note: Add() adds a new element to the map only if the key does not already exist (case-insensitive).
 	// It returns true if the key was new (added), false if the key already existed (not changed).
 	tests := []struct {
@@ -53,6 +55,7 @@ func TestFMap_Add(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got := tt.initial.Add(tt.key, tt.value)
 			if got != tt.wantNew {
 				t.Errorf("Add() = %v, want %v", got, tt.wantNew)
@@ -70,6 +73,8 @@ func TestFMap_Add(t *testing.T) {
 }
 
 func TestFMap_Remove(t *testing.T) {
+	t.Parallel()
+
 	tests := []struct {
 		name    string
 		initial fmap.FMap[string, int]
@@ -109,6 +114,7 @@ func TestFMap_Remove(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			got := tt.initial.Remove(tt.key)
 			if got != tt.wantOk {
 				t.Errorf("Remove() = %v, want %v", got, tt.wantOk)
@@ -121,6 +127,8 @@ func TestFMap_Remove(t *testing.T) {
 }
 
 func TestFMap_Has(t *testing.T) {
+	t.Parallel()
+
 	fm := fmap.FMap[string, int]{"Hello": 1, "World": 2}
 
 	tests := []struct {
@@ -137,6 +145,7 @@ func TestFMap_Has(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			if got := fm.Has(tt.key); got != tt.want {
 				t.Errorf("Has(%q) = %v, want %v", tt.key, got, tt.want)
 			}
@@ -145,6 +154,8 @@ func TestFMap_Has(t *testing.T) {
 }
 
 func TestFMap_Key(t *testing.T) {
+	t.Parallel()
+
 	fm := fmap.FMap[string, int]{"Hello": 1}
 
 	tests := []struct {
@@ -161,6 +172,7 @@ func TestFMap_Key(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			gotKey, gotOk := fm.Key(tt.key)
 			if gotKey != tt.wantKey {
 				t.Errorf("Key(%q) key = %v, want %v", tt.key, gotKey, tt.wantKey)
@@ -173,6 +185,8 @@ func TestFMap_Key(t *testing.T) {
 }
 
 func TestFMap_Get(t *testing.T) {
+	t.Parallel()
+
 	fm := fmap.FMap[string, int]{"Hello": 42}
 
 	tests := []struct {
@@ -190,6 +204,7 @@ func TestFMap_Get(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 			gotKey, gotValue, gotOk := fm.Get(tt.key)
 			if gotKey != tt.wantKey {
 				t.Errorf("Get(%q) key = %v, want %v", tt.key, gotKey, tt.wantKey)

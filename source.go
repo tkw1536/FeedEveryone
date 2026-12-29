@@ -4,6 +4,7 @@ package faulunch
 //spellchecker:words encoding errors http time github zerolog gorm
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"time"
 
@@ -44,13 +45,13 @@ func FetchAndSync(ctx context.Context, logger *zerolog.Logger, db *gorm.DB, loc 
 	german, err := plan.Fetch(ctx, http.DefaultClient, loc, false)
 	logger.Err(err).Str("location", string(loc)).Bool("english", false).Msg("fetching data")
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to fetch german plan for %s: %w", loc, err)
 	}
 
 	english, err := plan.Fetch(ctx, http.DefaultClient, loc, true)
 	logger.Err(err).Str("location", string(loc)).Bool("english", true).Msg("fetching data")
 	if err != nil {
-		return err
+		return fmt.Errorf("failed to fetch english plan for %s: %w", loc, err)
 	}
 
 	return Sync(logger, db, german, english)
@@ -59,7 +60,7 @@ func FetchAndSync(ctx context.Context, logger *zerolog.Logger, db *gorm.DB, loc 
 // Sync synchronizes the given german and english plans into the database
 // Any previous content for the existing days and locations is erased.
 func Sync(logger *zerolog.Logger, db *gorm.DB, german, english plan.Plan) error {
-	return db.Transaction(func(tx *gorm.DB) error {
+	if err := db.Transaction(func(tx *gorm.DB) error {
 		location, timestamps, items := Merge(logger, german, english)
 		times := make([]time.Time, len(timestamps))
 		for i, day := range timestamps {
@@ -90,14 +91,17 @@ func Sync(logger *zerolog.Logger, db *gorm.DB, german, english plan.Plan) error 
 			}
 		}
 		return nil
-	})
+	}); err != nil {
+		return fmt.Errorf("failed to sync transaction: %w", err)
+	}
+	return nil
 }
 
 // RefreshComputedFields refreshes all computed fields in the database.
 func RefreshComputedFields(ctx context.Context, logger *zerolog.Logger, db *gorm.DB) error {
 	pageSize := 100
 
-	return db.Transaction(func(tx *gorm.DB) error {
+	if err := db.Transaction(func(tx *gorm.DB) error {
 		var items []MenuItem
 
 		res := tx.Model(MenuItem{}).FindInBatches(&items, pageSize, func(tx *gorm.DB, batch int) error {
@@ -111,5 +115,8 @@ func RefreshComputedFields(ctx context.Context, logger *zerolog.Logger, db *gorm
 		})
 		logger.Info().Err(res.Error).Int("rowsAffected", int(res.RowsAffected)).Msg("refreshed computed fields")
 		return res.Error
-	})
+	}); err != nil {
+		return fmt.Errorf("failed to refresh computed fields: %w", err)
+	}
+	return nil
 }

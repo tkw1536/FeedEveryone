@@ -13,14 +13,18 @@ import (
 
 type Location string
 
-func (location *Location) MarshalJSON() ([]byte, error) {
-	return json.Marshal(struct {
+func (location Location) MarshalJSON() ([]byte, error) {
+	data, err := json.Marshal(struct {
 		LocationDescription `json:",inline"`
 		ID                  string `json:"id"`
 	}{
 		LocationDescription: location.Description(),
-		ID:                  string(*location),
+		ID:                  string(location),
 	})
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal location: %w", err)
+	}
+	return data, nil
 }
 
 const (
@@ -57,8 +61,8 @@ func Locations() []Location {
 	return keys
 }
 
-func (Location Location) Valid() bool {
-	_, ok := locationIDs[Location]
+func (loc Location) Valid() bool {
+	_, ok := locationIDs[loc]
 	return ok
 }
 
@@ -130,7 +134,7 @@ func (ld LocationDescription) Type(english bool) string {
 func (ld LocationDescription) Address() template.HTML {
 	full := fmt.Sprintf("%s %s, %s %s", ld.Street, ld.StreetNo, ld.ZIP, ld.City)
 	url := "https://www.openstreetmap.org/search?query=" + url.QueryEscape(full)
-	return template.HTML("<a href='" + url + "' rel='noopener noreferrer' target='_blank' title='Address'>" + template.HTMLEscapeString(full) + "</a>")
+	return template.HTML("<a href='" + url + "' rel='noopener noreferrer' target='_blank' title='Address'>" + template.HTMLEscapeString(full) + "</a>") //nolint:gosec // url is query-escaped and full is HTML-escaped
 }
 
 func (ld LocationDescription) kind() int {

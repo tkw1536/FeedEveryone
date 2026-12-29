@@ -86,7 +86,7 @@ func (c HorizontalBarChart) RenderSVG() template.HTML {
 	}
 
 	b.WriteString("</svg>")
-	return template.HTML(b.String())
+	return template.HTML(b.String()) //nolint:gosec // SVG elements and labels are escaped with html.EscapeString
 }
 
 // VerticalBarChart holds data for a vertical bar chart SVG.
@@ -163,7 +163,7 @@ func (c VerticalBarChart) RenderSVG() template.HTML {
 	}
 
 	b.WriteString("</svg>")
-	return template.HTML(b.String())
+	return template.HTML(b.String()) //nolint:gosec // SVG elements and labels are escaped with html.EscapeString
 }
 
 // StackedSegment represents one colored segment in a stacked bar.
@@ -286,5 +286,5 @@ func (c StackedBarChart) RenderSVG() template.HTML {
 	}
 
 	b.WriteString("</svg>")
-	return template.HTML(b.String())
+	return template.HTML(b.String()) //nolint:gosec // SVG elements and labels are escaped with html.EscapeString
 }

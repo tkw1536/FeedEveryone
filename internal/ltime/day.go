@@ -5,6 +5,7 @@ import (
 	"database/sql/driver"
 	"fmt"
 	"html/template"
+	"math"
 	"strconv"
 	"time"
 
@@ -54,7 +55,9 @@ func ParseDay(value any) Day {
 		di = v
 	// uints
 	case uint:
-		di = int64(v)
+		if uint64(v) <= math.MaxInt64 {
+			di = int64(v)
+		}
 	case uint8:
 		di = int64(v)
 	case uint16:
@@ -62,7 +65,9 @@ func ParseDay(value any) Day {
 	case uint32:
 		di = int64(v)
 	case uint64:
-		di = int64(v)
+		if v <= math.MaxInt64 {
+			di = int64(v)
+		}
 	}
 
 	// ensure that the day is positive
@@ -155,7 +160,7 @@ func (d Day) DEString() string {
 const dateStamp = "2006-01-02"
 
 func (d Day) DEHTML() template.HTML {
-	return template.HTML("<time datetime='" + d.Time().Format(dateStamp) + "'>" + d.DEString() + "</time>")
+	return template.HTML("<time datetime='" + d.Time().Format(dateStamp) + "'>" + d.DEString() + "</time>") //nolint:gosec // formatted from static day/month tables
 }
 
 var daysEN = [...]string{
@@ -187,7 +192,7 @@ func (d Day) ENString() string {
 }
 
 func (d Day) ENHTML() template.HTML {
-	return template.HTML("<time datetime='" + d.Time().Format(dateStamp) + "'>" + d.ENString() + "</time>")
+	return template.HTML("<time datetime='" + d.Time().Format(dateStamp) + "'>" + d.ENString() + "</time>") //nolint:gosec // formatted from static day/month tables
 }
 
 // ENMonthYear formats the month and year in English (e.g. "December 2026").
