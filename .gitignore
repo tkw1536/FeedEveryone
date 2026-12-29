@@ -1,2 +1,5 @@
 *.sqlite
 node_modules/
+tmp/
+test-results/
+playwright-report/

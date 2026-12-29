@@ -647,3 +647,23 @@ footer {
   margin-top: 2.5rem;
   padding-top: 1rem;
 }
+
+.dummy-banner {
+  flex-basis: 100%;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid #c62828;
+  background-color: var(--surface);
+  font-size: 0.9rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dummy-banner {
+    border-left-color: #ef5350;
+  }
+}
+
+:root[data-theme="dark"] .dummy-banner {
+  border-left-color: #ef5350;
+}

@@ -1,0 +1,125 @@
+{
+  "Location": {
+    "Cafe": false,
+    "City": "Erlangen",
+    "Internal": false,
+    "Name": "Südmensa",
+    "Refactory": true,
+    "Street": "Erwin-Rommel-Straße",
+    "StreetNo": "60",
+    "ZIP": "91058",
+    "id": "mensa-sued"
+  },
+  "Months": [
+    {
+      "AvgPreis1": 2.96,
+      "AvgPreis2": 4.22,
+      "AvgPreis3": 5.7,
+      "Days": 7,
+      "Fish": 2,
+      "GlutenFree": 14,
+      "Meat": 4,
+      "Month": "2026-10",
+      "Total": 21,
+      "Vegan": 10,
+      "Vegetarian": 5
+    },
+    {
+      "AvgPreis1": 3,
+      "AvgPreis2": 4.21,
+      "AvgPreis3": 5.65,
+      "Days": 7,
+      "Fish": 2,
+      "GlutenFree": 19,
+      "Meat": 5,
+      "Month": "2026-11",
+      "Total": 28,
+      "Vegan": 14,
+      "Vegetarian": 7
+    },
+    {
+      "AvgPreis1": 3.43,
+      "AvgPreis2": 4.7,
+      "AvgPreis3": 6.2,
+      "Days": 8,
+      "Fish": 3,
+      "GlutenFree": 16,
+      "Meat": 5,
+      "Month": "2026-12",
+      "Total": 25,
+      "Vegan": 11,
+      "Vegetarian": 6
+    }
+  ],
+  "Totals": {
+    "Days": 22,
+    "Fish": 7,
+    "GlutenFree": 49,
+    "Meat": 14,
+    "Total": 74,
+    "Vegan": 35,
+    "Vegetarian": 18
+  },
+  "Weekdays": [
+    {
+      "Days": 6,
+      "Fish": 1,
+      "GlutenFree": 13,
+      "Meat": 5,
+      "Total": 20,
+      "Vegan": 8,
+      "Vegetarian": 6,
+      "Weekday": 1
+    },
+    {
+      "Days": 3,
+      "Fish": 0,
+      "GlutenFree": 7,
+      "Meat": 3,
+      "Total": 10,
+      "Vegan": 4,
+      "Vegetarian": 3,
+      "Weekday": 2
+    },
+    {
+      "Days": 3,
+      "Fish": 0,
+      "GlutenFree": 8,
+      "Meat": 2,
+      "Total": 11,
+      "Vegan": 6,
+      "Vegetarian": 3,
+      "Weekday": 3
+    },
+    {
+      "Days": 3,
+      "Fish": 0,
+      "GlutenFree": 7,
+      "Meat": 3,
+      "Total": 10,
+      "Vegan": 4,
+      "Vegetarian": 3,
+      "Weekday": 4
+    },
+    {
+      "Days": 6,
+      "Fish": 6,
+      "GlutenFree": 12,
+      "Meat": 0,
+      "Total": 20,
+      "Vegan": 12,
+      "Vegetarian": 2,
+      "Weekday": 5
+    },
+    {
+      "Days": 1,
+      "Fish": 0,
+      "GlutenFree": 2,
+      "Meat": 1,
+      "Total": 3,
+      "Vegan": 1,
+      "Vegetarian": 1,
+      "Weekday": 6
+    }
+  ]
+}

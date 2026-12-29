@@ -1,0 +1,24 @@
+[
+  {
+    "Cafe": false,
+    "City": "Erlangen",
+    "Internal": false,
+    "Name": "Mensa Langemarckplatz",
+    "Refactory": true,
+    "Street": "Langemarckplatz",
+    "StreetNo": "4",
+    "ZIP": "91054",
+    "id": "mensa-lmp"
+  },
+  {
+    "Cafe": false,
+    "City": "Erlangen",
+    "Internal": false,
+    "Name": "Südmensa",
+    "Refactory": true,
+    "Street": "Erwin-Rommel-Straße",
+    "StreetNo": "60",
+    "ZIP": "91058",
+    "id": "mensa-sued"
+  }
+]

@@ -15,12 +15,15 @@ go run ./cmd/sync data.sqlite
 go run ./cmd/serve -debug data.sqlite
 
 npm ci
-npm run format           # format JS, CSS, and Go
+npm run dev              # live-reload dev server with dummy data (air)
+npm run dummy            # dummy server without live reload
+npm run format           # format JS, CSS, TS, and Go
 npm run frontend:lint    # typecheck + format check
-npm run frontend:format  # auto-format JS and CSS
+npm run frontend:format  # auto-format JS, CSS, and TS
 npm run backend:lint     # golangci-lint + format check
 npm run backend:format   # auto-format and fix Go (golangci-lint)
 npm run backend:test     # go test ./...
+npm run e2e              # Playwright E2E + axe-core checks
 npm run lint             # frontend + backend lint
 ```
 

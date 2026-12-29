@@ -1,0 +1,141 @@
+[
+  {
+    "AdditiveAnnotations": [
+      "4"
+    ],
+    "AllergenAnnotations": [
+      "So"
+    ],
+    "Ballaststoffe": 7.5,
+    "BeilagenDE": "Basmatireis",
+    "BeilagenEN": "Basmati rice",
+    "BeilagenENMightBeGerman": false,
+    "Category": "Essen",
+    "CategoryEN": "Meal",
+    "DescriptionDE": "Mit Kokosmilch und Koriander (4)",
+    "DescriptionEN": "With coconut milk and coriander (4)",
+    "DescriptionENMightBeGerman": false,
+    "DietaryCategory": "vegan",
+    "Eiweiss": 21,
+    "Fett": 16.5,
+    "Gesfett": 8.2,
+    "GlutenFree": true,
+    "HTMLBeilagenDE": "Basmatireis",
+    "HTMLBeilagenEN": "Basmati rice",
+    "HTMLDescriptionDE": "Mit Kokosmilch und Koriander \u003cspan class='annot'\u003e\u003ca class='annot' href='#add-4' title='mit Konservierungsstoff'\u003e4\u003c/a\u003e\u003c/span\u003e",
+    "HTMLDescriptionEN": "With coconut milk and coriander \u003cspan class='annot'\u003e\u003ca class='annot' href='#add-4' title='contains preservatives'\u003e4\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleDE": "Gemüsecurry mit Tofu \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-veg' title='Vegan'\u003eveg\u003c/a\u003e, \u003ca class='annot' href='#ing-Gf' title='Glutenfrei'\u003eGf\u003c/a\u003e, \u003ca class='annot' href='#all-So' title='Sojabohnen'\u003eSo\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleEN": "Vegetable curry with tofu \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-veg' title='vegan'\u003eveg\u003c/a\u003e, \u003ca class='annot' href='#ing-Gf' title='gluten free'\u003eGf\u003c/a\u003e, \u003ca class='annot' href='#all-So' title='soybeans'\u003eSo\u003c/a\u003e\u003c/span\u003e",
+    "IngredientAnnotations": [
+      "veg",
+      "Gf"
+    ],
+    "Kcal": 540,
+    "Kh": 72,
+    "Kj": 2259.4,
+    "Piktogramme": [
+      "veg",
+      "Gf"
+    ],
+    "Preis1": 3,
+    "Preis2": 4.3,
+    "Preis3": 5.6,
+    "Salz": 1.8,
+    "TitleDE": "Gemüsecurry mit Tofu (veg,Gf,So)",
+    "TitleEN": "Vegetable curry with tofu (veg,Gf,So)",
+    "TitleENMightBeGerman": false,
+    "Zucker": 6.4
+  },
+  {
+    "AdditiveAnnotations": [
+      "4"
+    ],
+    "AllergenAnnotations": [
+      "Wz",
+      "Ei",
+      "Sen"
+    ],
+    "Ballaststoffe": 5.1,
+    "BeilagenDE": "Petersilienkartoffeln",
+    "BeilagenEN": "Parsley potatoes",
+    "BeilagenENMightBeGerman": false,
+    "Category": "Fleisch/Fisch",
+    "CategoryEN": "Meat/Fish",
+    "DescriptionDE": "Mit Zitrone und Remoulade (4,Sen)",
+    "DescriptionEN": "With lemon and remoulade (4,Sen)",
+    "DescriptionENMightBeGerman": false,
+    "DietaryCategory": "fish",
+    "Eiweiss": 39,
+    "Fett": 19.8,
+    "Gesfett": 3.6,
+    "GlutenFree": false,
+    "HTMLBeilagenDE": "Petersilienkartoffeln",
+    "HTMLBeilagenEN": "Parsley potatoes",
+    "HTMLDescriptionDE": "Mit Zitrone und Remoulade \u003cspan class='annot'\u003e\u003ca class='annot' href='#add-4' title='mit Konservierungsstoff'\u003e4\u003c/a\u003e, \u003ca class='annot' href='#all-Sen' title='Senf'\u003eSen\u003c/a\u003e\u003c/span\u003e",
+    "HTMLDescriptionEN": "With lemon and remoulade \u003cspan class='annot'\u003e\u003ca class='annot' href='#add-4' title='contains preservatives'\u003e4\u003c/a\u003e, \u003ca class='annot' href='#all-Sen' title='mustard'\u003eSen\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleDE": "Seelachsfilet gebacken \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-F' title='Fisch'\u003eF\u003c/a\u003e, \u003ca class='annot' href='#all-Wz' title='glutenhaltiges Getreide Weizen (Dinkel, Kamut)'\u003eWz\u003c/a\u003e, \u003ca class='annot' href='#all-Ei' title='Eier'\u003eEi\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleEN": "Baked pollock fillet \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-F' title='fish'\u003eF\u003c/a\u003e, \u003ca class='annot' href='#all-Wz' title='cereals containing gluten wheat (spelt, kamut)'\u003eWz\u003c/a\u003e, \u003ca class='annot' href='#all-Ei' title='eggs'\u003eEi\u003c/a\u003e\u003c/span\u003e",
+    "IngredientAnnotations": [
+      "F"
+    ],
+    "Kcal": 620,
+    "Kh": 68,
+    "Kj": 2594.1,
+    "Piktogramme": [
+      "F"
+    ],
+    "Preis1": 4.5,
+    "Preis2": 5.85,
+    "Preis3": 7.7,
+    "Salz": 2.1,
+    "TitleDE": "Seelachsfilet gebacken (F,Wz,Ei)",
+    "TitleEN": "Baked pollock fillet (F,Wz,Ei)",
+    "TitleENMightBeGerman": false,
+    "Zucker": 2.9
+  },
+  {
+    "AdditiveAnnotations": [],
+    "AllergenAnnotations": [
+      "Sel"
+    ],
+    "Ballaststoffe": 11.2,
+    "BeilagenDE": "Brot",
+    "BeilagenEN": "Bread",
+    "BeilagenENMightBeGerman": false,
+    "Category": "Suppe",
+    "CategoryEN": "Soup",
+    "DescriptionDE": "Herzhaft abgeschmeckt",
+    "DescriptionEN": "Hearty seasoning",
+    "DescriptionENMightBeGerman": false,
+    "DietaryCategory": "vegan",
+    "Eiweiss": 16,
+    "Fett": 5.2,
+    "Gesfett": 0.9,
+    "GlutenFree": true,
+    "HTMLBeilagenDE": "Brot",
+    "HTMLBeilagenEN": "Bread",
+    "HTMLDescriptionDE": "Herzhaft abgeschmeckt",
+    "HTMLDescriptionEN": "Hearty seasoning",
+    "HTMLTitleDE": "Linsensuppe klassisch \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-veg' title='Vegan'\u003eveg\u003c/a\u003e, \u003ca class='annot' href='#ing-Gf' title='Glutenfrei'\u003eGf\u003c/a\u003e, \u003ca class='annot' href='#all-Sel' title='Sellerie'\u003eSel\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleEN": "Classic lentil soup \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-veg' title='vegan'\u003eveg\u003c/a\u003e, \u003ca class='annot' href='#ing-Gf' title='gluten free'\u003eGf\u003c/a\u003e, \u003ca class='annot' href='#all-Sel' title='celeriac'\u003eSel\u003c/a\u003e\u003c/span\u003e",
+    "IngredientAnnotations": [
+      "veg",
+      "Gf"
+    ],
+    "Kcal": 320,
+    "Kh": 49,
+    "Kj": 1338.9,
+    "Piktogramme": [
+      "veg",
+      "Gf"
+    ],
+    "Preis1": 1.9,
+    "Preis2": 2.8,
+    "Preis3": 3.9,
+    "Salz": 1.9,
+    "TitleDE": "Linsensuppe klassisch (veg,Gf,Sel)",
+    "TitleEN": "Classic lentil soup (veg,Gf,Sel)",
+    "TitleENMightBeGerman": false,
+    "Zucker": 4.5
+  }
+]

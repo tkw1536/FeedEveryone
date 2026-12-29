@@ -1,0 +1,9 @@
+{{ if .DummyBannerEnabled }}
+<aside class="dummy-banner" aria-label="{{ if .English }}Dummy data notice{{ else }}Hinweis zu Dummy-Daten{{ end }}">
+    {{ if .English }}
+        <strong>Dummy data:</strong> Menus and statistics shown here are synthetic test data, not live canteen data.
+    {{ else }}
+        <strong>Dummy-Daten:</strong> Die hier angezeigten Menüs und Statistiken sind synthetische Testdaten und keine echten Mensadaten.
+    {{ end }}
+</aside>
+{{ end }}

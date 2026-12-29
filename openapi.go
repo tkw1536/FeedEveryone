@@ -171,7 +171,7 @@ func (server *Server) handleAPIMenuDays(w http.ResponseWriter, r *http.Request) 
 	// get the day to start with
 	from := ltime.ParseDay(r.URL.Query().Get("from"))
 	if from == 0 {
-		from = ltime.Today().Add(-21) // default 21 days ago
+		from = server.API.today().Add(-21) // default 21 days ago
 	}
 
 	count, err := strconv.Atoi(r.URL.Query().Get("days"))

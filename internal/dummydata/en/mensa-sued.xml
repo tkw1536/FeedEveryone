@@ -1,0 +1,1452 @@
+<speiseplan locationId="1">
+  <tag timestamp="1791151200">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,20</preis1>
+      <preis2>4,55</preis2>
+      <preis3>6,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>3,80</preis1>
+      <preis2>5,10</preis2>
+      <preis3>6,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1791237600">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,20</preis1>
+      <preis2>4,55</preis2>
+      <preis3>6,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>3,80</preis1>
+      <preis2>5,10</preis2>
+      <preis3>6,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1791324000">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,20</preis1>
+      <preis2>4,55</preis2>
+      <preis3>6,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,50</preis1>
+      <preis2>2,40</preis2>
+      <preis3>3,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1791410400">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,20</preis1>
+      <preis2>4,55</preis2>
+      <preis3>6,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>3,80</preis1>
+      <preis2>5,10</preis2>
+      <preis3>6,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1791496800">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,10</preis1>
+      <preis2>5,45</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,50</preis1>
+      <preis2>2,40</preis2>
+      <preis3>3,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1791756000">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,20</preis1>
+      <preis2>4,55</preis2>
+      <preis3>6,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>3,80</preis1>
+      <preis2>5,10</preis2>
+      <preis3>6,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1792101600">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,10</preis1>
+      <preis2>5,45</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,50</preis1>
+      <preis2>2,40</preis2>
+      <preis3>3,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1793574000">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,00</preis1>
+      <preis2>5,30</preis2>
+      <preis3>7,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1793660400">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,00</preis1>
+      <preis2>5,30</preis2>
+      <preis3>7,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1793746800">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,00</preis1>
+      <preis2>5,30</preis2>
+      <preis3>7,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1793833200">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,00</preis1>
+      <preis2>5,30</preis2>
+      <preis3>7,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1793919600">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,30</preis1>
+      <preis2>5,65</preis2>
+      <preis3>7,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1794178800">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,00</preis1>
+      <preis2>5,30</preis2>
+      <preis3>7,10</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1794524400">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,80</preis1>
+      <preis2>4,10</preis2>
+      <preis3>5,40</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,40</preis1>
+      <preis2>4,75</preis2>
+      <preis3>6,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,30</preis1>
+      <preis2>5,65</preis2>
+      <preis3>7,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,70</preis1>
+      <preis2>2,60</preis2>
+      <preis3>3,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1796598000">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,60</preis1>
+      <preis2>4,95</preis2>
+      <preis3>6,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,50</preis1>
+      <preis2>5,85</preis2>
+      <preis3>7,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+  </tag>
+  <tag timestamp="1796684400">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,60</preis1>
+      <preis2>4,95</preis2>
+      <preis3>6,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,20</preis1>
+      <preis2>5,50</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1796770800">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,60</preis1>
+      <preis2>4,95</preis2>
+      <preis3>6,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,20</preis1>
+      <preis2>5,50</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,90</preis1>
+      <preis2>2,80</preis2>
+      <preis3>3,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1796857200">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,60</preis1>
+      <preis2>4,95</preis2>
+      <preis3>6,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,20</preis1>
+      <preis2>5,50</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1796943600">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,50</preis1>
+      <preis2>5,85</preis2>
+      <preis3>7,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,90</preis1>
+      <preis2>2,80</preis2>
+      <preis3>3,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1797202800">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,60</preis1>
+      <preis2>4,95</preis2>
+      <preis3>6,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,20</preis1>
+      <preis2>5,50</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+  <tag timestamp="1797548400">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Fleisch/Fisch</category>
+      <title>Baked pollock fillet (F,Wz,Ei)</title>
+      <description>With lemon and remoulade (4,Sen)</description>
+      <beilagen>Parsley potatoes</beilagen>
+      <preis1>4,50</preis1>
+      <preis2>5,85</preis2>
+      <preis3>7,70</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/F.png"&gt;</piktogramme>
+      <kj>2594,1</kj>
+      <kcal>620,0</kcal>
+      <fett>19,8</fett>
+      <gesfett>3,6</gesfett>
+      <kh>68,0</kh>
+      <zucker>2,9</zucker>
+      <ballaststoffe>5,1</ballaststoffe>
+      <eiweiss>39,0</eiweiss>
+      <salz>2,1</salz>
+    </item>
+    <item>
+      <category>Suppe</category>
+      <title>Classic lentil soup (veg,Gf,Sel)</title>
+      <description>Hearty seasoning</description>
+      <beilagen>Bread</beilagen>
+      <preis1>1,90</preis1>
+      <preis2>2,80</preis2>
+      <preis3>3,90</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>1338,9</kj>
+      <kcal>320,0</kcal>
+      <fett>5,2</fett>
+      <gesfett>0,9</gesfett>
+      <kh>49,0</kh>
+      <zucker>4,5</zucker>
+      <ballaststoffe>11,2</ballaststoffe>
+      <eiweiss>16,0</eiweiss>
+      <salz>1,9</salz>
+    </item>
+  </tag>
+  <tag timestamp="1797030000">
+    <item>
+      <category>Essen</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>3,00</preis1>
+      <preis2>4,30</preis2>
+      <preis3>5,60</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+    <item>
+      <category>Aktionsessen</category>
+      <title>Spinach ricotta tortellini (V,Wz,Ei,Mi)</title>
+      <description>In light tomato sauce (1)</description>
+      <beilagen>Side salad</beilagen>
+      <preis1>3,60</preis1>
+      <preis2>4,95</preis2>
+      <preis3>6,50</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/V.png"&gt;</piktogramme>
+      <kj>2845,1</kj>
+      <kcal>680,0</kcal>
+      <fett>22,0</fett>
+      <gesfett>9,5</gesfett>
+      <kh>84,0</kh>
+      <zucker>8,1</zucker>
+      <ballaststoffe>6,2</ballaststoffe>
+      <eiweiss>26,5</eiweiss>
+      <salz>2,3</salz>
+    </item>
+    <item>
+      <category>Tagesangebot</category>
+      <title>Turkey breast with herb sauce (G,Mi)</title>
+      <description>Pan-fried with fresh herbs (7)</description>
+      <beilagen>Mashed potatoes</beilagen>
+      <preis1>4,20</preis1>
+      <preis2>5,50</preis2>
+      <preis3>7,30</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/G.png"&gt;</piktogramme>
+      <kj>2970,6</kj>
+      <kcal>710,0</kcal>
+      <fett>24,0</fett>
+      <gesfett>10,1</gesfett>
+      <kh>61,0</kh>
+      <zucker>3,2</zucker>
+      <ballaststoffe>4,8</ballaststoffe>
+      <eiweiss>48,0</eiweiss>
+      <salz>2,6</salz>
+    </item>
+  </tag>
+</speiseplan>

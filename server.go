@@ -44,8 +44,9 @@ type Server struct {
 	init sync.Once
 	mux  http.ServeMux
 
-	API   API
-	Legal ServerLegal
+	API                API
+	Legal              ServerLegal
+	DummyBannerEnabled bool
 }
 
 type ServerLegal struct {
@@ -160,9 +161,10 @@ func (server *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 type globalContext struct {
-	requestURI string // uri being requested
-	English    bool
-	Nonce      string
+	requestURI         string // uri being requested
+	English            bool
+	Nonce              string
+	DummyBannerEnabled bool
 
 	legal    ServerLegal
 	LastSync time.Time
@@ -245,9 +247,10 @@ func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.R
 	{
 		context := indexContext{
 			globalContext: globalContext{
-				English:    english,
-				requestURI: r.URL.RequestURI(),
-				legal:      server.Legal,
+				English:            english,
+				requestURI:         r.URL.RequestURI(),
+				legal:              server.Legal,
+				DummyBannerEnabled: server.DummyBannerEnabled,
 			},
 			Locations: results,
 		}
@@ -309,9 +312,10 @@ func (server *Server) renderEmptyMenu(loc location.Location, day ltime.Day, engl
 
 	mc := menuContext{
 		globalContext: globalContext{
-			English:    english,
-			requestURI: r.URL.RequestURI(),
-			legal:      server.Legal,
+			English:            english,
+			requestURI:         r.URL.RequestURI(),
+			legal:              server.Legal,
+			DummyBannerEnabled: server.DummyBannerEnabled,
 		},
 		Location: loc,
 		Day:      day,
@@ -334,7 +338,7 @@ func (server *Server) HandleLocation(loc location.Location, english bool, w http
 		return
 	}
 
-	now, err := server.API.CurrentDay(loc, ltime.Today())
+	now, err := server.API.CurrentDay(loc, server.API.today())
 	logger.Debug().Err(err).Msg("API.CurrentDay")
 	if err != nil {
 		if errors.Is(err, errNoCurrent) {
@@ -357,9 +361,10 @@ func (server *Server) HandleMenu(loc location.Location, day ltime.Day, english b
 
 	mc := menuContext{
 		globalContext: globalContext{
-			English:    english,
-			requestURI: r.URL.RequestURI(),
-			legal:      server.Legal,
+			English:            english,
+			requestURI:         r.URL.RequestURI(),
+			legal:              server.Legal,
+			DummyBannerEnabled: server.DummyBannerEnabled,
 		},
 		Location: loc,
 		Day:      day,
@@ -446,9 +451,10 @@ func (server *Server) HandleStats(loc location.Location, english bool, w http.Re
 
 	ctx := statsContext{
 		globalContext: globalContext{
-			English:    english,
-			requestURI: r.URL.RequestURI(),
-			legal:      server.Legal,
+			English:            english,
+			requestURI:         r.URL.RequestURI(),
+			legal:              server.Legal,
+			DummyBannerEnabled: server.DummyBannerEnabled,
 		},
 		Location: loc,
 		Stats:    st,

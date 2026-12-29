@@ -4,7 +4,6 @@ package location_test
 //spellchecker:words encoding json strings testing github faulunch internal location
 import (
 	"encoding/json"
-	"strings"
 	"testing"
 
 	"github.com/tkw1536/faulunch/internal/location"
@@ -266,27 +265,10 @@ func TestLocationDescription_Address(t *testing.T) {
 		City:     "Erlangen",
 	}
 
-	html := string(desc.Address())
-
-	// Check that it contains the address
-	if !strings.Contains(html, "Erwin-Rommel-Straße 60") {
-		t.Errorf("Address() does not contain street: %v", html)
-	}
-	if !strings.Contains(html, "91058 Erlangen") {
-		t.Errorf("Address() does not contain city: %v", html)
-	}
-
-	// Check that it's a link to OpenStreetMap
-	if !strings.Contains(html, "openstreetmap.org/search") {
-		t.Errorf("Address() does not contain OSM link: %v", html)
-	}
-
-	// Check that it has the proper link attributes
-	if !strings.Contains(html, "target='_blank'") {
-		t.Errorf("Address() does not open in new tab: %v", html)
-	}
-	if !strings.Contains(html, "rel='noopener noreferrer'") {
-		t.Errorf("Address() missing rel attribute: %v", html)
+	got := string(desc.Address())
+	want := "<a href='https://www.openstreetmap.org/search?query=Erwin-Rommel-Stra%C3%9Fe+60%2C+91058+Erlangen' rel='noopener noreferrer' target='_blank' title='Address'>Erwin-Rommel-Straße 60, 91058 Erlangen</a>"
+	if got != want {
+		t.Errorf("Address() = %q, want %q", got, want)
 	}
 }
 

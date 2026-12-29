@@ -18,6 +18,16 @@ type API struct {
 
 	// Copier copies the current database content to the given http.ResponseWriter.
 	Copier func(w http.ResponseWriter, r *http.Request) error
+
+	// Now returns the current day. Defaults to ltime.Today when nil.
+	Now func() ltime.Day
+}
+
+func (api *API) today() ltime.Day {
+	if api.Now != nil {
+		return api.Now()
+	}
+	return ltime.Today()
 }
 
 // Locations returns the list of available locations in the database.

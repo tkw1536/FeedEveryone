@@ -42,13 +42,17 @@ func FetchAndSyncAll(ctx context.Context, logger *zerolog.Logger, db *gorm.DB) (
 
 // FetchAndSync is like calling Fetch() and then Sync() for the given location.
 func FetchAndSync(ctx context.Context, logger *zerolog.Logger, db *gorm.DB, loc location.Location) error {
-	german, err := plan.Fetch(ctx, http.DefaultClient, loc, false)
+	return fetchAndSync(ctx, logger, db, http.DefaultClient, loc)
+}
+
+func fetchAndSync(ctx context.Context, logger *zerolog.Logger, db *gorm.DB, client plan.ClientLike, loc location.Location) error {
+	german, err := plan.Fetch(ctx, client, loc, false)
 	logger.Err(err).Str("location", string(loc)).Bool("english", false).Msg("fetching data")
 	if err != nil {
 		return fmt.Errorf("failed to fetch german plan for %s: %w", loc, err)
 	}
 
-	english, err := plan.Fetch(ctx, http.DefaultClient, loc, true)
+	english, err := plan.Fetch(ctx, client, loc, true)
 	logger.Err(err).Str("location", string(loc)).Bool("english", true).Msg("fetching data")
 	if err != nil {
 		return fmt.Errorf("failed to fetch english plan for %s: %w", loc, err)

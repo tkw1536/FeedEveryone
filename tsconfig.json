@@ -5,8 +5,14 @@
     "noEmit": true,
     "strict": true,
     "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "skipLibCheck": true
   },
-  "include": ["api_server/static/**/*.js"]
+  "include": [
+    "api_server/static/**/*.js",
+    "playwright.config.ts",
+    "tests/**/*.ts"
+  ]
 }
