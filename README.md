@@ -2,28 +2,34 @@
 
 A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across FAU canteens and cafeterias — in English and German.
 
-## Architecture & Development
+## Development
 
 Menu data lives in a SQLite database, updated via `./cmd/sync` and served via `./cmd/serve`.
 
 - **Backend:** Go, embedded templates/assets, pure-Go SQLite (`glebarez/sqlite` + GORM), OpenAPI/Swagger UI (`/api/`).
 - **Frontend:** Vanilla HTML, CSS, and JS in `api_server/` with no build step.
-- **Linting:** `npm` with strict TypeScript checking (`@ts-check` + `tsconfig.json`) and Prettier (`.prettierrc.json`).
+- **Tooling:** `golangci-lint` (`.golangci.yml`) for Go; strict TypeScript checking (`@ts-check` + `tsconfig.json`) and Prettier (`.prettierrc.json`) for JS/CSS.
 
 ```sh
 go run ./cmd/sync data.sqlite
 go run ./cmd/serve -debug data.sqlite
-go test ./...
 
 npm ci
-npm run lint
-npm run format
+npm run frontend:lint    # typecheck + format check
+npm run frontend:format  # auto-format JS and CSS
+npm run backend:lint     # go tool golangci-lint run
+npm run backend:test     # go test ./...
+npm run lint             # frontend + backend lint
 ```
 
 ## Deployment
 
 Multi-arch images are published to GHCR on `main` and `v*.*.*` tags:
 
+```sh
+docker run -p 8080:8080 -v ./data:/data ghcr.io/tkw1536/faulunch:latest
 ```
-docker run -p 8080:8080 ghcr.io/tkw1536/faulunch:latest
-```
+
+- The container runs as `www-data` (`82:82`) and writes to `/data` (syncing every `12h`).
+- With `read_only: true`, mount a writable `/tmp` (`tmpfs: [/tmp:mode=1777]`) for SQLite temp files.
+- See `faulunch -h` / `cmd/serve` for available flags.
