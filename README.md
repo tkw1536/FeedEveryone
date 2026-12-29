@@ -2,10 +2,21 @@
 
 A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of Friedrich-Alexander-Universität Erlangen-Nürnberg — in English and German. Data is sourced from the public XML feeds of [Studierendenwerk Erlangen-Nürnberg](https://www.werkswelt.de/). This is an unofficial project; all information is provided without guarantee.
 
-<img src="docs/index.png" alt="Front page (mobile)" width="390">
+- Daily menus & calendar navigation
+  - Dietary badges & allergen/additive footnotes
+  - Price & nutrition sorting
+  - Menu statistics & dietary mix charts
+- Mobile- & screen-reader-friendly
+  - Works without JavaScript
+- English & German, light & dark modes
+- No tracking, ads, or external assets
+- Public JSON API & OpenAPI docs (`/api/`)
 
-![Menu page with sorting](docs/menu.png)
-![Statistics dietary mix](docs/stats.png)
+<p>
+  <img src="docs/index.png" alt="Front page (mobile)" height="600">
+  <img src="docs/menu.png" alt="Menu page with sorting (mobile)" height="600">
+  <img src="docs/stats.png" alt="Statistics dietary mix (mobile, dark mode)" height="600">
+</p>
 
 ## Architecture & Development
 

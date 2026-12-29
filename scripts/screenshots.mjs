@@ -65,8 +65,8 @@ async function main() {
         },
       });
 
-      // 2. Single canteen menu in German with a sort option selected (clipped cleanly after first meal)
-      await page.setViewportSize({ width: 1200, height: 800 });
+      // 2. Single canteen menu in German at mobile width with a sort option selected (clipped cleanly after first meal)
+      await page.setViewportSize({ width: 390, height: 800 });
       await page.goto(`${BASE_URL}/de/mensa-sued/`, {
         waitUntil: "networkidle",
       });
@@ -86,15 +86,17 @@ async function main() {
       }
       await page.screenshot({
         path: path.join(OUT_DIR, "menu.png"),
+        fullPage: true,
         clip: {
           x: 0,
           y: 0,
-          width: 1200,
+          width: 390,
           height: Math.ceil(firstArticleBox.y + firstArticleBox.height + 6),
         },
       });
 
-      // 3. Stats page in dark mode from the top through the Dietary mix section only
+      // 3. Stats page in dark mode at mobile width from the top through the Dietary mix section only
+      await page.setViewportSize({ width: 390, height: 800 });
       await page.emulateMedia({ colorScheme: "dark" });
       await page.goto(`${BASE_URL}/en/stats/mensa-sued`, {
         waitUntil: "networkidle",
@@ -108,10 +110,11 @@ async function main() {
       }
       await page.screenshot({
         path: path.join(OUT_DIR, "stats.png"),
+        fullPage: true,
         clip: {
           x: 0,
           y: 0,
-          width: 1200,
+          width: 390,
           height: Math.ceil(sectionBox.y + sectionBox.height + 24),
         },
       });
