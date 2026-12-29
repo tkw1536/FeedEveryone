@@ -1,6 +1,28 @@
 [
   {
     "Cafe": false,
+    "City": "Ansbach",
+    "Internal": false,
+    "Name": "Ansbach",
+    "Refactory": true,
+    "Street": "Residenzstraße",
+    "StreetNo": "8",
+    "ZIP": "91522",
+    "id": "mensa-ansbach"
+  },
+  {
+    "Cafe": false,
+    "City": "Eichstätt",
+    "Internal": false,
+    "Name": "Eichstätt",
+    "Refactory": true,
+    "Street": "Universitätsallee",
+    "StreetNo": "2",
+    "ZIP": "85072",
+    "id": "mensa-eichstaett"
+  },
+  {
+    "Cafe": false,
     "City": "Erlangen",
     "Internal": false,
     "Name": "Mensa Langemarckplatz",
@@ -20,5 +42,82 @@
     "StreetNo": "60",
     "ZIP": "91058",
     "id": "mensa-sued"
+  },
+  {
+    "Cafe": false,
+    "City": "Ingolstadt",
+    "Internal": false,
+    "Name": "Ingolstadt",
+    "Refactory": true,
+    "Street": "Esplanade",
+    "StreetNo": "10",
+    "ZIP": "85049",
+    "id": "mensa-ingolstadt"
+  },
+  {
+    "Cafe": false,
+    "City": "Nürnberg",
+    "Internal": false,
+    "Name": "Ausgabemensa St. Paul",
+    "Refactory": true,
+    "Street": "Dutzendteichstraße",
+    "StreetNo": "24",
+    "ZIP": "90478",
+    "id": "mensateria-st-paul"
+  },
+  {
+    "Cafe": false,
+    "City": "Nürnberg",
+    "Internal": false,
+    "Name": "Insel Schütt",
+    "Refactory": true,
+    "Street": "Andreij-Sacharow-Platz",
+    "StreetNo": "1",
+    "ZIP": "90403",
+    "id": "mensa-inselschuett"
+  },
+  {
+    "Cafe": false,
+    "City": "Nürnberg",
+    "Internal": false,
+    "Name": "Mensateria OIC Nürnberg",
+    "Refactory": true,
+    "Street": "Brucknerstraße",
+    "StreetNo": "11",
+    "ZIP": "90429",
+    "id": "oic"
+  },
+  {
+    "Cafe": false,
+    "City": "Nürnberg",
+    "Internal": false,
+    "Name": "Mensateria Ohm",
+    "Refactory": true,
+    "Street": "Wollentorstr.",
+    "StreetNo": "4",
+    "ZIP": "90489",
+    "id": "mensateria-ohm"
+  },
+  {
+    "Cafe": false,
+    "City": "Nürnberg",
+    "Internal": false,
+    "Name": "Regensburger Straße",
+    "Refactory": true,
+    "Street": "Regensburger Str.",
+    "StreetNo": "160",
+    "ZIP": "90478",
+    "id": "mensa-regensburgerstr"
+  },
+  {
+    "Cafe": false,
+    "City": "Weidenbach",
+    "Internal": false,
+    "Name": "Triesdorf",
+    "Refactory": true,
+    "Street": "Markgrafenstraße",
+    "StreetNo": "14",
+    "ZIP": "91746",
+    "id": "mensateria-triesdorf"
   }
 ]

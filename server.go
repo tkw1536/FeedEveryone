@@ -238,6 +238,21 @@ func (gc globalContext) Alternate() template.HTML {
 type indexContext struct {
 	globalContext
 	Locations []location.Location
+	Today     ltime.Day
+	NextOpen  map[location.Location]ltime.Day
+}
+
+func (ic indexContext) IsClosedToday(loc location.Location) bool {
+	next, ok := ic.NextOpen[loc]
+	return !ok || next > ic.Today
+}
+
+func (ic indexContext) NextOpenDay(loc location.Location) ltime.Day {
+	next, ok := ic.NextOpen[loc]
+	if !ok || next <= ic.Today {
+		return 0
+	}
+	return next
 }
 
 func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.Request) {
@@ -252,6 +267,13 @@ func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.R
 		return
 	}
 
+	today := server.API.today()
+	nextOpen, err := server.API.NextOpenDays(today)
+	logger.Debug().Err(err).Msg("API.NextOpenDays")
+	if err != nil {
+		nextOpen = nil
+	}
+
 	// and execute the template
 	{
 		context := indexContext{
@@ -262,6 +284,8 @@ func (server *Server) HandleIndex(english bool, w http.ResponseWriter, r *http.R
 				DummyBannerEnabled: server.DummyBannerEnabled,
 			},
 			Locations: results,
+			Today:     today,
+			NextOpen:  nextOpen,
 		}
 		if err := context.loadLastSync(r.Context(), &server.API); err != nil {
 			logger.Debug().Err(err).Msg("LoadLastSync")

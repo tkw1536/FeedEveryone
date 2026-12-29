@@ -56,6 +56,7 @@ async function main() {
       }
       await page.screenshot({
         path: path.join(OUT_DIR, "index.png"),
+        fullPage: true,
         clip: {
           x: 0,
           y: 0,

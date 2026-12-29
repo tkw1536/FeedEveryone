@@ -40,7 +40,10 @@ func OpenDummyDB(ctx context.Context, logger *zerolog.Logger) (*gorm.DB, error) 
 	}
 
 	client := dummydata.Client()
-	for _, loc := range []location.Location{location.MensaSued, location.MensaLmp} {
+	for _, loc := range location.Locations() {
+		if !loc.Description().Refactory {
+			continue
+		}
 		if err := fetchAndSync(ctx, logger, db, client, loc); err != nil {
 			return nil, fmt.Errorf("failed to sync dummy location %s: %w", loc, err)
 		}

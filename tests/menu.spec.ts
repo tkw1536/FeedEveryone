@@ -107,7 +107,7 @@ test.describe("menu page", () => {
     page,
   }) => {
     const errors = attachErrorChecks(page);
-    const emptyRes = await page.goto("/en/mensa-ansbach/");
+    const emptyRes = await page.goto("/en/cafeteria-chemikum/");
     expect(emptyRes?.status()).toBe(200);
     await expectAccessible(page);
     errors.assertClean();

@@ -171,23 +171,24 @@ var monthsEN = [...]string{
 	"July", "August", "September", "October", "November", "December",
 }
 
+func enDaySuffix(day int) string {
+	switch day {
+	case 1, 21, 31:
+		return "st"
+	case 2, 22:
+		return "nd"
+	case 3, 23:
+		return "rd"
+	default:
+		return "th"
+	}
+}
+
 // ENString formats this day as an english localized string.
 func (d Day) ENString() string {
 	t := d.Time()
-
-	suffix := "th"
-	day := t.Day()
-	if day == 1 || day == 21 || day == 31 {
-		suffix = "st"
-	}
-	if day == 2 || day == 22 {
-		suffix = "nd"
-	}
-	if day == 3 || day == 23 {
-		suffix = "rd"
-	}
 	return fmt.Sprintf("%s, %d%s %s %04d",
-		daysEN[t.Weekday()], t.Day(), suffix, monthsEN[t.Month()-1], t.Year(),
+		daysEN[t.Weekday()], t.Day(), enDaySuffix(t.Day()), monthsEN[t.Month()-1], t.Year(),
 	)
 }
 

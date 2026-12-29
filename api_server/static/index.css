@@ -54,7 +54,7 @@ html {
 body {
   max-width: 112ch;
   margin: 0 auto;
-  padding: 1.5rem 1.25rem 3rem;
+  padding: 1.5rem 1.25rem 1rem;
   color: var(--text);
 }
 
@@ -644,8 +644,12 @@ footer {
   font-size: 0.85rem;
   color: var(--muted);
   border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
-  padding-top: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+footer p {
+  margin: 0;
 }
 
 .dummy-banner {
@@ -690,31 +694,60 @@ footer {
   text-decoration: underline;
 }
 
-.locations-table {
-  width: auto;
-  border-collapse: collapse;
+.locations-table,
+.locations-table tbody {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.locations-table tr {
+  display: grid;
+  grid-template-columns: min-content 1fr auto;
+  grid-template-areas:
+    "name name stats"
+    "status next next";
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+}
+
+.locations-table tr + tr {
+  border-top: none;
+}
+
+.locations-table tbody tr:nth-child(even) {
+  background-color: var(--surface);
+}
+
+.locations-table th[scope="row"],
+.locations-table td {
+  border: none;
+  padding: 0;
+  white-space: nowrap;
 }
 
 .locations-table th:first-child {
-  text-align: right;
+  grid-area: name;
+  justify-self: start;
+  text-align: left;
   font-weight: 500;
 }
 
-.locations-table th:nth-child(2),
-.locations-table td:nth-child(2),
-.locations-table th:nth-child(3),
-.locations-table td:nth-child(3) {
-  text-align: left;
+.locations-table td:nth-child(2) {
+  grid-area: stats;
+  justify-self: end;
+  text-align: right;
 }
 
-.locations-table thead th:first-child {
-  font-weight: 600;
-}
-
-.locations-table td:nth-child(3) .stats-link {
+.locations-table td:nth-child(2) .stats-link {
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
+  margin-left: 0;
 }
 
 .sr-only {
@@ -727,4 +760,51 @@ footer {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.locations-table td.status-cell {
+  grid-area: status;
+  justify-self: start;
+  text-align: left;
+}
+
+.locations-table td.next-open-cell {
+  grid-area: next;
+  justify-self: end;
+  text-align: right;
+}
+
+.locations-table td.next-open-cell:empty {
+  display: none;
+}
+
+.badge-closed {
+  background-color: #fbe9e7;
+  color: #b71c1c;
+  margin-left: 0;
+}
+
+.open-note {
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.closed-note {
+  font-size: 0.78em;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .badge-closed {
+    background-color: #3b1d1d;
+    color: #ef9a9a;
+  }
+}
+
+:root[data-theme="dark"] .badge-closed {
+  background-color: #3b1d1d;
+  color: #ef9a9a;
 }

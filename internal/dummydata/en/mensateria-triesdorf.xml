@@ -1,0 +1,23 @@
+<speiseplan locationId="12">
+  <tag timestamp="1744754400">
+    <item>
+      <category>Meal</category>
+      <title>Vegetable curry with tofu (veg,Gf,So)</title>
+      <description>With coconut milk and coriander (4)</description>
+      <beilagen>Basmati rice</beilagen>
+      <preis1>2,60</preis1>
+      <preis2>3,90</preis2>
+      <preis3>5,20</preis3>
+      <piktogramme>&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/veg.png"&gt;&lt;img src="https://www.max-manager.de/daten-extern/sw-erlangen-nuernberg/icons/Gf.png"&gt;</piktogramme>
+      <kj>2259,4</kj>
+      <kcal>540,0</kcal>
+      <fett>16,5</fett>
+      <gesfett>8,2</gesfett>
+      <kh>72,0</kh>
+      <zucker>6,4</zucker>
+      <ballaststoffe>7,5</ballaststoffe>
+      <eiweiss>21,0</eiweiss>
+      <salz>1,8</salz>
+    </item>
+  </tag>
+</speiseplan>

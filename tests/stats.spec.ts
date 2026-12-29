@@ -53,7 +53,7 @@ test.describe("stats page", () => {
   });
 
   test("returns 404 for unknown or empty stats locations", async ({ page }) => {
-    const emptyRes = await page.goto("/en/stats/mensa-ansbach");
+    const emptyRes = await page.goto("/en/stats/cafeteria-chemikum");
     expect(emptyRes?.status()).toBe(404);
 
     const missingRes = await page.goto("/en/stats/does-not-exist");

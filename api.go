@@ -43,6 +43,28 @@ func (api *API) Locations() (locations []location.Location, err error) {
 	return
 }
 
+// NextOpenDays returns the earliest day >= from with a menu for each location.
+func (api *API) NextOpenDays(from ltime.Day) (map[location.Location]ltime.Day, error) {
+	var rows []struct {
+		Location location.Location
+		NextDay  ltime.Day
+	}
+	err := api.DB.Model(&MenuItem{}).
+		Select("location, MIN(day) AS next_day").
+		Where("day >= ?", from).
+		Group("location").
+		Scan(&rows).Error
+	if err != nil {
+		return nil, err
+	}
+
+	out := make(map[location.Location]ltime.Day, len(rows))
+	for _, r := range rows {
+		out[r.Location] = r.NextDay
+	}
+	return out, nil
+}
+
 // Pagination represents the state of a pagaintation.
 type Pagination struct {
 	Head []ltime.Day
