@@ -1,6 +1,53 @@
 [
   {
     "AdditiveAnnotations": [
+      "1"
+    ],
+    "AllergenAnnotations": [
+      "Wz",
+      "Ei",
+      "Mi"
+    ],
+    "Ballaststoffe": 6.2,
+    "BeilagenDE": "Beilagensalat",
+    "BeilagenEN": "Side salad",
+    "BeilagenENMightBeGerman": false,
+    "Category": "Aktionsessen",
+    "CategoryEN": "Special Meal",
+    "DescriptionDE": "In leichter Tomatensauce (1)",
+    "DescriptionEN": "In light tomato sauce (1)",
+    "DescriptionENMightBeGerman": false,
+    "DietaryCategory": "vegetarian",
+    "Eiweiss": 26.5,
+    "Fett": 22,
+    "Gesfett": 9.5,
+    "GlutenFree": false,
+    "HTMLBeilagenDE": "Beilagensalat",
+    "HTMLBeilagenEN": "Side salad",
+    "HTMLDescriptionDE": "In leichter Tomatensauce \u003cspan class='annot'\u003e\u003ca class='annot' href='#add-1' title='mit Farbstoff'\u003e1\u003c/a\u003e\u003c/span\u003e",
+    "HTMLDescriptionEN": "In light tomato sauce \u003cspan class='annot'\u003e\u003ca class='annot' href='#add-1' title='contains colour additives'\u003e1\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleDE": "Spinat-Ricotta-Tortellini \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-V' title='Vegetarisch'\u003eV\u003c/a\u003e, \u003ca class='annot' href='#all-Wz' title='glutenhaltiges Getreide Weizen (Dinkel, Kamut)'\u003eWz\u003c/a\u003e, \u003ca class='annot' href='#all-Ei' title='Eier'\u003eEi\u003c/a\u003e, \u003ca class='annot' href='#all-Mi' title='Milch/Laktose'\u003eMi\u003c/a\u003e\u003c/span\u003e",
+    "HTMLTitleEN": "Spinach ricotta tortellini \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-V' title='vegetarian'\u003eV\u003c/a\u003e, \u003ca class='annot' href='#all-Wz' title='cereals containing gluten wheat (spelt, kamut)'\u003eWz\u003c/a\u003e, \u003ca class='annot' href='#all-Ei' title='eggs'\u003eEi\u003c/a\u003e, \u003ca class='annot' href='#all-Mi' title='milk/lactose'\u003eMi\u003c/a\u003e\u003c/span\u003e",
+    "IngredientAnnotations": [
+      "V"
+    ],
+    "Kcal": 680,
+    "Kh": 84,
+    "Kj": 2845.1,
+    "Piktogramme": [
+      "V"
+    ],
+    "Preis1": 3.6,
+    "Preis2": 4.95,
+    "Preis3": 6.5,
+    "Salz": 2.3,
+    "TitleDE": "Spinat-Ricotta-Tortellini (V,Wz,Ei,Mi)",
+    "TitleEN": "Spinach ricotta tortellini (V,Wz,Ei,Mi)",
+    "TitleENMightBeGerman": false,
+    "Zucker": 8.1
+  },
+  {
+    "AdditiveAnnotations": [
       "4"
     ],
     "AllergenAnnotations": [
@@ -92,50 +139,5 @@
     "TitleEN": "Baked pollock fillet (F,Wz,Ei)",
     "TitleENMightBeGerman": false,
     "Zucker": 2.9
-  },
-  {
-    "AdditiveAnnotations": [],
-    "AllergenAnnotations": [
-      "Sel"
-    ],
-    "Ballaststoffe": 11.2,
-    "BeilagenDE": "Brot",
-    "BeilagenEN": "Bread",
-    "BeilagenENMightBeGerman": false,
-    "Category": "Suppe",
-    "CategoryEN": "Soup",
-    "DescriptionDE": "Herzhaft abgeschmeckt",
-    "DescriptionEN": "Hearty seasoning",
-    "DescriptionENMightBeGerman": false,
-    "DietaryCategory": "vegan",
-    "Eiweiss": 16,
-    "Fett": 5.2,
-    "Gesfett": 0.9,
-    "GlutenFree": true,
-    "HTMLBeilagenDE": "Brot",
-    "HTMLBeilagenEN": "Bread",
-    "HTMLDescriptionDE": "Herzhaft abgeschmeckt",
-    "HTMLDescriptionEN": "Hearty seasoning",
-    "HTMLTitleDE": "Linsensuppe klassisch \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-veg' title='Vegan'\u003eveg\u003c/a\u003e, \u003ca class='annot' href='#ing-Gf' title='Glutenfrei'\u003eGf\u003c/a\u003e, \u003ca class='annot' href='#all-Sel' title='Sellerie'\u003eSel\u003c/a\u003e\u003c/span\u003e",
-    "HTMLTitleEN": "Classic lentil soup \u003cspan class='annot'\u003e\u003ca class='annot' href='#ing-veg' title='vegan'\u003eveg\u003c/a\u003e, \u003ca class='annot' href='#ing-Gf' title='gluten free'\u003eGf\u003c/a\u003e, \u003ca class='annot' href='#all-Sel' title='celeriac'\u003eSel\u003c/a\u003e\u003c/span\u003e",
-    "IngredientAnnotations": [
-      "veg",
-      "Gf"
-    ],
-    "Kcal": 320,
-    "Kh": 49,
-    "Kj": 1338.9,
-    "Piktogramme": [
-      "veg",
-      "Gf"
-    ],
-    "Preis1": 1.9,
-    "Preis2": 2.8,
-    "Preis3": 3.9,
-    "Salz": 1.9,
-    "TitleDE": "Linsensuppe klassisch (veg,Gf,Sel)",
-    "TitleEN": "Classic lentil soup (veg,Gf,Sel)",
-    "TitleENMightBeGerman": false,
-    "Zucker": 4.5
   }
 ]

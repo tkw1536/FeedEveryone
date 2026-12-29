@@ -2,13 +2,17 @@
 
 A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across FAU canteens and cafeterias — in English and German.
 
+![Front page](docs/index.png)
+![Menu page with sorting](docs/menu.png)
+![Statistics dietary mix](docs/stats.png)
+
 ## Development
 
 Menu data lives in a SQLite database, updated via `./cmd/sync` and served via `./cmd/serve`.
 
 - **Backend:** Go, embedded templates/assets, pure-Go SQLite (`glebarez/sqlite` + GORM), OpenAPI/Swagger UI (`/api/`).
 - **Frontend:** Vanilla HTML, CSS, and JS in `api_server/` with no build step.
-- **Tooling:** `golangci-lint` (`.golangci.yml`) for Go; strict TypeScript checking (`@ts-check` + `tsconfig.json`) and Prettier (`.prettierrc.json`) for JS/CSS.
+- **Tooling:** `golangci-lint` (`.golangci.yml`) and `air` (`.air.toml` for `cmd/devserver`) for Go; strict TypeScript checking (`@ts-check` + `tsconfig.json`), Prettier (`.prettierrc.json`), and Playwright + `axe-core` (`tests/`) for frontend E2E tests.
 
 ```sh
 go run ./cmd/sync data.sqlite
@@ -24,6 +28,7 @@ npm run backend:lint     # golangci-lint + format check
 npm run backend:format   # auto-format and fix Go (golangci-lint)
 npm run backend:test     # go test ./...
 npm run e2e              # Playwright E2E + axe-core checks
+npm run screenshots      # regenerate README screenshots in docs/
 npm run lint             # frontend + backend lint
 ```
 

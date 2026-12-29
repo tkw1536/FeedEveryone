@@ -13,7 +13,7 @@ import (
 )
 
 // DummySyncStop is the fixed Unix timestamp of the dummy dataset's SyncEvent.
-const DummySyncStop int64 = 1797609600 // 2026-12-18T16:00:00Z
+const DummySyncStop int64 = 1744905600 // 2025-04-17T16:00:00Z
 
 // DummyToday returns the fixed "today" matching the embedded XML fixtures.
 func DummyToday() ltime.Day {
