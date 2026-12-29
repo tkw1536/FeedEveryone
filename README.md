@@ -1,12 +1,13 @@
 # FauLunch
 
-A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across FAU canteens and cafeterias — in English and German.
+A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of Friedrich-Alexander-Universität Erlangen-Nürnberg — in English and German. Data is sourced from the public XML feeds of [Studierendenwerk Erlangen-Nürnberg](https://www.werkswelt.de/). This is an unofficial project; all information is provided without guarantee.
 
-![Front page](docs/index.png)
+<img src="docs/index.png" alt="Front page (mobile)" width="390">
+
 ![Menu page with sorting](docs/menu.png)
 ![Statistics dietary mix](docs/stats.png)
 
-## Development
+## Architecture & Development
 
 Menu data lives in a SQLite database, updated via `./cmd/sync` and served via `./cmd/serve`.
 

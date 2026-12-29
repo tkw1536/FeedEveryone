@@ -1,14 +1,14 @@
 <footer>
     <p>
         {{ if .English }}
-            Powered By FauLunch.
+            FauLunch — built by <a target="_blank" rel="noopener noreferrer" href="https://tkw01536.de">Tom Wiesing</a>.
             {{ if not .LastSync.IsZero }}Last data update (UTC): <time datetime="{{ .LastSync.Format "2006-01-02T15:04:05Z07:00" }}">{{ .LastSync.Format "2006-01-02T15:04:05Z07:00" }}</time>.{{ end }}
-            <a href="/api/">API</a>. <a target="_blank" rel="noopener noreferrer" href="https://github.com/tkw1536/faulunch">Source Code</a>.
+            <a href="/en/about">About</a>. <a target="_blank" rel="noopener noreferrer" href="https://inform.everyone.wtf">Legal</a>. <a href="/api/">API</a>. <a target="_blank" rel="noopener noreferrer" href="https://github.com/tkw1536/faulunch">Source Code</a>.
             
         {{ else }}
-            Powered By FauLunch.
+            FauLunch — entwickelt von <a target="_blank" rel="noopener noreferrer" href="https://tkw01536.de">Tom Wiesing</a>.
             {{ if not .LastSync.IsZero }}Letztes Daten-Update (UTC): <time datetime="{{ .LastSync.Format "2006-01-02T15:04:05Z07:00" }}">{{ .LastSync.Format "2006-01-02T15:04:05Z07:00" }}</time>.{{ end }}
-            <a href="/api/">API</a>. <a target="_blank" rel="noopener noreferrer" href="https://github.com/tkw1536/faulunch">Quelltext</a>.   
+            <a href="/de/about">Info</a>. <a target="_blank" rel="noopener noreferrer" href="https://inform.everyone.wtf">Rechtliches</a>. <a href="/api/">API</a>. <a target="_blank" rel="noopener noreferrer" href="https://github.com/tkw1536/faulunch">Quelltext</a>.   
         {{ end }}
     </p>
         

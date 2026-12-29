@@ -6,7 +6,7 @@
 
 <header>
     <h1>
-        FauLunch - {{ $loc.Name }}
+        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}">FauLunch</a> - {{ $loc.Name }}
         {{ if .Day }}<small>{{ if $english }}{{.Day.ENHTML}}{{ else }}{{.Day.DEHTML}}{{ end }}</small>{{ end }}
     </h1>
     <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
@@ -16,12 +16,8 @@
         <p>
             {{ if $english }}
                 <a href="/en/stats/{{ .Location }}">Stats</a>
-                ·
-                <a href="/en/">Back To Overview</a>
             {{ else }}
                 <a href="/de/stats/{{ .Location }}">Statistiken</a>
-                ·
-                <a href="/de/">Zurück zur Übersicht</a>
             {{ end }}
         </p>
     </nav>

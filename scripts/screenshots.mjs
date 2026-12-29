@@ -47,7 +47,8 @@ async function main() {
         deviceScaleFactor: 2,
       });
 
-      // 1. Front page (compact crop to footer bottom)
+      // 1. Front page at mobile width (compact crop to footer bottom)
+      await page.setViewportSize({ width: 390, height: 800 });
       await page.goto(`${BASE_URL}/en/`, { waitUntil: "networkidle" });
       const footerBox = await page.locator("footer").first().boundingBox();
       if (!footerBox) {
@@ -58,12 +59,13 @@ async function main() {
         clip: {
           x: 0,
           y: 0,
-          width: 1200,
+          width: 390,
           height: Math.ceil(footerBox.y + footerBox.height + 24),
         },
       });
 
       // 2. Single canteen menu in German with a sort option selected (clipped cleanly after first meal)
+      await page.setViewportSize({ width: 1200, height: 800 });
       await page.goto(`${BASE_URL}/de/mensa-sued/`, {
         waitUntil: "networkidle",
       });

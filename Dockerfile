@@ -13,6 +13,7 @@ FROM golang as build
 # build the app
 ADD . /app/
 WORKDIR /app/
+RUN go generate ./internal/legal
 RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o /app/faulunch /app/cmd/serve/
 
 # add it into a scratch image

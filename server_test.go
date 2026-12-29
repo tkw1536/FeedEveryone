@@ -205,6 +205,8 @@ func TestServer_HTMLAndCSPRoutes(t *testing.T) {
 		{name: "unknown root path", path: "/unknown-path", wantStatus: http.StatusNotFound},
 		{name: "index en", path: "/en/", wantStatus: http.StatusOK, wantCSP: true},
 		{name: "index de", path: "/de/", wantStatus: http.StatusOK, wantCSP: true},
+		{name: "about en", path: "/en/about", wantStatus: http.StatusOK, wantCSP: true},
+		{name: "about de", path: "/de/about", wantStatus: http.StatusOK, wantCSP: true},
 		{name: "menu latest en", path: "/en/mensa-sued/", wantStatus: http.StatusOK, wantCSP: true},
 		{name: "menu latest de", path: "/de/mensa-sued/", wantStatus: http.StatusOK, wantCSP: true},
 		{name: "menu seeded day", path: "/en/mensa-sued/" + seededDay, wantStatus: http.StatusOK, wantCSP: true},

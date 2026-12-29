@@ -19,6 +19,7 @@ import (
 
 	"github.com/rs/zerolog"
 	"github.com/tkw1536/faulunch/internal/annotations"
+	"github.com/tkw1536/faulunch/internal/legal"
 	"github.com/tkw1536/faulunch/internal/location"
 	"github.com/tkw1536/faulunch/internal/ltime"
 	"github.com/tkw1536/faulunch/internal/sort"
@@ -141,6 +142,14 @@ func (server *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			day := ltime.ParseDay(r.PathValue("day"))
 			loc := location.Location(r.PathValue("location"))
 			server.HandleMenu(loc, day, false, w, r)
+		})
+
+		// about
+		server.mux.HandleFunc("GET /en/about", func(w http.ResponseWriter, r *http.Request) {
+			server.HandleAbout(true, w, r)
+		})
+		server.mux.HandleFunc("GET /de/about", func(w http.ResponseWriter, r *http.Request) {
+			server.HandleAbout(false, w, r)
 		})
 
 		// stats
@@ -466,5 +475,33 @@ func (server *Server) HandleStats(loc location.Location, english bool, w http.Re
 	ctx.setCSP(w)
 	w.Header().Add("Content-Type", "text/html")
 	err = apiServerTemplate.ExecuteTemplate(w, "stats.html", ctx)
+	logger.Debug().Err(err).Msg("ExecuteTemplate")
+}
+
+type aboutContext struct {
+	globalContext
+
+	Notices string
+}
+
+func (server *Server) HandleAbout(english bool, w http.ResponseWriter, r *http.Request) {
+	logger := server.Logger.With().Str("route", "HandleAbout").Logger()
+
+	ctx := aboutContext{
+		globalContext: globalContext{
+			English:            english,
+			requestURI:         r.URL.RequestURI(),
+			legal:              server.Legal,
+			DummyBannerEnabled: server.DummyBannerEnabled,
+		},
+		Notices: legal.Notices,
+	}
+	if err := ctx.loadLastSync(r.Context(), &server.API); err != nil {
+		logger.Debug().Err(err).Msg("LoadLastSync")
+	}
+
+	ctx.setCSP(w)
+	w.Header().Add("Content-Type", "text/html")
+	err := apiServerTemplate.ExecuteTemplate(w, "about.html", ctx)
 	logger.Debug().Err(err).Msg("ExecuteTemplate")
 }
