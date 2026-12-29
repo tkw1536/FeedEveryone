@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"api_server/static/**/*.{js,css}\"",
+    "format:check": "prettier --check \"api_server/static/**/*.{js,css}\"",
+    "lint": "npm run typecheck && npm run format:check"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}
