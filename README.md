@@ -46,7 +46,7 @@ npm run lint             # frontend + backend lint
 
 ## Deployment
 
-Multi-arch images are published to GHCR on `main` and `v*.*.*` tags:
+Multi-arch images are published to GHCR:
 
 ```sh
 docker run -p 8080:8080 -v ./data:/data ghcr.io/tkw1536/faulunch:latest
