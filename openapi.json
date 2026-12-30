@@ -1,8 +1,8 @@
 {
    "openapi": "3.0.0",
    "info": {
-      "title": "FauLunch API",
-      "description": "This API provides information about the current, past and future menus of serveries related to FAU.\n",
+      "title": "FeedEveryone API",
+      "description": "API for checking current, past, and future lunch menus, prices, nutrition info, and statistics across canteens and cafeterias of Friedrich-Alexander-Universität Erlangen-Nürnberg. Data is sourced from the public XML feeds of Studierendenwerk Erlangen-Nürnberg (https://www.werkswelt.de/). This is an independent project; all information is provided without guarantee.\n",
       "version": "1.0.0"
    },
    "servers": [

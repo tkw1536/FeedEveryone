@@ -2,6 +2,10 @@
 <html {{ .LangAttr }}>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ favicon_url }}">
+<link rel="icon" type="image/svg+xml" href="{{ logo_url }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ apple_touch_icon_url }}">
+<link rel="manifest" href="{{ manifest_url }}">
 <style nonce="{{ .Nonce }}">{{ static_css "index" }}</style>
 <script nonce="{{ .Nonce }}">document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <!-- there are no easter eggs up here. Go away. -->

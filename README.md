@@ -1,6 +1,11 @@
-# FauLunch
+<p align="center">
+  <img src="images/logo/logo.svg" alt="FeedEveryone logo" width="200"><br>
+  <small>Logo adapted from <a href="https://github.com/MariaLetta/free-gophers-pack">Free Gophers Pack</a> by Maria Letta (<a href="https://github.com/MariaLetta/free-gophers-pack/blob/master/LICENSE">CC0</a>). FeedEveryone is not associated with FAU or Studierendenwerk Erlangen-Nürnberg.</small>
+</p>
 
-A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of Friedrich-Alexander-Universität Erlangen-Nürnberg — in English and German. Data is sourced from the public XML feeds of [Studierendenwerk Erlangen-Nürnberg](https://www.werkswelt.de/). This is an unofficial project; all information is provided without guarantee.
+<h1 align="center">FeedEveryone</h1>
+
+> A fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of Friedrich-Alexander-Universität Erlangen-Nürnberg — in English and German. Data is sourced from the public XML feeds of [Studierendenwerk Erlangen-Nürnberg](https://www.werkswelt.de/). This is an independent project; all information is provided without guarantee.
 
 - Daily menus & calendar navigation
   - Dietary badges & allergen/additive footnotes
@@ -12,10 +17,12 @@ A fast, clean website for checking daily lunch menus, prices, nutrition info, an
 - No tracking, ads, or external assets
 - Public JSON API & OpenAPI docs (`/api/`)
 
-<p>
-  <img src="docs/index.png" alt="Front page (mobile)" height="600">
-  <img src="docs/menu.png" alt="Menu page with sorting (mobile)" height="600">
-  <img src="docs/stats.png" alt="Statistics dietary mix (mobile, dark mode)" height="600">
+## Screenshots
+
+<p align="center">
+  <img src="images/screenshots/index.png" alt="Front page (mobile)" height="540">
+  <img src="images/screenshots/menu.png" alt="Menu page with sorting (mobile)" height="540">
+  <img src="images/screenshots/stats.png" alt="Statistics dietary mix (mobile, dark mode)" height="540">
 </p>
 
 ## Architecture & Development
@@ -40,7 +47,8 @@ npm run backend:lint     # golangci-lint + format check
 npm run backend:format   # auto-format and fix Go (golangci-lint)
 npm run backend:test     # go test ./...
 npm run e2e              # Playwright E2E + axe-core checks
-npm run screenshots      # regenerate README screenshots in docs/
+npm run screenshots      # regenerate README screenshots in images/screenshots/
+npm run icons            # regenerate PNG icons in images/logo/
 npm run lint             # frontend + backend lint
 ```
 

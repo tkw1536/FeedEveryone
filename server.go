@@ -37,6 +37,18 @@ var apiServerTemplate = template.Must(template.New("").Funcs(template.FuncMap{
 		content, err := apiServerData.ReadFile(filepath.Join("api_server", "static", path+".js"))
 		return template.JS(content), err //nolint:gosec // reads embedded static asset
 	},
+	"logo_url": func() string {
+		return logoAsset.url
+	},
+	"favicon_url": func() string {
+		return faviconAsset.url
+	},
+	"apple_touch_icon_url": func() string {
+		return appleTouchIconAsset.url
+	},
+	"manifest_url": func() string {
+		return manifestAsset.url
+	},
 }).ParseFS(apiServerData, "api_server/*.html"))
 
 type Server struct {
@@ -162,6 +174,10 @@ func (server *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			server.HandleStats(loc, false, w, r)
 		})
 
+		// logo and manifest
+		server.registerLogoRoute()
+		server.registerManifestRoute()
+
 		// API
 		server.registerAPIRoutes()
 	})
@@ -191,6 +207,7 @@ func (gc *globalContext) setCSP(w http.ResponseWriter) {
 		"script-src 'nonce-" + gc.Nonce + "'; " +
 		"style-src 'nonce-" + gc.Nonce + "'; " +
 		"img-src 'self' data:; " +
+		"manifest-src 'self'; " +
 		"base-uri 'none'; " +
 		"form-action 'none'; " +
 		"frame-ancestors 'none'"

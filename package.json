@@ -13,6 +13,7 @@
     "backend:test": "go test ./...",
     "e2e": "playwright test",
     "screenshots": "node scripts/screenshots.mjs",
+    "icons": "node scripts/icons.mjs",
     "format": "npm run frontend:format && npm run backend:format",
     "lint": "npm run frontend:lint && npm run backend:lint",
     "test": "npm run backend:test"

@@ -44,4 +44,21 @@ export async function expectAccessible(page: Page): Promise<void> {
     results.violations,
     JSON.stringify(results.violations, null, 2),
   ).toEqual([]);
+
+  const badLinks = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const a of document.querySelectorAll('a[href^="http"]')) {
+      const target = a.getAttribute("target");
+      const rel = a.getAttribute("rel") ?? "";
+      if (
+        target !== "_blank" ||
+        !rel.includes("noopener") ||
+        !rel.includes("noreferrer")
+      ) {
+        out.push(a.outerHTML);
+      }
+    }
+    return out;
+  });
+  expect(badLinks, "external links missing target=_blank/rel").toEqual([]);
 }

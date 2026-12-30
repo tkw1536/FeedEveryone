@@ -247,6 +247,14 @@ header nav p + p {
   text-decoration: none;
 }
 
+.header-logo {
+  display: inline-block;
+  vertical-align: -0.18em;
+  margin-right: 0.3em;
+  height: 1.05em;
+  width: auto;
+}
+
 .brand-link:hover,
 .brand-link:focus-visible {
   text-decoration: underline;
@@ -833,7 +841,38 @@ table.calendar td .calendar-unavailable {
   flex-shrink: 0;
 }
 
-/* About / legal page license notices */
+/* About / legal page logo and license notices */
+.about-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin: 0.75rem 0 1rem;
+}
+
+.about-logo {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  justify-self: center;
+}
+
+.about-content h2 {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 820px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem;
+  }
+
+  .about-logo {
+    max-width: 100%;
+  }
+}
+
 .legal-notices {
   max-width: 100%;
   padding: 0.75rem 1rem;

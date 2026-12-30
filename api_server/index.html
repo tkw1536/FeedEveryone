@@ -1,10 +1,10 @@
 {{ template "inc_head.html" . }}
-<title>FauLunch</title>
+<title>FeedEveryone</title>
 <meta name="description" content="{{ if .English }}A simple menu for all serveries and cafes belonging to Friedrich-Alexander-Universität Erlangen-Nürnberg.{{ else }}Ein einfaches Menü für alle Mensen und Cafeterien der Friedrich-Alexander-Universität Erlangen-Nürnberg{{ end }}">
 
 <header>
     <h1>
-        FAULunch
+        <img class="header-logo" src="{{ logo_url }}" alt="" width="30" height="32">FeedEveryone
     </h1>
     <nav>
         <p id='add-share-button'>
@@ -17,9 +17,9 @@
 <main>
     <p>
         {{ if .English }}
-            FauLunch is a fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of <a href="https://www.fau.de/">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>.
+            FeedEveryone is a fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of <a href="https://www.fau.de/" target="_blank" rel="noopener noreferrer">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>.
         {{ else }}
-            FauLunch ist eine schnelle, übersichtliche Website für die täglichen Speisepläne, Preise, Nährwerte und Trends der Mensen und Cafeterien der <a href="https://www.fau.de/">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>.
+            FeedEveryone ist eine schnelle, übersichtliche Website für die täglichen Speisepläne, Preise, Nährwerte und Trends der Mensen und Cafeterien der <a href="https://www.fau.de/" target="_blank" rel="noopener noreferrer">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>.
         {{ end }}
     </p>
     <hr>

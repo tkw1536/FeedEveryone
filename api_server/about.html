@@ -1,11 +1,11 @@
 {{ template "inc_head.html" . }}
 {{ $english := .English }}
-<title>FauLunch - {{ if $english }}About{{ else }}Info{{ end }}</title>
-<meta name="description" content="{{ if $english }}About FauLunch, data sources, and third-party license notices.{{ else }}Über FauLunch, Datenquellen und Lizenzhinweise.{{ end }}">
+<title>FeedEveryone - {{ if $english }}About{{ else }}Info{{ end }}</title>
+<meta name="description" content="{{ if $english }}About FeedEveryone, data sources, and third-party license notices.{{ else }}Über FeedEveryone, Datenquellen und Lizenzhinweise.{{ end }}">
 
 <header>
     <h1>
-        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}">FauLunch</a>
+        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}"><img class="header-logo" src="{{ logo_url }}" alt="" width="30" height="32">FeedEveryone</a>
         <small>{{ if $english }}About{{ else }}Info{{ end }}</small>
     </h1>
     <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
@@ -17,43 +17,45 @@
 </header>
 
 <main>
-    <h2 id="about">
-        {{ if $english }}About FauLunch{{ else }}Über FauLunch{{ end }}
-    </h2>
-    <p>
-        {{ if $english }}
-            FauLunch is a fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of <a href="https://www.fau.de/" target="_blank" rel="noopener noreferrer">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>. It includes a public <a href="/api/">API</a>, is available in English and German, and runs without tracking, ads, or external assets. FauLunch is built by <a href="https://tkw01536.de" target="_blank" rel="noopener noreferrer">Tom Wiesing</a> and its source code is available on <a href="https://github.com/tkw1536/faulunch" target="_blank" rel="noopener noreferrer">GitHub</a>.
-        {{ else }}
-            FauLunch ist eine schnelle, übersichtliche Website für die täglichen Speisepläne, Preise, Nährwerte und Trends der Mensen und Cafeterien der <a href="https://www.fau.de/" target="_blank" rel="noopener noreferrer">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>. Das Projekt bietet eine öffentliche <a href="/api/">API</a>, ist auf Deutsch und Englisch verfügbar und verzichtet auf Tracking, Werbung und externe Ressourcen. FauLunch wurde von <a href="https://tkw01536.de" target="_blank" rel="noopener noreferrer">Tom Wiesing</a> entwickelt; der Quelltext ist auf <a href="https://github.com/tkw1536/faulunch" target="_blank" rel="noopener noreferrer">GitHub</a> verfügbar.
-        {{ end }}
-    </p>
+    <div class="about-hero">
+        <img class="about-logo" src="{{ logo_url }}" alt="{{ if $english }}FeedEveryone logo{{ else }}FeedEveryone-Logo{{ end }}" width="280" height="302">
+        <div class="about-content">
+            <p>
+                {{ if $english }}
+                    FeedEveryone is a fast, clean website for checking daily lunch menus, prices, nutrition info, and trends across canteens and cafeterias of <a href="https://www.fau.de/" target="_blank" rel="noopener noreferrer">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>. It includes a public <a href="/api/">API</a>, is available in English and German, and runs without tracking, ads, or external assets. FeedEveryone is built by <a href="https://tkw01536.de" target="_blank" rel="noopener noreferrer">Tom Wiesing</a> and its source code is available on <a href="https://github.com/tkw1536/faulunch" target="_blank" rel="noopener noreferrer">GitHub</a>.
+                {{ else }}
+                    FeedEveryone ist eine schnelle, übersichtliche Website für die täglichen Speisepläne, Preise, Nährwerte und Trends der Mensen und Cafeterien der <a href="https://www.fau.de/" target="_blank" rel="noopener noreferrer">Friedrich-Alexander-Universität Erlangen-Nürnberg</a>. Das Projekt bietet eine öffentliche <a href="/api/">API</a>, ist auf Deutsch und Englisch verfügbar und verzichtet auf Tracking, Werbung und externe Ressourcen. FeedEveryone wurde von <a href="https://tkw01536.de" target="_blank" rel="noopener noreferrer">Tom Wiesing</a> entwickelt; der Quelltext ist auf <a href="https://github.com/tkw1536/faulunch" target="_blank" rel="noopener noreferrer">GitHub</a> verfügbar.
+                {{ end }}
+            </p>
 
-    <h2 id="legal">
-        {{ if $english }}Data source, disclaimer &amp; legal{{ else }}Datenquelle, Haftungsausschluss &amp; Rechtliches{{ end }}
-    </h2>
-    <p>
-        {{ if $english }}
-            Menu data is sourced from the public XML feeds of <a href="https://www.werkswelt.de/" target="_blank" rel="noopener noreferrer">Studierendenwerk Erlangen-Nürnberg</a> and refreshed periodically. English translations, dietary classifications, and allergen/additive labels are derived from those feeds and may occasionally be incomplete or inaccurate. This is an unofficial project; all information is provided without guarantee.
-        {{ else }}
-            Die Menüdaten stammen aus den öffentlichen XML-Feeds des <a href="https://www.werkswelt.de/" target="_blank" rel="noopener noreferrer">Studierendenwerks Erlangen-Nürnberg</a> und werden regelmäßig aktualisiert. Englische Übersetzungen, Ernährungsformen sowie Allergen- und Zusatzstoffkennzeichnungen werden aus diesen Feeds abgeleitet und können gelegentlich unvollständig oder ungenau sein. Dies ist ein inoffizielles Projekt; alle Angaben sind ohne Gewähr.
-        {{ end }}
-    </p>
-    <p>
-        {{ if $english }}
-            See the <a href="https://inform.everyone.wtf" target="_blank" rel="noopener noreferrer">Terms of Service, Imprint &amp; Privacy Policy</a>.
-        {{ else }}
-            Siehe <a href="https://inform.everyone.wtf" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen, Impressum &amp; Datenschutz</a>.
-        {{ end }}
-    </p>
+            <h2 id="legal">
+                {{ if $english }}Sources, Disclaimer &amp; Legal{{ else }}Quellen, Haftungsausschluss &amp; Rechtliches{{ end }}
+            </h2>
+            <p>
+                {{ if $english }}
+                    Menu data is sourced from the public XML feeds of <a href="https://www.werkswelt.de/" target="_blank" rel="noopener noreferrer">Studierendenwerk Erlangen-Nürnberg</a> and refreshed periodically. English translations, dietary classifications, and allergen/additive labels are derived from those feeds and may occasionally be incomplete or inaccurate. FeedEveryone is an independent project and is not affiliated with FAU or Studierendenwerk Erlangen-Nürnberg; all information is provided without guarantee. The logo is adapted from <a href="https://github.com/MariaLetta/free-gophers-pack" target="_blank" rel="noopener noreferrer">Free Gophers Pack</a> by Maria Letta (<a href="https://github.com/MariaLetta/free-gophers-pack/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">CC0</a>).
+                {{ else }}
+                    Die Menüdaten stammen aus den öffentlichen XML-Feeds des <a href="https://www.werkswelt.de/" target="_blank" rel="noopener noreferrer">Studierendenwerks Erlangen-Nürnberg</a> und werden regelmäßig aktualisiert. Englische Übersetzungen, Ernährungsformen sowie Allergen- und Zusatzstoffkennzeichnungen werden aus diesen Feeds abgeleitet und können gelegentlich unvollständig oder ungenau sein. FeedEveryone ist ein unabhängiges Projekt und steht in keiner Verbindung zur FAU oder zum Studierendenwerk Erlangen-Nürnberg; alle Angaben sind ohne Gewähr. Das Logo basiert auf dem <a href="https://github.com/MariaLetta/free-gophers-pack" target="_blank" rel="noopener noreferrer">Free Gophers Pack</a> von Maria Letta (<a href="https://github.com/MariaLetta/free-gophers-pack/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">CC0</a>).
+                {{ end }}
+            </p>
+            <p>
+                {{ if $english }}
+                    See the <a href="https://inform.everyone.wtf" target="_blank" rel="noopener noreferrer">Terms of Service, Imprint &amp; Privacy Policy</a>.
+                {{ else }}
+                    Siehe <a href="https://inform.everyone.wtf" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen, Impressum &amp; Datenschutz</a>.
+                {{ end }}
+            </p>
+        </div>
+    </div>
 
     <h2 id="licenses">
         {{ if $english }}Open-source licenses{{ else }}Open-Source-Lizenzen{{ end }}
     </h2>
     <p>
         {{ if $english }}
-            The FauLunch backend is built with the following Go packages and third-party components, whose license notices are listed below:
+            The FeedEveryone backend is built with the following Go packages and third-party components, whose license notices are listed below:
         {{ else }}
-            Das FauLunch-Backend nutzt die folgenden Go-Pakete und Drittanbieter-Komponenten, deren Lizenzhinweise nachfolgend aufgeführt sind:
+            Das FeedEveryone-Backend nutzt die folgenden Go-Pakete und Drittanbieter-Komponenten, deren Lizenzhinweise nachfolgend aufgeführt sind:
         {{ end }}
     </p>
     <pre class="legal-notices">{{ .Notices }}</pre>

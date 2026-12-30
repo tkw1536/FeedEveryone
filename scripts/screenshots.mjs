@@ -5,7 +5,7 @@ import path from "node:path";
 
 const PORT = 3124;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
-const OUT_DIR = path.resolve("docs");
+const OUT_DIR = path.resolve("images/screenshots");
 
 async function waitForServer(url, timeoutMs = 30_000) {
   const deadline = Date.now() + timeoutMs;

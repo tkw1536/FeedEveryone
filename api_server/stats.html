@@ -1,12 +1,12 @@
 {{ template "inc_head.html" . }}
 {{ $loc := .Location.Description }}
 {{ $english := .English }}
-<title>FauLunch - {{ $loc.Name }} - {{ if $english }}Statistics{{ else }}Statistiken{{ end }}</title>
+<title>FeedEveryone - {{ $loc.Name }} - {{ if $english }}Statistics{{ else }}Statistiken{{ end }}</title>
 <meta name="description" content="{{ if $english }}Monthly menu statistics for {{ $loc.Name }}{{ else }}Monatliche Menü-Statistiken für {{ $loc.Name }}{{ end }}">
 
 <header>
     <h1>
-        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}">FauLunch</a> - {{ $loc.Name }}
+        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}"><img class="header-logo" src="{{ logo_url }}" alt="" width="30" height="32">FeedEveryone</a> - {{ $loc.Name }}
         <small>{{ if $english }}Statistics{{ else }}Statistiken{{ end }}</small>
     </h1>
     <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">

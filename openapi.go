@@ -21,7 +21,7 @@ var openAPIJSON []byte
 // registerAPIRoutes registers API routes to the server mux.
 func (server *Server) registerAPIRoutes() {
 	// api + documentation
-	server.mux.Handle("GET /api/", v5emb.NewHandler("FauLunch API", "/api/openapi.json", "/api/"))
+	server.mux.Handle("GET /api/", v5emb.NewHandler("FeedEveryone API", "/api/openapi.json", "/api/"))
 	server.mux.HandleFunc("GET /api/openapi.json", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		if _, err := w.Write(openAPIJSON); err != nil {

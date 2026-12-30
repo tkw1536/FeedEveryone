@@ -283,6 +283,69 @@ func TestServer_EmptyDB(t *testing.T) {
 	}
 }
 
+func TestServer_ManifestAndIcons(t *testing.T) {
+	t.Parallel()
+
+	srv := newDummyServer(t, false)
+
+	// Verify /en/ references a manifest link and fetches cleanly.
+	indexReq := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/en/", nil)
+	indexRec := httptest.NewRecorder()
+	srv.ServeHTTP(indexRec, indexReq)
+	if indexRec.Code != http.StatusOK {
+		t.Fatalf("GET /en/: status = %d, want %d", indexRec.Code, http.StatusOK)
+	}
+	if csp := indexRec.Header().Get("Content-Security-Policy"); !strings.Contains(csp, "manifest-src 'self'") {
+		t.Fatalf("GET /en/: CSP missing manifest-src 'self', got %q", csp)
+	}
+
+	manifestMatch := regexp.MustCompile(`<link rel="manifest" href="(/manifest-[0-9a-f]+\.webmanifest)">`).FindStringSubmatch(indexRec.Body.String())
+	if len(manifestMatch) != 2 {
+		t.Fatalf("GET /en/: missing manifest link tag")
+	}
+	manifestURL := manifestMatch[1]
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, manifestURL, nil)
+	rec := httptest.NewRecorder()
+	srv.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("GET %s: status = %d, want %d", manifestURL, rec.Code, http.StatusOK)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.HasPrefix(ct, "application/manifest+json") {
+		t.Fatalf("GET %s: Content-Type = %q, want prefix application/manifest+json", manifestURL, ct)
+	}
+
+	var manifest struct {
+		Name  string `json:"name"`
+		Icons []struct {
+			Src   string `json:"src"`
+			Sizes string `json:"sizes"`
+			Type  string `json:"type"`
+		} `json:"icons"`
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &manifest); err != nil {
+		t.Fatalf("GET %s: invalid json: %v", manifestURL, err)
+	}
+	if manifest.Name != "FeedEveryone" {
+		t.Fatalf("manifest.name = %q, want FeedEveryone", manifest.Name)
+	}
+	if len(manifest.Icons) != 3 {
+		t.Fatalf("len(manifest.icons) = %d, want 3", len(manifest.Icons))
+	}
+
+	for _, icon := range manifest.Icons {
+		iconReq := httptest.NewRequestWithContext(t.Context(), http.MethodGet, icon.Src, nil)
+		iconRec := httptest.NewRecorder()
+		srv.ServeHTTP(iconRec, iconReq)
+		if iconRec.Code != http.StatusOK {
+			t.Fatalf("GET %s: status = %d, want %d", icon.Src, iconRec.Code, http.StatusOK)
+		}
+		if ct := iconRec.Header().Get("Content-Type"); !strings.HasPrefix(ct, icon.Type) {
+			t.Fatalf("GET %s: Content-Type = %q, want prefix %q", icon.Src, ct, icon.Type)
+		}
+	}
+}
+
 func TestDummyToday(t *testing.T) {
 	t.Parallel()
 

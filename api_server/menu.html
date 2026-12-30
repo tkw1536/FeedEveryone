@@ -2,12 +2,12 @@
 {{ $loc := .Location.Description }}
 {{ $annotate := . }}
 {{ $english := .English }}
-<title>FauLunch - {{ $loc.Name }} - {{ if .English }}{{.Day.ENString}}{{ else }}{{.Day.DEString}}{{ end }}</title>
+<title>FeedEveryone - {{ $loc.Name }} - {{ if .English }}{{.Day.ENString}}{{ else }}{{.Day.DEString}}{{ end }}</title>
 <meta name="description" content="{{ if .English }}Menu for {{ $loc.Name }} on {{.Day.ENString}}{{ else }}Menü für {{ $loc.Name }} am {{.Day.DEString}}{{ end }}">
 
 <header>
     <h1>
-        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}">FauLunch</a> - {{ $loc.Name }}
+        <a class="brand-link" href="{{ if $english }}/en/{{ else }}/de/{{ end }}"><img class="header-logo" src="{{ logo_url }}" alt="" width="30" height="32">FeedEveryone</a> - {{ $loc.Name }}
         <small>{{ if .English }}{{.Day.ENHTML}}{{ else }}{{.Day.DEHTML}}{{ end }}</small>
     </h1>
     <nav aria-label="{{ if $english }}Language and navigation{{ else }}Sprache und Navigation{{ end }}">
@@ -29,11 +29,11 @@
 <main>
     {{ if $english }}
         <p class="menu-intro">
-            This page contains a simple menu for <em>{{ $loc.Name }}</em> ({{$loc.Address}}) on {{.Day.ENHTML}}.
+            This page shows the menu for <em>{{ $loc.Name }}</em> ({{$loc.Address}}) on {{.Day.ENHTML}}.
         </p>
     {{ else }}
         <p class="menu-intro">
-            Diese Seite enthält ein einfaches Menü der <em>{{ $loc.Name }}</em> ({{$loc.Address}}) für {{.Day.DEHTML}}.
+            Diese Seite zeigt das Menü der <em>{{ $loc.Name }}</em> ({{$loc.Address}}) für {{.Day.DEHTML}}.
         </p>
     {{ end }}
 
