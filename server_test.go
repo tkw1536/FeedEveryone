@@ -1,5 +1,7 @@
-package faulunch_test
+//spellchecker:words feedeveryone
+package feedeveryone_test
 
+//spellchecker:words embed encoding json http httptest reflect regexp strings testing github glebarez sqlite zerolog feedeveryone internal export ltime gorm
 import (
 	"embed"
 	"encoding/json"
@@ -12,9 +14,9 @@ import (
 
 	"github.com/glebarez/sqlite"
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch"
-	"github.com/tkw1536/faulunch/internal/export"
-	"github.com/tkw1536/faulunch/internal/ltime"
+	"go.tkw01536.de/feedeveryone"
+	"go.tkw01536.de/feedeveryone/internal/export"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
 	"gorm.io/gorm"
 )
 
@@ -37,11 +39,11 @@ func mustLoadJSON(t *testing.T, name string) any {
 	return v
 }
 
-func newDummyServer(t *testing.T, withExport bool) *faulunch.Server {
+func newDummyServer(t *testing.T, withExport bool) *feedeveryone.Server {
 	t.Helper()
 
 	logger := zerolog.Nop()
-	db, err := faulunch.OpenDummyDB(t.Context(), &logger)
+	db, err := feedeveryone.OpenDummyDB(t.Context(), &logger)
 	if err != nil {
 		t.Fatalf("failed to open dummy db: %v", err)
 	}
@@ -64,21 +66,21 @@ func newDummyServer(t *testing.T, withExport bool) *faulunch.Server {
 		})
 	}
 
-	return &faulunch.Server{
+	return &feedeveryone.Server{
 		Logger: &logger,
-		API: faulunch.API{
+		API: feedeveryone.API{
 			DB:     db,
 			Copier: copier,
-			Now:    faulunch.DummyToday,
+			Now:    feedeveryone.DummyToday,
 		},
-		Legal: faulunch.ServerLegal{
+		Legal: feedeveryone.ServerLegal{
 			DEString: "Demo",
 			ENString: "Demo",
 		},
 	}
 }
 
-func newEmptyServer(t *testing.T) *faulunch.Server {
+func newEmptyServer(t *testing.T) *feedeveryone.Server {
 	t.Helper()
 
 	logger := zerolog.Nop()
@@ -95,15 +97,15 @@ func newEmptyServer(t *testing.T) *faulunch.Server {
 		_ = sqlDB.Close()
 	})
 
-	if err := db.WithContext(t.Context()).AutoMigrate(&faulunch.MenuItem{}, &faulunch.SyncEvent{}); err != nil {
+	if err := db.WithContext(t.Context()).AutoMigrate(&feedeveryone.MenuItem{}, &feedeveryone.SyncEvent{}); err != nil {
 		t.Fatalf("failed to migrate empty db: %v", err)
 	}
 
-	return &faulunch.Server{
+	return &feedeveryone.Server{
 		Logger: &logger,
-		API: faulunch.API{
+		API: feedeveryone.API{
 			DB:  db,
-			Now: faulunch.DummyToday,
+			Now: feedeveryone.DummyToday,
 		},
 	}
 }
@@ -112,7 +114,7 @@ func TestServer_APIEndpoints(t *testing.T) {
 	t.Parallel()
 
 	srv := newDummyServer(t, false)
-	seededDay := faulunch.DummyToday().String()
+	seededDay := feedeveryone.DummyToday().String()
 
 	tests := []struct {
 		name         string
@@ -190,7 +192,7 @@ func TestServer_HTMLAndCSPRoutes(t *testing.T) {
 	t.Parallel()
 
 	srv := newDummyServer(t, false)
-	seededDay := faulunch.DummyToday().String()
+	seededDay := feedeveryone.DummyToday().String()
 
 	tests := []struct {
 		name         string
@@ -349,8 +351,8 @@ func TestServer_ManifestAndIcons(t *testing.T) {
 func TestDummyToday(t *testing.T) {
 	t.Parallel()
 
-	want := ltime.ParseDay(faulunch.DummySyncStop).Normalize()
-	if got := faulunch.DummyToday(); got != want {
+	want := ltime.ParseDay(feedeveryone.DummySyncStop).Normalize()
+	if got := feedeveryone.DummyToday(); got != want {
 		t.Fatalf("DummyToday() = %v, want %v", got, want)
 	}
 }

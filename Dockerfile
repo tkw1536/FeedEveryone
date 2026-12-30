@@ -14,7 +14,7 @@ FROM golang as build
 ADD . /app/
 WORKDIR /app/
 RUN go generate ./internal/legal
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o /app/faulunch /app/cmd/serve/
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o /app/feedeveryone /app/cmd/serve/
 
 # add it into a scratch image
 FROM scratch
@@ -26,11 +26,11 @@ COPY --from=permission /etc/group /etc/group
 COPY --from=permission /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 # add the app
-COPY --from=build /app/faulunch /faulunch
+COPY --from=build /app/feedeveryone /feedeveryone
 
 # and set the entry command
 EXPOSE 8080
 USER www-data:www-data
 COPY --from=permission --chown=www-data:www-data /data/ /data/
 VOLUME /data/
-CMD ["/faulunch", "-sync", "12h", "-addr", "0.0.0.0:8080", "/data/data.sql"]
+CMD ["/feedeveryone", "-sync", "12h", "-addr", "0.0.0.0:8080", "/data/data.sql"]

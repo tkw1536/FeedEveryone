@@ -1,10 +1,12 @@
+//spellchecker:words types
 package types_test
 
+//spellchecker:words encoding testing feedeveryone internal types
 import (
 	"encoding/xml"
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/types"
+	"go.tkw01536.de/feedeveryone/internal/types"
 )
 
 func TestSmartFloat64_UnmarshalText(t *testing.T) {

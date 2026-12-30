@@ -1,14 +1,14 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words errors slices gorm
+//spellchecker:words errors http slices feedeveryone internal location ltime gorm
 import (
 	"errors"
 	"net/http"
 	"slices"
 
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
 	"gorm.io/gorm"
 )
 

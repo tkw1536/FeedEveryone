@@ -1,7 +1,7 @@
-//spellchecker:words faulunch
+//spellchecker:words plan
 package plan_test
 
-//spellchecker:words bytes http reflect testing github faulunch internal location plan
+//spellchecker:words bytes encoding http reflect testing feedeveryone internal location plan
 import (
 	"bytes"
 	"encoding/xml"
@@ -10,8 +10,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/plan"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/plan"
 )
 
 // mockClient is a mock implementation of plan.ClientLike for testing.

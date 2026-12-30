@@ -1,5 +1,7 @@
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
+//spellchecker:words bytes encoding json http time
 import (
 	"bytes"
 	"encoding/json"

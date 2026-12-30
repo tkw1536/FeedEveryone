@@ -1,17 +1,17 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words html template strconv strings github zerolog gorm datatypes
+//spellchecker:words html template strings github zerolog feedeveryone internal annotations lang location ltime types gorm datatypes
 import (
 	"html/template"
 	"strings"
 
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal/annotations"
-	"github.com/tkw1536/faulunch/internal/lang"
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/ltime"
-	"github.com/tkw1536/faulunch/internal/types"
+	"go.tkw01536.de/feedeveryone/internal/annotations"
+	"go.tkw01536.de/feedeveryone/internal/lang"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/types"
 	"gorm.io/datatypes"
 )
 

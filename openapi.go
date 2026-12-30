@@ -1,16 +1,16 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words encoding json http strconv github swaggest swgui embed
+//spellchecker:words encoding json http strconv github swaggest swgui feedeveryone internal annotations location ltime embed
 import (
 	"encoding/json"
 	"net/http"
 	"strconv"
 
 	"github.com/swaggest/swgui/v5emb"
-	"github.com/tkw1536/faulunch/internal/annotations"
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/annotations"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
 
 	_ "embed"
 )

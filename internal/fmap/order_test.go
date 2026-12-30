@@ -1,9 +1,11 @@
+//spellchecker:words fmap
 package fmap_test
 
+//spellchecker:words feedeveryone internal fmap
 import (
 	"fmt"
 
-	"github.com/tkw1536/faulunch/internal/fmap"
+	"go.tkw01536.de/feedeveryone/internal/fmap"
 )
 
 func ExampleOrder() {

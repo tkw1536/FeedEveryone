@@ -1,10 +1,12 @@
+//spellchecker:words ltime
 package ltime_test
 
+//spellchecker:words testing time feedeveryone internal ltime
 import (
 	"testing"
 	"time"
 
-	"github.com/tkw1536/faulunch/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
 )
 
 func TestParseDay(t *testing.T) {

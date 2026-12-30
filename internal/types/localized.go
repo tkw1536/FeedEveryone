@@ -1,5 +1,7 @@
+//spellchecker:words types
 package types
 
+//spellchecker:words strconv strings
 import (
 	"strconv"
 	"strings"

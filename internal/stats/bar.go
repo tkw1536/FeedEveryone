@@ -1,7 +1,7 @@
 //spellchecker:words stats
 package stats
 
-//spellchecker:words fmt html math strings template
+//spellchecker:words html template math strings
 import (
 	"fmt"
 	"html"

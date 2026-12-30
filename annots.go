@@ -1,7 +1,7 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words html template regexp strings unicode github zerolog faulunch internal fmap
+//spellchecker:words html template regexp strings unicode github zerolog feedeveryone internal annotations sort
 import (
 	"html/template"
 	"regexp"
@@ -9,9 +9,9 @@ import (
 	"unicode"
 
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal"
-	"github.com/tkw1536/faulunch/internal/annotations"
-	"github.com/tkw1536/faulunch/internal/sort"
+	"go.tkw01536.de/feedeveryone/internal"
+	"go.tkw01536.de/feedeveryone/internal/annotations"
+	"go.tkw01536.de/feedeveryone/internal/sort"
 )
 
 var annotationPattern = regexp.MustCompile(`\([^)\s]+\)`)

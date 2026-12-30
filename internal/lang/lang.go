@@ -1,6 +1,7 @@
-//spellchecker:words lang unicode
+//spellchecker:words lang
 package lang
 
+//spellchecker:words strings unicode
 import (
 	"strings"
 	"unicode"

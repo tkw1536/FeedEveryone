@@ -57,9 +57,9 @@ npm run lint             # frontend + backend lint
 Multi-arch images are published to GHCR:
 
 ```sh
-docker run -p 8080:8080 -v ./data:/data ghcr.io/tkw1536/faulunch:latest
+docker run -p 8080:8080 -v ./data:/data ghcr.io/tkw1536/feedeveryone:latest
 ```
 
 - The container runs as `www-data` (`82:82`) and writes to `/data` (syncing every `12h`).
 - With `read_only: true`, mount a writable `/tmp` (`tmpfs: [/tmp:mode=1777]`) for SQLite temp files.
-- See `faulunch -h` / `cmd/serve` for available flags.
+- See `feedeveryone -h` / `cmd/serve` for available flags.

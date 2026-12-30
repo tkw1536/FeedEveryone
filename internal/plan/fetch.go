@@ -1,5 +1,7 @@
+//spellchecker:words plan
 package plan
 
+//spellchecker:words context encoding errors http feedeveryone internal location
 import (
 	"context"
 	"encoding/xml"
@@ -7,7 +9,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/tkw1536/faulunch/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/location"
 )
 
 var errInvalidStatusCode = errors.New("invalid response code")

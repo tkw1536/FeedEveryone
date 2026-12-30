@@ -1,5 +1,7 @@
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
+//spellchecker:words bytes crypto embed encoding http time
 import (
 	"bytes"
 	"crypto/sha256"

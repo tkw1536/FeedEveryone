@@ -1,9 +1,11 @@
+//spellchecker:words lang
 package lang_test
 
+//spellchecker:words testing feedeveryone internal lang
 import (
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/lang"
+	"go.tkw01536.de/feedeveryone/internal/lang"
 )
 
 func TestEnglishTextMightBeGerman(t *testing.T) {

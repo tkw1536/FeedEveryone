@@ -1,7 +1,7 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words crypto encoding base64 embed errors html template http rand regexp slices strings sync time github zerolog faulunch internal golang text language
+//spellchecker:words context crypto rand embed encoding base errors html template http path filepath regexp slices strings sync time github zerolog feedeveryone internal annotations legal location ltime sort golang text language
 import (
 	"context"
 	"crypto/rand"
@@ -18,11 +18,11 @@ import (
 	"time"
 
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal/annotations"
-	"github.com/tkw1536/faulunch/internal/legal"
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/ltime"
-	"github.com/tkw1536/faulunch/internal/sort"
+	"go.tkw01536.de/feedeveryone/internal/annotations"
+	"go.tkw01536.de/feedeveryone/internal/legal"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/sort"
 	"golang.org/x/text/language"
 )
 

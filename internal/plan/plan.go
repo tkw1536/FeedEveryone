@@ -1,9 +1,11 @@
+//spellchecker:words plan
 package plan
 
+//spellchecker:words encoding feedeveryone internal types
 import (
 	"encoding/xml"
 
-	"github.com/tkw1536/faulunch/internal/types"
+	"go.tkw01536.de/feedeveryone/internal/types"
 )
 
 // Plan represents an xml-serializable version of the plan.

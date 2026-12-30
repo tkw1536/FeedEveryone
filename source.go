@@ -1,7 +1,7 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words encoding errors http time github zerolog gorm
+//spellchecker:words context http time github zerolog feedeveryone internal location plan gorm
 import (
 	"context"
 	"fmt"
@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/plan"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/plan"
 	"gorm.io/gorm"
 )
 

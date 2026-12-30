@@ -1,14 +1,14 @@
-//spellchecker:words faulunch
+//spellchecker:words location
 package location
 
-//spellchecker:words encoding json html template github faulunch internal
+//spellchecker:words encoding json html template feedeveryone internal sort
 import (
 	"encoding/json"
 	"fmt"
 	"html/template"
 	"net/url"
 
-	"github.com/tkw1536/faulunch/internal/sort"
+	"go.tkw01536.de/feedeveryone/internal/sort"
 )
 
 type Location string

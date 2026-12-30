@@ -1,9 +1,11 @@
+//spellchecker:words types
 package types_test
 
+//spellchecker:words testing feedeveryone internal types
 import (
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/types"
+	"go.tkw01536.de/feedeveryone/internal/types"
 )
 
 func TestLPrice_String(t *testing.T) {

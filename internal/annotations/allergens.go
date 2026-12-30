@@ -1,10 +1,12 @@
+//spellchecker:words annotations
 package annotations
 
+//spellchecker:words html template feedeveryone internal fmap sort
 import (
 	"html/template"
 
-	"github.com/tkw1536/faulunch/internal/fmap"
-	"github.com/tkw1536/faulunch/internal/sort"
+	"go.tkw01536.de/feedeveryone/internal/fmap"
+	"go.tkw01536.de/feedeveryone/internal/sort"
 )
 
 // Allergen represents a declarable food allergen using the short codes from

@@ -1,5 +1,7 @@
+//spellchecker:words types
 package types
 
+//spellchecker:words encoding strconv strings
 import (
 	"encoding/xml"
 	"fmt"

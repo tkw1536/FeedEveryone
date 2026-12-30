@@ -1,14 +1,16 @@
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
+//spellchecker:words context github glebarez sqlite zerolog feedeveryone internal dummydata location ltime gorm
 import (
 	"context"
 	"fmt"
 
 	"github.com/glebarez/sqlite"
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal/dummydata"
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/dummydata"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
 	"gorm.io/gorm"
 )
 

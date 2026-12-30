@@ -1,5 +1,7 @@
+//spellchecker:words export
 package export
 
+//spellchecker:words context database errors http sync time github zerolog
 import (
 	"context"
 	"database/sql"

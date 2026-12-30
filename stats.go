@@ -1,7 +1,7 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words context fmt html math sync template github tk
+//spellchecker:words context html template math sync feedeveryone internal location stats
 import (
 	"context"
 	"fmt"
@@ -9,8 +9,8 @@ import (
 	"math"
 	"sync"
 
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/stats"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/stats"
 )
 
 // MonthlyStats holds aggregated menu statistics for one location and month.

@@ -1,12 +1,12 @@
-//spellchecker:words faulunch
+//spellchecker:words location
 package location_test
 
-//spellchecker:words encoding json strings testing github faulunch internal location
+//spellchecker:words encoding json testing feedeveryone internal location
 import (
 	"encoding/json"
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/location"
 )
 
 func TestLocation_Valid(t *testing.T) {

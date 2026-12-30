@@ -1,3 +1,4 @@
+//spellchecker:words fmap
 package fmap
 
 // Order turns a slice into an f-map with the index as the value.

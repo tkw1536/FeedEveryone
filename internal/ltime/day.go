@@ -1,6 +1,7 @@
+//spellchecker:words ltime
 package ltime
 
-//spellchecker:words database driver html template strconv time gorm schema tzdata
+//spellchecker:words database driver html template math strconv time gorm schema tzdata
 import (
 	"database/sql/driver"
 	"fmt"

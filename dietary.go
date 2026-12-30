@@ -1,6 +1,8 @@
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-import "github.com/tkw1536/faulunch/internal/annotations"
+//spellchecker:words feedeveryone internal annotations
+import "go.tkw01536.de/feedeveryone/internal/annotations"
 
 func (m *MenuItem) getDietaryCategory() DietaryCategory {
 	ingredients := m.IngredientAnnotations.Data()

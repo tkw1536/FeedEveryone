@@ -1,14 +1,14 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words encoding strconv strings github zerolog faulunch internal
+//spellchecker:words github zerolog feedeveryone internal location ltime plan types
 import (
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal"
-	"github.com/tkw1536/faulunch/internal/location"
-	"github.com/tkw1536/faulunch/internal/ltime"
-	"github.com/tkw1536/faulunch/internal/plan"
-	"github.com/tkw1536/faulunch/internal/types"
+	"go.tkw01536.de/feedeveryone/internal"
+	"go.tkw01536.de/feedeveryone/internal/location"
+	"go.tkw01536.de/feedeveryone/internal/ltime"
+	"go.tkw01536.de/feedeveryone/internal/plan"
+	"go.tkw01536.de/feedeveryone/internal/types"
 )
 
 // Merge merges the german and english plan for the given location into a set of menu items, a location, and a timestamp.

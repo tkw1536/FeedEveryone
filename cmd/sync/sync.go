@@ -1,7 +1,7 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words time github glebarez sqlite zerolog faulunch gorm signal
+//spellchecker:words context signal time github glebarez sqlite zerolog feedeveryone gorm
 import (
 	"context"
 	"os"
@@ -10,7 +10,7 @@ import (
 
 	"github.com/glebarez/sqlite"
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch"
+	"go.tkw01536.de/feedeveryone"
 	"gorm.io/gorm"
 )
 
@@ -51,7 +51,7 @@ func main() {
 
 	// do the migration
 	{
-		err := db.AutoMigrate(&faulunch.MenuItem{}, &faulunch.SyncEvent{})
+		err := db.AutoMigrate(&feedeveryone.MenuItem{}, &feedeveryone.SyncEvent{})
 		log.Err(err).Msg("migrating database")
 		if err != nil {
 			panic(err)
@@ -60,7 +60,7 @@ func main() {
 
 	// fetch all the items
 	{
-		failed := faulunch.FetchAndSyncAll(globalContext, &log, db)
+		failed := feedeveryone.FetchAndSyncAll(globalContext, &log, db)
 		if failed {
 			panic("failed to sync all locations")
 		}

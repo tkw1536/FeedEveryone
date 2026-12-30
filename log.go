@@ -1,7 +1,7 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
-//spellchecker:words errors time gorm
+//spellchecker:words context errors time gorm
 import (
 	"context"
 	"errors"

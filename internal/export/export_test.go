@@ -1,5 +1,7 @@
+//spellchecker:words export
 package export_test
 
+//spellchecker:words context database errors http httptest path filepath sync testing github glebarez sqlite zerolog feedeveryone internal export
 import (
 	"context"
 	"database/sql"
@@ -13,7 +15,7 @@ import (
 
 	_ "github.com/glebarez/go-sqlite"
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch/internal/export"
+	"go.tkw01536.de/feedeveryone/internal/export"
 )
 
 func openTestDB(t *testing.T) *sql.DB {

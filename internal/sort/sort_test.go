@@ -1,10 +1,12 @@
+//spellchecker:words sort
 package sort_test
 
+//spellchecker:words feedeveryone internal sort
 import (
 	"cmp"
 	"fmt"
 
-	"github.com/tkw1536/faulunch/internal/sort"
+	"go.tkw01536.de/feedeveryone/internal/sort"
 )
 
 func ExampleSortedKeysOf_withSort() {

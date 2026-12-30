@@ -1,5 +1,7 @@
+//spellchecker:words main
 package main
 
+//spellchecker:words context errors flag http signal time github zerolog feedeveryone internal export
 import (
 	"context"
 	"errors"
@@ -11,8 +13,8 @@ import (
 	"time"
 
 	"github.com/rs/zerolog"
-	"github.com/tkw1536/faulunch"
-	"github.com/tkw1536/faulunch/internal/export"
+	"go.tkw01536.de/feedeveryone"
+	"go.tkw01536.de/feedeveryone/internal/export"
 )
 
 func main() {
@@ -45,7 +47,7 @@ func main() {
 		}
 	}()
 
-	db, err := faulunch.OpenDummyDB(ctx, &log)
+	db, err := feedeveryone.OpenDummyDB(ctx, &log)
 	if err != nil {
 		log.Err(err).Msg("failed to open dummy database")
 		return
@@ -72,14 +74,14 @@ func main() {
 		}()
 	}
 
-	handler := &faulunch.Server{
-		API: faulunch.API{
+	handler := &feedeveryone.Server{
+		API: feedeveryone.API{
 			DB:     db,
 			Copier: copier,
-			Now:    faulunch.DummyToday,
+			Now:    feedeveryone.DummyToday,
 		},
 		Logger: &log,
-		Legal: faulunch.ServerLegal{
+		Legal: feedeveryone.ServerLegal{
 			DEString: "Demo-Daten (nicht offiziell).",
 			ENString: "Dummy data (not official).",
 		},

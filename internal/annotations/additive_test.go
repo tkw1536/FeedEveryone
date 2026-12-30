@@ -1,9 +1,11 @@
+//spellchecker:words annotations
 package annotations_test
 
+//spellchecker:words testing feedeveryone internal annotations
 import (
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/annotations"
+	"go.tkw01536.de/feedeveryone/internal/annotations"
 )
 
 func TestAdditive_LocalizedString(t *testing.T) {

@@ -1,5 +1,7 @@
+//spellchecker:words ltime
 package ltime
 
+//spellchecker:words time
 import "time"
 
 // CalendarCell represents a single cell in a Mon–Sun month calendar grid.

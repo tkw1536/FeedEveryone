@@ -1,10 +1,12 @@
+//spellchecker:words stats
 package stats_test
 
+//spellchecker:words strings testing feedeveryone internal stats
 import (
 	"strings"
 	"testing"
 
-	"github.com/tkw1536/faulunch/internal/stats"
+	"go.tkw01536.de/feedeveryone/internal/stats"
 )
 
 func TestHorizontalBarChart_RenderSVG(t *testing.T) {

@@ -355,7 +355,7 @@
       "schemas": {
          "Location": {
             "type": "object",
-            "description": "A single FAULunch location",
+            "description": "A single location",
             "required": [
                "id",
                "Name",

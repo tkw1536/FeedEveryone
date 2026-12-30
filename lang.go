@@ -1,5 +1,5 @@
-//spellchecker:words faulunch
-package faulunch
+//spellchecker:words feedeveryone
+package feedeveryone
 
 // Language represents a language.
 type Language string

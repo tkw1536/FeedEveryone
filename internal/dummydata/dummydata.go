@@ -1,5 +1,7 @@
+//spellchecker:words dummydata
 package dummydata
 
+//spellchecker:words bytes embed http strings feedeveryone internal plan
 import (
 	"bytes"
 	"embed"
@@ -7,7 +9,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/tkw1536/faulunch/internal/plan"
+	"go.tkw01536.de/feedeveryone/internal/plan"
 )
 
 //go:embed *.xml en/*.xml

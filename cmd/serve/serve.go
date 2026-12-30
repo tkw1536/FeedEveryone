@@ -1,7 +1,7 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words flag http net regexp strings time github glebarez sqlite zerolog tdewolff minify html faulunch gorm
+//spellchecker:words context errors flag http signal regexp strings time github glebarez sqlite zerolog tdewolff minify html feedeveryone internal export gorm
 import (
 	"context"
 	"errors"
@@ -21,8 +21,8 @@ import (
 	"github.com/tdewolff/minify/html"
 	"github.com/tdewolff/minify/js"
 	"github.com/tdewolff/minify/xml"
-	"github.com/tkw1536/faulunch"
-	"github.com/tkw1536/faulunch/internal/export"
+	"go.tkw01536.de/feedeveryone"
+	"go.tkw01536.de/feedeveryone/internal/export"
 	"gorm.io/gorm"
 )
 
@@ -70,7 +70,7 @@ func main() {
 
 	// do the migration
 	{
-		err := db.AutoMigrate(&faulunch.MenuItem{}, &faulunch.SyncEvent{})
+		err := db.AutoMigrate(&feedeveryone.MenuItem{}, &feedeveryone.SyncEvent{})
 		log.Err(err).Msg("migrating database")
 		if err != nil {
 			panic(err)
@@ -81,7 +81,7 @@ func main() {
 	if flagAutoSync > 0 {
 		go func() {
 			for {
-				failed := faulunch.FetchAndSyncAll(globalContext, &log, db)
+				failed := feedeveryone.FetchAndSyncAll(globalContext, &log, db)
 				if failed {
 					log.Error().Msg("failed to sync")
 				}
@@ -89,7 +89,7 @@ func main() {
 			}
 		}()
 	} else {
-		if err := faulunch.RefreshComputedFields(globalContext, &log, db); err != nil {
+		if err := feedeveryone.RefreshComputedFields(globalContext, &log, db); err != nil {
 			log.Err(err).Msg("failed to refresh computed fields")
 		}
 	}
@@ -126,13 +126,13 @@ func main() {
 	// create a handler
 	var handler http.Handler
 	{
-		handler = &faulunch.Server{
-			API: faulunch.API{
+		handler = &feedeveryone.Server{
+			API: feedeveryone.API{
 				DB:     db,
 				Copier: copier,
 			},
 			Logger: &log,
-			Legal: faulunch.ServerLegal{
+			Legal: feedeveryone.ServerLegal{
 				Link:     flagLink,
 				DEString: flagDEText,
 				ENString: flagENText,
