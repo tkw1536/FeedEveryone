@@ -462,11 +462,10 @@ h6:hover .autolink {
 
 article {
   padding: 1rem 0;
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 article:first-of-type {
-  border-top: none;
   padding-top: 0;
 }
 
