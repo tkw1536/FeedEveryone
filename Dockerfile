@@ -34,4 +34,5 @@ EXPOSE 8080
 USER www-data:www-data
 COPY --from=permission --chown=www-data:www-data /data/ /data/
 VOLUME /data/
-CMD ["/feedeveryone", "-sync", "12h", "-addr", "0.0.0.0:8080", "/data/data.sql"]
+ENV SYNC_INTERVAL=12h
+CMD ["/feedeveryone", "-addr", "0.0.0.0:8080", "/data/data.sql"]

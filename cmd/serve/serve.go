@@ -60,7 +60,7 @@ func main() {
 			log.Err(err).Msg("failed to close listener")
 		}
 	}()
-	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Str("commit", version.Commit).Msg("server listening")
+	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Stringer("sync", flagAutoSync).Str("commit", version.Commit).Msg("server listening")
 
 	// open the database
 	db, err := gorm.Open(sqlite.Open(args[0]), &gorm.Config{})
@@ -207,7 +207,15 @@ var flagENText string = "Not an official page of Studentenwerk. All information 
 func init() {
 	defer flag.Parse()
 
-	flag.DurationVar(&flagAutoSync, "sync", flagAutoSync, "automatically sync")
+	if raw := os.Getenv("SYNC_INTERVAL"); raw != "" {
+		d, err := time.ParseDuration(raw)
+		if err != nil {
+			panic("invalid SYNC_INTERVAL: " + err.Error())
+		}
+		flagAutoSync = d
+	}
+
+	flag.DurationVar(&flagAutoSync, "sync", flagAutoSync, "automatically sync interval (defaults to SYNC_INTERVAL env var, or 0 to disable)")
 	flag.BoolVar(&flagDebug, "debug", flagDebug, "Set debug log level")
 	flag.BoolVar(&flagNoMinify, "no-minify", flagNoMinify, "Do not minify sources")
 
