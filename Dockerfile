@@ -14,7 +14,8 @@ FROM golang as build
 ADD . /app/
 WORKDIR /app/
 RUN go generate ./internal/legal
-RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o /app/feedeveryone /app/cmd/serve/
+ARG GIT_SHA=""
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -ldflags "-X go.tkw01536.de/feedeveryone/internal/version.Commit=${GIT_SHA}" -o /app/feedeveryone /app/cmd/serve/
 
 # add it into a scratch image
 FROM scratch

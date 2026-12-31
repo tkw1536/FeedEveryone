@@ -1,7 +1,7 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words context errors flag http signal regexp strings time github glebarez sqlite zerolog tdewolff minify html feedeveryone internal export gorm
+//spellchecker:words context errors flag http signal regexp strings time github glebarez sqlite zerolog tdewolff minify html feedeveryone internal export version gorm
 import (
 	"context"
 	"errors"
@@ -23,6 +23,7 @@ import (
 	"github.com/tdewolff/minify/xml"
 	"go.tkw01536.de/feedeveryone"
 	"go.tkw01536.de/feedeveryone/internal/export"
+	"go.tkw01536.de/feedeveryone/internal/version"
 	"gorm.io/gorm"
 )
 
@@ -59,7 +60,7 @@ func main() {
 			log.Err(err).Msg("failed to close listener")
 		}
 	}()
-	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Msg("server listening")
+	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Str("commit", version.Commit).Msg("server listening")
 
 	// open the database
 	db, err := gorm.Open(sqlite.Open(args[0]), &gorm.Config{})

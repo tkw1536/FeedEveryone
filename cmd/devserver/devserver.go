@@ -1,7 +1,7 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words context errors flag http signal time github zerolog feedeveryone internal export
+//spellchecker:words context errors flag http signal time github zerolog feedeveryone internal export version
 import (
 	"context"
 	"errors"
@@ -15,6 +15,7 @@ import (
 	"github.com/rs/zerolog"
 	"go.tkw01536.de/feedeveryone"
 	"go.tkw01536.de/feedeveryone/internal/export"
+	"go.tkw01536.de/feedeveryone/internal/version"
 )
 
 func main() {
@@ -106,7 +107,7 @@ func main() {
 		}
 	}()
 
-	log.Info().Str("addr", *flagAddr).Msg("devserver listening with in-memory dummy data")
+	log.Info().Str("addr", *flagAddr).Str("commit", version.Commit).Msg("devserver listening with in-memory dummy data")
 	if err := server.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Err(err).Msg("devserver failed to serve")
 		return

@@ -208,3 +208,19 @@ func (d Day) DEMonthYear() string {
 	t := d.Time()
 	return fmt.Sprintf("%s %04d", monthsDE[t.Month()-1], t.Year())
 }
+
+// DateTimeHTML formats a timestamp in Europe/Berlin as a localized <time> element.
+func DateTimeHTML(t time.Time, english bool) template.HTML {
+	local := t.In(europeBerlin)
+	var text string
+	if english {
+		text = fmt.Sprintf("%d%s %s %04d, %s",
+			local.Day(), enDaySuffix(local.Day()), monthsEN[local.Month()-1], local.Year(), local.Format("15:04 MST"),
+		)
+	} else {
+		text = fmt.Sprintf("%d. %s %04d, %s Uhr",
+			local.Day(), monthsDE[local.Month()-1], local.Year(), local.Format("15:04"),
+		)
+	}
+	return template.HTML("<time datetime='" + t.UTC().Format(time.RFC3339) + "'>" + text + "</time>") //nolint:gosec // formatted from static month tables and time.Format
+}

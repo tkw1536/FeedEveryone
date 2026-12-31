@@ -2,7 +2,7 @@ root = "."
 tmp_dir = "tmp"
 
 [build]
-  cmd = "go build -o ./tmp/devserver ./cmd/devserver"
+  cmd = "go build -ldflags \"-X go.tkw01536.de/feedeveryone/internal/version.Commit=$(git rev-parse HEAD)\" -o ./tmp/devserver ./cmd/devserver"
   bin = "./tmp/devserver"
   include_ext = ["go", "html", "css", "js"]
   exclude_dir = ["node_modules", "tmp", "tests", "test-results", "playwright-report", ".git"]

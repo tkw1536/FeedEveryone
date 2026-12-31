@@ -1,7 +1,7 @@
 //spellchecker:words feedeveryone
 package feedeveryone
 
-//spellchecker:words context crypto rand embed encoding base errors html template http path filepath regexp slices strings sync time github zerolog feedeveryone internal annotations legal location ltime sort golang text language
+//spellchecker:words context crypto rand embed encoding base errors html template http path filepath regexp slices strings sync time github zerolog feedeveryone internal annotations legal location ltime sort version golang text language
 import (
 	"context"
 	"crypto/rand"
@@ -23,6 +23,7 @@ import (
 	"go.tkw01536.de/feedeveryone/internal/location"
 	"go.tkw01536.de/feedeveryone/internal/ltime"
 	"go.tkw01536.de/feedeveryone/internal/sort"
+	"go.tkw01536.de/feedeveryone/internal/version"
 	"golang.org/x/text/language"
 )
 
@@ -39,6 +40,9 @@ var apiServerTemplate = template.Must(template.New("").Funcs(template.FuncMap{
 	},
 	"logo_url": func() string {
 		return logoAsset.url
+	},
+	"version_commit": func() string {
+		return version.Commit
 	},
 	"favicon_url": func() string {
 		return faviconAsset.url
@@ -229,6 +233,10 @@ func (gc globalContext) LegalHTML() template.HTML {
 	} else {
 		return gc.legal.DEHTML()
 	}
+}
+
+func (gc globalContext) LastSyncHTML() template.HTML {
+	return ltime.DateTimeHTML(gc.LastSync, gc.English)
 }
 
 func (gc globalContext) LangAttr() template.HTMLAttr {
