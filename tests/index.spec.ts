@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { attachErrorChecks, expectAccessible } from "./helpers";
+import { attachErrorChecks, expectSafeExternalLinks } from "./helpers";
 
 test.describe("index page", () => {
   test("renders seeded locations, stats links, and autolinks without errors", async ({
@@ -56,7 +56,7 @@ test.describe("index page", () => {
     await expect(suedRow.locator(".badge-closed")).toHaveCount(0);
     await expect(suedRow.locator(".open-note")).toHaveText("Open today");
 
-    await expectAccessible(page);
+    await expectSafeExternalLinks(page);
     errors.assertClean();
   });
 
@@ -88,7 +88,7 @@ test.describe("index page", () => {
     await expect(suedRow.locator(".badge-closed")).toHaveCount(0);
     await expect(suedRow.locator(".open-note")).toHaveText("Heute geöffnet");
 
-    await expectAccessible(page);
+    await expectSafeExternalLinks(page);
     errors.assertClean();
   });
 
@@ -116,7 +116,7 @@ test.describe("index page", () => {
     );
     expect(themeAfterReload).toBe(themeAfterClick);
 
-    await expectAccessible(page);
+    await expectSafeExternalLinks(page);
     errors.assertClean();
   });
 });

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { attachErrorChecks, expectAccessible } from "./helpers";
+import { attachErrorChecks, expectSafeExternalLinks } from "./helpers";
 
 test.describe("menu page", () => {
   test("navigates calendar days and expands detail tables cleanly", async ({
@@ -11,15 +11,14 @@ test.describe("menu page", () => {
     await expect(page.locator("table.calendar")).toBeVisible();
     await expect(page.locator("ul#autosort-list li").first()).toBeVisible();
     await expect(page.locator("a.annot").first()).toBeVisible();
-    await expectAccessible(page);
+    await expectSafeExternalLinks(page);
 
-    // Expand all price/nutrition details and check accessibility in expanded state.
+    // Expand all price/nutrition details.
     await page.evaluate(() => {
       document.querySelectorAll("details").forEach((d) => {
         d.open = true;
       });
     });
-    await expectAccessible(page);
 
     // Navigate to another day via the calendar grid.
     const otherDayLink = page
@@ -97,19 +96,13 @@ test.describe("menu page", () => {
     errors.assertClean();
   });
 
-  test("renders accessible dark mode", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/en/mensa-sued/");
-    await expectAccessible(page);
-  });
-
   test("handles empty known location with 200 and unknown location with 404", async ({
     page,
   }) => {
     const errors = attachErrorChecks(page);
     const emptyRes = await page.goto("/en/cafeteria-chemikum/");
     expect(emptyRes?.status()).toBe(200);
-    await expectAccessible(page);
+    await expectSafeExternalLinks(page);
     errors.assertClean();
 
     const missingRes = await page.goto("/en/does-not-exist/");

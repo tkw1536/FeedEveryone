@@ -1,7 +1,7 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words context errors flag http signal time github zerolog feedeveryone internal export version
+//spellchecker:words context errors flag http signal strings time github zerolog feedeveryone internal export httpmw version
 import (
 	"context"
 	"errors"
@@ -10,11 +10,13 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"time"
 
 	"github.com/rs/zerolog"
 	"go.tkw01536.de/feedeveryone"
 	"go.tkw01536.de/feedeveryone/internal/export"
+	"go.tkw01536.de/feedeveryone/internal/httpmw"
 	"go.tkw01536.de/feedeveryone/internal/version"
 )
 
@@ -23,6 +25,8 @@ func main() {
 	flagDebug := flag.Bool("debug", false, "Set debug log level")
 	flagNoExport := flag.Bool("no-export", false, "Disable the /api/v1/sqlite endpoint")
 	flagNoBanner := flag.Bool("no-banner", false, "Disable the dummy data banner")
+	flagNoMinify := flag.Bool("no-minify", false, "Do not minify sources")
+	flagNoGzip := flag.Bool("no-gzip", false, "Do not gzip responses")
 	flag.Parse()
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
@@ -75,7 +79,7 @@ func main() {
 		}()
 	}
 
-	handler := &feedeveryone.Server{
+	var handler http.Handler = &feedeveryone.Server{
 		API: feedeveryone.API{
 			DB:     db,
 			Copier: copier,
@@ -88,6 +92,13 @@ func main() {
 		},
 		DummyBannerEnabled: !*flagNoBanner,
 	}
+	handler = httpmw.Wrap(handler, httpmw.Options{
+		Minify: !*flagNoMinify,
+		Gzip:   !*flagNoGzip,
+		ExcludeMinify: func(r *http.Request) bool {
+			return r.URL.Path != "/api/" && strings.HasPrefix(r.URL.Path, "/api/")
+		},
+	})
 
 	server := &http.Server{
 		Addr:              *flagAddr,
@@ -107,7 +118,7 @@ func main() {
 		}
 	}()
 
-	log.Info().Str("addr", *flagAddr).Str("commit", version.Commit).Msg("devserver listening with in-memory dummy data")
+	log.Info().Str("addr", *flagAddr).Bool("minify", !*flagNoMinify).Bool("gzip", !*flagNoGzip).Str("commit", version.Commit).Msg("devserver listening with in-memory dummy data")
 	if err := server.Serve(ln); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Err(err).Msg("devserver failed to serve")
 		return

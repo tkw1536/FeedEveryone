@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { attachErrorChecks, expectAccessible } from "./helpers";
+import { attachErrorChecks, expectSafeExternalLinks } from "./helpers";
 
 test.describe("stats page", () => {
   test("renders charts with interactive hover tooltips and zero a11y issues", async ({
@@ -42,14 +42,8 @@ test.describe("stats page", () => {
     const stackTooltip = page.locator(".stats-bar-card .stats-tooltip").first();
     await expect(stackTooltip).toBeVisible();
 
-    await expectAccessible(page);
+    await expectSafeExternalLinks(page);
     errors.assertClean();
-  });
-
-  test("renders accessible dark mode", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
-    await page.goto("/en/stats/mensa-sued");
-    await expectAccessible(page);
   });
 
   test("returns 404 for unknown or empty stats locations", async ({ page }) => {

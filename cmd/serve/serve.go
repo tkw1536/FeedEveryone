@@ -1,7 +1,7 @@
 //spellchecker:words main
 package main
 
-//spellchecker:words context errors flag http signal regexp strings time github glebarez sqlite zerolog tdewolff minify html feedeveryone internal export version gorm
+//spellchecker:words context errors flag http signal strings time github glebarez sqlite zerolog feedeveryone internal export httpmw version gorm
 import (
 	"context"
 	"errors"
@@ -10,19 +10,14 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
-	"regexp"
 	"strings"
 	"time"
 
 	"github.com/glebarez/sqlite"
 	"github.com/rs/zerolog"
-	"github.com/tdewolff/minify"
-	"github.com/tdewolff/minify/css"
-	"github.com/tdewolff/minify/html"
-	"github.com/tdewolff/minify/js"
-	"github.com/tdewolff/minify/xml"
 	"go.tkw01536.de/feedeveryone"
 	"go.tkw01536.de/feedeveryone/internal/export"
+	"go.tkw01536.de/feedeveryone/internal/httpmw"
 	"go.tkw01536.de/feedeveryone/internal/version"
 	"gorm.io/gorm"
 )
@@ -60,7 +55,7 @@ func main() {
 			log.Err(err).Msg("failed to close listener")
 		}
 	}()
-	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Stringer("sync", flagAutoSync).Str("commit", version.Commit).Msg("server listening")
+	log.Info().Str("addr", flagAddr).Bool("minify", !flagNoMinify).Bool("gzip", !flagNoGzip).Stringer("sync", flagAutoSync).Str("commit", version.Commit).Msg("server listening")
 
 	// open the database
 	db, err := gorm.Open(sqlite.Open(args[0]), &gorm.Config{})
@@ -141,25 +136,13 @@ func main() {
 		}
 	}
 
-	if !flagNoMinify {
-		m := minify.New()
-		m.AddFunc("text/css", css.Minify)
-		m.AddFunc("text/html", html.Minify)
-		m.AddFuncRegexp(regexp.MustCompile("^(application|text)/(x-)?(java|ecma)script$"), js.Minify)
-		m.AddFuncRegexp(regexp.MustCompile("[/+]xml$"), xml.Minify) // for MathML
-
-		regular := handler
-		minify := m.Middleware(regular)
-
-		handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			// prevent api resources from being minified
-			if r.URL.Path != "/api/" && strings.HasPrefix(r.URL.Path, "/api/") {
-				regular.ServeHTTP(w, r)
-				return
-			}
-			minify.ServeHTTP(w, r)
-		})
-	}
+	handler = httpmw.Wrap(handler, httpmw.Options{
+		Minify: !flagNoMinify,
+		Gzip:   !flagNoGzip,
+		ExcludeMinify: func(r *http.Request) bool {
+			return r.URL.Path != "/api/" && strings.HasPrefix(r.URL.Path, "/api/")
+		},
+	})
 
 	// start listening
 	server := &http.Server{
@@ -199,6 +182,7 @@ var flagAutoSync time.Duration
 var flagDebug bool = false
 var flagNoExport bool = false
 var flagNoMinify bool = false
+var flagNoGzip bool = false
 var flagAddr string = "127.0.0.1:3000"
 var flagLink string = ""
 var flagDEText string = "Keine offizielle Seite des Studentenwerks. Alle Angaben, insbesondere zu Speiseplänen und Preisen, sind ohne Gewähr. Siehe auch Impressum, Datenschutz und Barrierefreiheitserklärung. "
@@ -218,6 +202,7 @@ func init() {
 	flag.DurationVar(&flagAutoSync, "sync", flagAutoSync, "automatically sync interval (defaults to SYNC_INTERVAL env var, or 0 to disable)")
 	flag.BoolVar(&flagDebug, "debug", flagDebug, "Set debug log level")
 	flag.BoolVar(&flagNoMinify, "no-minify", flagNoMinify, "Do not minify sources")
+	flag.BoolVar(&flagNoGzip, "no-gzip", flagNoGzip, "Do not gzip responses")
 
 	flag.StringVar(&flagAddr, "addr", flagAddr, "Address to bind to")
 	flag.StringVar(&flagDEText, "legal-de", flagDEText, "text for german legal link")

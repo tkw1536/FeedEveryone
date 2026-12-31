@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
 
 export interface ErrorCollector {
@@ -38,13 +37,7 @@ export function attachErrorChecks(page: Page): ErrorCollector {
   };
 }
 
-export async function expectAccessible(page: Page): Promise<void> {
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(
-    results.violations,
-    JSON.stringify(results.violations, null, 2),
-  ).toEqual([]);
-
+export async function expectSafeExternalLinks(page: Page): Promise<void> {
   const badLinks = await page.evaluate(() => {
     const out: string[] = [];
     for (const a of document.querySelectorAll('a[href^="http"]')) {

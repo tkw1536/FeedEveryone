@@ -18,7 +18,7 @@
 
 <main>
     <div class="about-hero">
-        <img class="about-logo" src="{{ logo_url }}" alt="{{ if $english }}FeedEveryone logo{{ else }}FeedEveryone-Logo{{ end }}" width="280" height="302">
+        <img class="about-logo" src="{{ logo_url }}" alt="{{ if $english }}FeedEveryone logo{{ else }}FeedEveryone-Logo{{ end }}" width="280" height="302" fetchpriority="high">
         <div class="about-content">
             <p>
                 {{ if $english }}
@@ -58,7 +58,10 @@
             Das FeedEveryone-Backend nutzt die folgenden Go-Pakete und Drittanbieter-Komponenten, deren Lizenzhinweise nachfolgend aufgeführt sind:
         {{ end }}
     </p>
-    <pre class="legal-notices">{{ .Notices }}</pre>
+    <details>
+        <summary>{{ if $english }}Show third-party license notices{{ else }}Lizenzhinweise von Drittanbietern anzeigen{{ end }}</summary>
+        <pre class="legal-notices">{{ .Notices }}</pre>
+    </details>
 </main>
 
 {{ template "inc_footer.html" . }}

@@ -12,6 +12,7 @@
     "backend:lint": "go tool golangci-lint run && npm run backend:format:check",
     "backend:test": "go test ./...",
     "e2e": "playwright test",
+    "lighthouse": "lhci autorun",
     "screenshots": "node scripts/screenshots.mjs",
     "icons": "node scripts/icons.mjs",
     "format": "npm run frontend:format && npm run backend:format",
@@ -19,7 +20,7 @@
     "test": "npm run backend:test"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
+    "@lhci/cli": "^0.18.0",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "prettier": "3.10.3",
