@@ -215,7 +215,7 @@ func DateTimeHTML(t time.Time, english bool) template.HTML {
 	var text string
 	if english {
 		text = fmt.Sprintf("%d%s %s %04d, %s",
-			local.Day(), enDaySuffix(local.Day()), monthsEN[local.Month()-1], local.Year(), local.Format("15:04 MST"),
+			local.Day(), enDaySuffix(local.Day()), monthsEN[local.Month()-1], local.Year(), local.Format("15:04"),
 		)
 	} else {
 		text = fmt.Sprintf("%d. %s %04d, %s Uhr",
